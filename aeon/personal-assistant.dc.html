@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 <style>
 :root{
+  /* Fonts: change these three lines to restyle the whole site */
+  --font-display:'Plus Jakarta Sans',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
   --rl-paper:#fff;--rl-paper-2:#faf9f7;--rl-paper-3:#f4f2ee;--rl-line:#ece9e3;--rl-line-strong:#ddd9d1;
   --rl-ink:#1a1a17;--rl-ink-2:#44423c;--rl-ink-3:#6b6862;--rl-ink-4:#9a968d;
   --rl-violet-700:#4a00b8;--rl-violet-500:#6600ff;--rl-violet-400:#8a3dff;--rl-violet-100:#ede4ff;
@@ -21,23 +23,23 @@
   --hero-wash:radial-gradient(60% 50% at 75% 18%,rgba(102,0,255,.1),rgba(255,77,141,.07) 45%,transparent 75%);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:var(--font-body);overflow-x:hidden}
 h1,h2,h3{margin:0}
 .aurora-text{background:var(--aurora);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .nav-a{color:var(--rl-ink-2);font-size:.92rem;font-weight:500;text-decoration:none;transition:color .2s}
 .nav-a:hover{color:var(--rl-violet-500)}.nav-a.on{color:var(--rl-violet-700);font-weight:600}
-.lang-b{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
+.lang-b{font-family:var(--font-mono);font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
 .lang-b.on{background:#fff;color:var(--rl-violet-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .btn-ink{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:999px;text-decoration:none;background:var(--rl-ink);color:#fff;padding:9px 18px;font-size:.85rem}
 .cw{background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-terminal)}
-.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
-.cw-b{padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto}
+.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
+.cw-b{padding:18px 20px;font-family:var(--font-mono);font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto}
 .cw-b pre{margin:0}
 .cw-b .k{color:#c98aff}.cw-b .s{color:#9fe88d}.cw-b .c{color:#5f5f68;font-style:italic}.cw-b .f{color:#57d9e0}.cw-b .n{color:#f0a35e}
 tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100)}
 .tablewrap{border:1px solid var(--rl-line);border-radius:var(--radius-xl);overflow:hidden;background:#fff}
 .step{display:grid;grid-template-columns:52px 1fr;gap:22px;align-items:start;background:#fff;border:1px solid var(--rl-line);border-radius:var(--radius-xl);padding:28px 30px;box-shadow:var(--shadow-xs)}
-@media(max-width:900px){.navlinks{display:none}}
+@media(max-width:900px){.navlinks{display:none!important}}
 @media(max-width:600px){nav{padding:13px 16px!important}h1{font-size:2.1rem!important}.tablewrap{overflow-x:auto}.step{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
@@ -48,8 +50,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
   <a href="index.html" style="display:flex;align-items:center;gap:11px;text-decoration:none">
     <div style="width:30px;height:30px;border-radius:9px;background:var(--aurora);-webkit-mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%);mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%)"></div>
     <div style="display:flex;flex-direction:column;line-height:1">
-      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
+      <span style="font-family:var(--font-display);font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
+      <span style="font-family:var(--font-mono);font-size:.56rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
     </div>
   </a>
   <div style="display:flex;align-items:center;gap:26px">
@@ -72,20 +74,20 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
   <div style="position:absolute;inset:0;background:var(--hero-wash);pointer-events:none"></div>
   <div style="position:relative;max-width:880px;margin:0 auto;padding:80px 24px 44px;text-align:center">
     <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="eyebrow">BUILD GUIDE</span>
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">Build your first</span> <span class="aurora-text" data-i18n="h1b">resilient agent.</span></h1>
+    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">Build your first</span> <span class="aurora-text" data-i18n="h1b">resilient agent.</span></h1>
     <p style="font-size:1.14rem;line-height:1.6;color:var(--rl-ink-2);margin:22px auto 0;max-width:620px" data-i18n="sub">From an empty terminal to an agent governed by a Safety Envelope, and proven with a controlled fault. No cloud account required to start.</p>
   </div>
 </header>
 
 <section style="position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:40px 24px 8px">
-  <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;margin:0 0 8px" data-i18n="provTitle">Choose a model provider</h2>
+  <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;margin:0 0 8px" data-i18n="provTitle">Choose a model provider</h2>
   <p style="color:var(--rl-ink-3);font-size:.98rem;margin:0 0 22px" data-i18n="provSub">Start local and free with Ollama; switch to a cloud provider for production. The agent code stays the same.</p>
   <div class="tablewrap">
     <table style="width:100%;border-collapse:collapse">
       <thead><tr style="background:var(--rl-paper-3)">
-        <th style="text-align:left;padding:13px 20px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thProv">Provider</th>
-        <th style="text-align:left;padding:13px 20px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thBest">Best for</th>
-        <th style="text-align:left;padding:13px 20px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thPriv">Privacy</th>
+        <th style="text-align:left;padding:13px 20px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thProv">Provider</th>
+        <th style="text-align:left;padding:13px 20px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thBest">Best for</th>
+        <th style="text-align:left;padding:13px 20px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thPriv">Privacy</th>
       </tr></thead>
       <tbody id="provBody"></tbody>
     </table>
@@ -95,24 +97,17 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
 <section style="position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:48px 24px 80px">
   <div id="steps" style="display:flex;flex-direction:column;gap:14px"></div>
   <div style="margin-top:28px;background:linear-gradient(100deg,var(--rl-violet-100),var(--rl-cyan-100));border:1px solid var(--rl-violet-300);border-radius:var(--radius-lg);padding:24px 28px">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:700;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px;display:inline-block">aeon-axioms</div>
+    <div style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px;display:inline-block">aeon-axioms</div>
     <p style="margin:12px 0 0;font-size:.96rem;color:var(--rl-ink-2);line-height:1.6" data-i18n="odaNote">Step 4 uses the axiom engine, but it does not depend on the rest of Æon. Install aeon-axioms on its own and wrap the executor of any framework, LangGraph, CrewAI, an MCP host or an A2A endpoint, to gate tool actions deterministically, alongside the content filters and guardrails you already use.</p>
   </div>
   <div style="margin-top:28px;border:1px solid var(--rl-cyan-400);background:var(--rl-cyan-100);border-radius:var(--radius-lg);padding:22px 26px">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;color:var(--rl-cyan-600);letter-spacing:.06em" data-i18n="tipK">TIP</div>
+    <div style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-cyan-600);letter-spacing:.06em" data-i18n="tipK">TIP</div>
     <p style="margin:8px 0 0;font-size:.96rem;color:var(--rl-ink-2);line-height:1.55" data-i18n="tip">Begin with Ollama for development, it runs entirely on your machine, so your data and your chaos experiments never leave it.</p>
   </div>
 </section>
 
-<footer style="position:relative;z-index:1;border-top:1px solid var(--rl-line);background:#fff">
-  <div style="max-width:1000px;margin:0 auto;padding:48px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
-    <div style="display:flex;align-items:center;gap:11px">
-      <div style="width:26px;height:26px;border-radius:8px;background:var(--aurora);-webkit-mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%);mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%)"></div>
-      <span style="font-size:.86rem;color:var(--rl-ink-3)" data-i18n="footTag">Standards-first · safety-native · built by Richardson Lima</span>
-    </div>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--rl-ink-4)">Æon · Build Guide · 2026</span>
-  </div>
-</footer>
+<footer id="aeon-footer"></footer>
+<script src="aeon-shared.js"></script>
 
 <script>
 const I18N={
@@ -157,14 +152,14 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  renderProv();renderSteps();}
 function renderProv(){
  document.getElementById('provBody').innerHTML=PROV[lang].map(p=>`<tr style="border-top:1px solid var(--rl-line)">
-  <td style="padding:13px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.92rem">${p[0]}</td>
+  <td style="padding:13px 20px;font-family:var(--font-display);font-weight:700;font-size:.92rem">${p[0]}</td>
   <td style="padding:13px 20px;font-size:.88rem;color:var(--rl-ink-2)">${p[1]}</td>
-  <td style="padding:13px 20px;font-size:.84rem;color:var(--rl-ink-3);font-family:'JetBrains Mono',monospace">${p[2]}</td></tr>`).join('');
+  <td style="padding:13px 20px;font-size:.84rem;color:var(--rl-ink-3);font-family:var(--font-mono)">${p[2]}</td></tr>`).join('');
 }
 function renderSteps(){
  document.getElementById('steps').innerHTML=STEPS[lang].map((s,i)=>`<div class="step">
-  <div style="width:44px;height:44px;border-radius:50%;background:var(--aurora);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-violet)">${i+1}</div>
-  <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.22rem;letter-spacing:-.01em">${s[0]}</h3>
+  <div style="width:44px;height:44px;border-radius:50%;background:var(--aurora);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-violet)">${i+1}</div>
+  <div><h3 style="font-family:var(--font-display);font-weight:700;font-size:1.22rem;letter-spacing:-.01em">${s[0]}</h3>
   <p style="font-size:.96rem;color:var(--rl-ink-2);margin:8px 0 16px;line-height:1.55">${s[1]}</p>
   <div class="cw"><div class="cw-h"><span>${s[2]}</span><span>${s[3]}</span></div><div class="cw-b"><pre>${s[4]}</pre></div></div></div></div>`).join('');
 }

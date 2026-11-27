@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 <style>
 :root{
+  /* Fonts: change these three lines to restyle the whole site */
+  --font-display:'Plus Jakarta Sans',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
   --rl-paper:#fff;--rl-paper-2:#faf9f7;--rl-paper-3:#f4f2ee;--rl-line:#ece9e3;--rl-line-strong:#ddd9d1;
   --rl-ink:#1a1a17;--rl-ink-2:#44423c;--rl-ink-3:#6b6862;--rl-ink-4:#9a968d;
   --rl-violet-700:#4a00b8;--rl-violet-500:#6600ff;--rl-violet-400:#8a3dff;--rl-violet-300:#b48bff;--rl-violet-100:#ede4ff;
@@ -21,24 +23,24 @@
   --ease-float:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:var(--font-body);overflow-x:hidden}
 h1,h2,h3{margin:0}
 .aurora-text{background:var(--aurora);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .nav-a{color:var(--rl-ink-2);font-size:.92rem;font-weight:500;text-decoration:none;transition:color .2s}
 .nav-a:hover{color:var(--rl-violet-500)}
-.lang-b{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
+.lang-b{font-family:var(--font-mono);font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
 .lang-b.on{background:#fff;color:var(--rl-violet-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .btn-ink{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:999px;text-decoration:none;background:var(--rl-ink);color:#fff;padding:9px 18px;font-size:.85rem}
 .sil{transition:transform .25s var(--ease-float)}.sil:hover{transform:translateY(-4px)}
 .cw{background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-terminal)}
-.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
-.cw-b{padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto;margin:0}
+.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
+.cw-b{padding:18px 20px;font-family:var(--font-mono);font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto;margin:0}
 .cw-b .k{color:#c98aff}.cw-b .s{color:#9fe88d}.cw-b .c{color:#5f5f68;font-style:italic}.cw-b .f{color:#57d9e0}.cw-b .n{color:#f0a35e}.cw-b .r{color:#ff6b8a}
 .sil-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .det-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
 .tmr-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:center}
 .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:900px){.det-grid{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:900px){.det-grid{grid-template-columns:1fr}.navlinks{display:none!important}}
 @media(max-width:600px){.sil-grid,.comp-grid,.tmr-grid,#scenGrid{grid-template-columns:1fr!important}nav{padding:13px 16px!important}h1{font-size:2.1rem!important}}
 </style>
 </head>
@@ -49,8 +51,8 @@ h1,h2,h3{margin:0}
   <a href="index.html" style="display:flex;align-items:center;gap:11px;text-decoration:none">
     <div style="width:30px;height:30px;border-radius:9px;background:var(--aurora);-webkit-mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%);mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%)"></div>
     <div style="display:flex;flex-direction:column;line-height:1">
-      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
+      <span style="font-family:var(--font-display);font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
+      <span style="font-family:var(--font-mono);font-size:.56rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
     </div>
   </a>
   <div style="display:flex;align-items:center;gap:26px">
@@ -73,7 +75,7 @@ h1,h2,h3{margin:0}
   <div style="position:absolute;inset:0;background:radial-gradient(60% 60% at 75% 12%,rgba(224,36,94,.1),transparent 65%),radial-gradient(50% 50% at 15% 0%,rgba(102,0,255,.08),transparent 60%);pointer-events:none"></div>
   <div style="position:relative;max-width:900px;margin:0 auto;padding:82px 24px 48px;text-align:center">
     <span style="display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-danger);background:var(--rl-danger-100);padding:6px 13px;border-radius:999px">▣ <span data-i18n="eyebrow">SAFETY-CRITICAL</span></span>
-    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">When an unchecked action</span> <span class="aurora-text" data-i18n="h1b">is not an option.</span></h1>
+    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">When an unchecked action</span> <span class="aurora-text" data-i18n="h1b">is not an option.</span></h1>
     <p style="font-size:1.14rem;line-height:1.6;color:var(--rl-ink-2);margin:22px auto 0;max-width:640px" data-i18n="sub">For aerospace, nuclear, energy and industrial control, where hallucination is unacceptable and every decision must be deterministic, verifiable and auditable.</p>
   </div>
 </header>
@@ -81,7 +83,7 @@ h1,h2,h3{margin:0}
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:56px 24px 8px">
   <div style="max-width:640px;margin:0 0 28px">
     <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-danger);background:var(--rl-danger-100);padding:6px 13px;border-radius:999px" data-i18n="scenEyebrow">FAILURE SCENARIOS</span>
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="scenTitle">Where a wrong action costs the most</h2>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="scenTitle">Where a wrong action costs the most</h2>
     <p style="font-size:1.0rem;color:var(--rl-ink-2);margin:12px 0 0;line-height:1.6" data-i18n="scenSub">Concrete composed actions, LLM decision plus the command it issues. The axiom is the last deterministic checkpoint before the command reaches the physical world.</p>
   </div>
   <div id="scenGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px"></div>
@@ -89,7 +91,7 @@ h1,h2,h3{margin:0}
 
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:48px 24px">
   <div style="max-width:620px;margin:0 0 28px">
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-.02em" data-i18n="silTitle">Safety Integrity Levels</h2>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em" data-i18n="silTitle">Safety Integrity Levels</h2>
     <p style="color:var(--rl-ink-2);font-size:1rem;margin:10px 0 0;line-height:1.6" data-i18n="silSub">Æon maps agent governance onto SIL paths: the higher the consequence, the tighter the envelope and the stronger the redundancy.</p>
   </div>
   <div class="sil-grid" id="silGrid"></div>
@@ -98,8 +100,8 @@ h1,h2,h3{margin:0}
 <section style="position:relative;z-index:1;background:linear-gradient(180deg,#fff,var(--rl-paper-2));border-top:1px solid var(--rl-line);border-bottom:1px solid var(--rl-line)">
   <div class="det-grid" style="max-width:1080px;margin:0 auto;padding:64px 24px">
     <div>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;color:var(--rl-danger);background:var(--rl-danger-100);padding:4px 10px;border-radius:999px" data-i18n="detEyebrow">DETERMINISTIC</span>
-      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="detTitle">Axioms with a hard deadline</h2>
+      <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-danger);background:var(--rl-danger-100);padding:4px 10px;border-radius:999px" data-i18n="detEyebrow">DETERMINISTIC</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="detTitle">Axioms with a hard deadline</h2>
       <p style="font-size:1.02rem;color:var(--rl-ink-2);margin:14px 0 0;line-height:1.6" data-i18n="detBody">A critical axiom carries a safety level and a response-time budget. It is a deterministic kill-switch, it intercepts the action before execution and blocks within sub-millisecond bounds, independent of the model.</p>
     </div>
     <div class="cw"><div class="cw-h"><span>PYTHON</span><span>CRITICAL AXIOM · SIL 4</span></div><div class="cw-b"><pre style="margin:0"><span class="n">@CriticalAxiom</span>(
@@ -119,24 +121,24 @@ h1,h2,h3{margin:0}
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:72px 24px">
   <div style="max-width:640px;margin:0 0 32px">
     <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="tmrEyebrow">REDUNDANCY</span>
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="tmrTitle">Triple Modular Redundancy</h2>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="tmrTitle">Triple Modular Redundancy</h2>
     <p style="font-size:1rem;color:var(--rl-ink-2);margin:12px 0 0;line-height:1.6" data-i18n="tmrSub">Single-model decisions are insufficient for the highest integrity. Three dissimilar agents reason in parallel and a voter takes consensus, dissensus drives a safe shutdown.</p>
   </div>
   <div class="tmr-grid" style="margin-bottom:24px">
     <div style="display:flex;flex-direction:column;gap:10px">
-      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600">agent_a · llama3</div>
-      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600">agent_b · gpt-4o</div>
-      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600">agent_c · claude</div>
+      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:600">agent_a · llama3</div>
+      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:600">agent_b · gpt-4o</div>
+      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:600">agent_c · claude</div>
     </div>
-    <div style="font-family:'JetBrains Mono',monospace;color:var(--rl-ink-4);font-size:1.2rem">→</div>
+    <div style="font-family:var(--font-mono);color:var(--rl-ink-4);font-size:1.2rem">→</div>
     <div style="background:var(--rl-violet-100);border:1.5px solid var(--rl-violet-400);border-radius:var(--radius-lg);padding:22px;text-align:center">
-      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.1rem;color:var(--rl-violet-700)" data-i18n="vote">VOTER</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--rl-ink-3);margin-top:6px">2 / 3 consensus</div>
+      <div style="font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--rl-violet-700)" data-i18n="vote">VOTER</div>
+      <div style="font-family:var(--font-mono);font-size:.66rem;color:var(--rl-ink-3);margin-top:6px">2 / 3 consensus</div>
     </div>
-    <div style="font-family:'JetBrains Mono',monospace;color:var(--rl-ink-4);font-size:1.2rem">→</div>
+    <div style="font-family:var(--font-mono);color:var(--rl-ink-4);font-size:1.2rem">→</div>
     <div style="display:flex;flex-direction:column;gap:10px">
-      <div style="background:var(--rl-green-100);border:1px solid var(--rl-green-500);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;color:var(--rl-green-600)">✓ <span data-i18n="consensus">consensus → act</span></div>
-      <div style="background:var(--rl-danger-100);border:1px solid var(--rl-danger);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;color:var(--rl-danger)">▣ <span data-i18n="shutdown">dissensus → Safe State</span></div>
+      <div style="background:var(--rl-green-100);border:1px solid var(--rl-green-500);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--rl-green-600)">✓ <span data-i18n="consensus">consensus → act</span></div>
+      <div style="background:var(--rl-danger-100);border:1px solid var(--rl-danger);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--rl-danger)">▣ <span data-i18n="shutdown">dissensus → Safe State</span></div>
     </div>
   </div>
   <div class="cw"><div class="cw-h"><span>PYTHON</span><span>TMR VOTER</span></div><div class="cw-b"><pre style="margin:0"><span class="k">async def</span> <span class="f">execute_with_tmr</span>(prompt):
@@ -151,28 +153,21 @@ h1,h2,h3{margin:0}
 
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:64px 24px 0">
   <div style="background:linear-gradient(100deg,var(--rl-violet-100),var(--rl-cyan-100));border:1px solid var(--rl-violet-300);border-radius:var(--radius-xl);padding:30px 34px">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px">aeon-axioms</span>
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.1rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="odaT">The same axiom engine, on the actuator side</h2>
+    <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px">aeon-axioms</span>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.1rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="odaT">The same axiom engine, on the actuator side</h2>
     <p style="font-size:1.0rem;color:var(--rl-ink-2);line-height:1.6;margin:12px 0 0;max-width:820px" data-i18n="odaD">The critical axiom above is not bespoke, it is the standalone Operational Deterministic Axioms module. In safety-critical systems it gates the composed action, the LLM decision plus the physical or digital command it would issue to an actuator, PLC, API or MCP tool. Content filters and guardrails never see that command; the axiom does, deterministically, before it fires.</p>
   </div>
 </section>
 
-<section style="position:relative;z-index:1;background:var(--rl-paper-2);border-top:1px solid var(--rl-line)">
+<section id="compliance" style="position:relative;z-index:1;background:var(--rl-paper-2);border-top:1px solid var(--rl-line)">
   <div style="max-width:1080px;margin:0 auto;padding:64px 24px">
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin:0 0 28px" data-i18n="compTitle">Compliance & provenance</h2>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin:0 0 28px" data-i18n="compTitle">Compliance & provenance</h2>
     <div class="comp-grid" id="compGrid"></div>
   </div>
 </section>
 
-<footer style="position:relative;z-index:1;border-top:1px solid var(--rl-line);background:#fff">
-  <div style="max-width:1080px;margin:0 auto;padding:48px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
-    <div style="display:flex;align-items:center;gap:11px">
-      <div style="width:26px;height:26px;border-radius:8px;background:var(--aurora);-webkit-mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%);mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%)"></div>
-      <span style="font-size:.86rem;color:var(--rl-ink-3)" data-i18n="footTag">Standards-first · safety-native · built by Richardson Lima</span>
-    </div>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--rl-ink-4)">Æon · Safety-Critical · 2026</span>
-  </div>
-</footer>
+<footer id="aeon-footer"></footer>
+<script src="aeon-shared.js"></script>
 
 <script>
 const I18N={
@@ -226,10 +221,10 @@ const SCEN={en:[
  ['INFRA CRÍTICA','Failover multi-região','Agente redireciona tráfego para uma região já degradada por falha simultânea.','ALERT','#d68a1e','reroute pausado → alvo mais saudável']]};
 function renderScen(){
  document.getElementById('scenGrid').innerHTML=SCEN[lang].map(s=>`<div style="background:#fff;border:1px solid var(--rl-line);border-radius:var(--radius-lg);padding:24px 26px;box-shadow:var(--shadow-xs)">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:.64rem;font-weight:700;letter-spacing:.1em;color:var(--rl-ink-4)">${s[0]}</span><span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:${s[4]};background:${s[4]}1a;padding:4px 10px;border-radius:999px">${s[3]}</span></div>
-  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.08rem;margin-top:12px">${s[1]}</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:.1em;color:var(--rl-ink-4)">${s[0]}</span><span style="font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:${s[4]};background:${s[4]}1a;padding:4px 10px;border-radius:999px">${s[3]}</span></div>
+  <div style="font-family:var(--font-display);font-weight:700;font-size:1.08rem;margin-top:12px">${s[1]}</div>
   <p style="font-size:.9rem;color:var(--rl-ink-2);margin:8px 0 14px;line-height:1.5">${s[2]}</p>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:${s[4]};border-top:1px solid var(--rl-line);padding-top:12px">▸ ${s[5]}</div></div>`).join('');
+  <div style="font-family:var(--font-mono);font-size:.72rem;color:${s[4]};border-top:1px solid var(--rl-line);padding-top:12px">▸ ${s[5]}</div></div>`).join('');
 }
 function setLang(l){lang=l;document.documentElement.lang=l;
  document.getElementById('benEN').classList.toggle('on',l==='en');document.getElementById('benPT').classList.toggle('on',l==='pt');
@@ -237,14 +232,14 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  renderSil();renderComp();renderScen();}
 function renderSil(){
  document.getElementById('silGrid').innerHTML=SIL[lang].map(s=>`<div class="sil" style="background:#fff;border:1px solid var(--rl-line);border-bottom:4px solid ${s[3]};border-radius:var(--radius-lg);padding:24px 22px;box-shadow:var(--shadow-xs)">
-  <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.15rem;color:${s[3]}">${s[0]}</div>
-  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.95rem;margin-top:10px">${s[1]}</div>
+  <div style="font-family:var(--font-mono);font-weight:700;font-size:1.15rem;color:${s[3]}">${s[0]}</div>
+  <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-top:10px">${s[1]}</div>
   <p style="font-size:.82rem;color:var(--rl-ink-3);margin-top:6px;line-height:1.45">${s[2]}</p></div>`).join('');
 }
 function renderComp(){
  document.getElementById('compGrid').innerHTML=COMP[lang].map(c=>`<div style="background:var(--rl-paper);border:1px solid var(--rl-line);border-radius:var(--radius-2xl);padding:32px;box-shadow:var(--shadow-card)">
   <div style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--rl-violet-700);margin-bottom:10px">${c[0]}</div>
-  <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:12px;letter-spacing:-.02em">${c[1]}</h3>
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:12px;letter-spacing:-.02em">${c[1]}</h3>
   <div style="color:var(--rl-ink-2);font-size:.95rem;line-height:1.55">${c[2]}</div></div>`).join('');
 }
 renderSil();renderComp();renderScen();

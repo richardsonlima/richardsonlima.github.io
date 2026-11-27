@@ -9,36 +9,41 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 <style>
 :root{
+  /* Fonts: change these three lines to restyle the whole site */
+  --font-display:'Plus Jakarta Sans',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
   --rl-paper:#fff;--rl-paper-2:#faf9f7;--rl-paper-3:#f4f2ee;--rl-line:#ece9e3;--rl-line-strong:#ddd9d1;
   --rl-ink:#1a1a17;--rl-ink-2:#44423c;--rl-ink-3:#6b6862;--rl-ink-4:#9a968d;
   --rl-violet-700:#4a00b8;--rl-violet-600:#5a00e0;--rl-violet-500:#6600ff;--rl-violet-400:#8a3dff;--rl-violet-300:#b48bff;--rl-violet-100:#ede4ff;
-  --rl-cyan-600:#00b8c4;--rl-danger:#e0245e;
+  --rl-cyan-600:#00b8c4;--rl-cyan-100:#d6f7fa;--rl-green-100:#e4f1e6;--rl-danger:#e0245e;
   --aurora:linear-gradient(100deg,#6600ff 0%,#9a5cff 35%,#00d0dd 72%,#57ad68 100%);
   --radius-md:14px;
   --shadow-terminal:0 24px 50px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:'Inter',system-ui,sans-serif}
+body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:var(--font-body)}
 h1,h2,h3{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-body);font-weight:600;line-height:1;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.btn-aurora{background:var(--aurora);color:#fff;box-shadow:0 0 50px rgba(102,0,255,.28)}
+.btn-ghost{background:transparent;color:var(--rl-ink);border-color:var(--rl-line-strong)}
 .nav-a{color:var(--rl-ink-2);font-size:.92rem;font-weight:500;text-decoration:none;transition:color .2s}
 .nav-a:hover{color:var(--rl-violet-600)}.nav-a.on{color:var(--rl-violet-700);font-weight:600}
-.lang-b{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
+.lang-b{font-family:var(--font-mono);font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
 .lang-b.on{background:#fff;color:var(--rl-violet-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .doc-link{display:block;padding:6px 12px;border-radius:8px;color:var(--rl-ink-3);font-size:.86rem;text-decoration:none;border-left:2px solid transparent;transition:all .18s}
 .doc-link:hover{color:var(--rl-violet-700);background:var(--rl-violet-100)}
 .doc-link.on{color:var(--rl-violet-700);background:var(--rl-violet-100);border-left-color:var(--rl-violet-500);font-weight:600}
 .cw{background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;margin:18px 0;box-shadow:var(--shadow-terminal)}
-.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
-.cw-b{padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto}
+.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
+.cw-b{padding:18px 20px;font-family:var(--font-mono);font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto}
 .cw-b pre{margin:0}
 .cw-b .k{color:#c98aff}.cw-b .s{color:#9fe88d}.cw-b .c{color:#5f5f68;font-style:italic}.cw-b .f{color:#57d9e0}.cw-b .n{color:#f0a35e}
-.doc-body h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-.02em;margin:0 0 14px;scroll-margin-top:90px}
+.doc-body h2{font-family:var(--font-display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em;margin:0 0 14px;scroll-margin-top:90px}
 .doc-body p{color:var(--rl-ink-2);line-height:1.7;margin:0 0 14px;font-size:1rem}
 .doc-body section{margin-bottom:64px}
 .layout{display:grid;grid-template-columns:264px 1fr;max-width:1280px;margin:0 auto}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{border-right:none!important;border-bottom:1px solid var(--rl-line)}.sidebar .sticky{position:static!important}.navlinks{display:none}}
-@media(max-width:600px){nav{padding:13px 16px!important}.doc-body{padding:36px 20px 80px!important}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{border-right:none!important;border-bottom:1px solid var(--rl-line)}.sidebar .sticky{position:static!important}.navlinks{display:none!important}}
+@media(max-width:600px){#layerRows{grid-template-columns:1fr!important}nav{padding:13px 16px!important}.doc-body{padding:36px 20px 80px!important}}
 </style>
 </head>
 <body>
@@ -46,8 +51,8 @@ h1,h2,h3{margin:0}
   <a href="index.html" style="display:flex;align-items:center;gap:11px;text-decoration:none">
     <div style="width:28px;height:28px;border-radius:8px;background:var(--aurora);-webkit-mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%);mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%)"></div>
     <div style="display:flex;flex-direction:column;line-height:1">
-      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
+      <span style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
+      <span style="font-family:var(--font-mono);font-size:.54rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
     </div>
   </a>
   <div style="display:flex;align-items:center;gap:26px">
@@ -72,7 +77,7 @@ h1,h2,h3{margin:0}
   <main class="doc-body" style="padding:48px 56px 100px;max-width:840px">
     <header style="margin-bottom:48px">
       <span style="font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="kicker">TECHNICAL MANUAL</span>
-      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:2.6rem;letter-spacing:-.03em;margin:18px 0 10px;line-height:1.1" data-i18n="title">Æon Documentation</h1>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;margin:18px 0 10px;line-height:1.1" data-i18n="title">Æon Documentation</h1>
       <p style="font-size:1.12rem;color:var(--rl-ink-3);line-height:1.6;max-width:620px" data-i18n="lede">The definitive guide to building dependable LLM agents with chaos engineering at the core.</p>
     </header>
 
@@ -80,9 +85,17 @@ h1,h2,h3{margin:0}
       <h2 data-i18n="introH">Introduction</h2>
       <p data-i18n="introP1">Æon is not an LLM wrapper. It is a chaos-native runtime that wraps agent reasoning in a deterministic Safety Envelope. Most frameworks are Think → Act. Æon is Think → Verify → Act.</p>
       <div style="border:1px solid var(--rl-violet-300);background:var(--rl-violet-100);border-radius:var(--radius-md);padding:18px 22px;margin:18px 0">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;color:var(--rl-violet-700);letter-spacing:.06em" data-i18n="calloutK">WHY ÆON</div>
+        <div style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-violet-700);letter-spacing:.06em" data-i18n="calloutK">WHY ÆON</div>
         <p style="margin:8px 0 0;font-size:.96rem;color:var(--rl-ink-2)" data-i18n="introCallout">Verification happens before execution. That makes Æon suitable for high-consequence environments where an unchecked action is unacceptable.</p>
       </div>
+    </section>
+
+    <section id="concepts">
+      <h2 data-i18n="conceptsH">Concepts: from guardrails to gates</h2>
+      <p data-i18n="conceptsP">Three layers can sit between a model and the world. Æon is the third, and it composes with the first two instead of replacing them.</p>
+      <div id="conceptRows" style="display:flex;flex-direction:column;gap:10px;margin:16px 0 18px"></div>
+      <p data-i18n="conceptsP2">The unit Æon governs is the composed action: the model's reasoning plus the tool call it is about to make over REST, MCP, A2A, a shell or a browser. A deterministic function decides GO or BLOCK before anything runs.</p>
+      <p style="font-size:.92rem;color:var(--rl-ink-3)" data-i18n="whereP">Where it runs: in your own environment. Start fully local with Ollama, so your data and your chaos experiments never leave your machine, and switch providers for production without changing the agent code.</p>
     </section>
 
     <section id="install">
@@ -108,6 +121,30 @@ agent = <span class="f">Agent</span>(
     chaos_budget=<span class="f">ChaosBudget</span>(p99_ms=<span class="n">300</span>, error_rate=<span class="n">0.02</span>),
 )
 agent.<span class="f">start</span>()</pre></div></div>
+      <p data-i18n="promptP">Prefer to let a coding agent do it? Paste this prompt into Claude Code, Cursor or any coding agent.</p>
+      <div class="cw"><div class="cw-h"><span>PROMPT</span><button type="button" class="copy-btn" data-copy="#docPrompt" style="padding:3px 11px;font-size:.62rem">Copy prompt</button></div><div class="cw-b"><pre id="docPrompt" style="white-space:pre-wrap">Add Æon to this project.
+1. pip install aeon-core, then run `aeon doctor`.
+2. Find the executor that runs my agent's tool calls and wrap it with Æon's axiom engine:
+   from aeon.axioms import axiom, enforce
+   agent.executor = enforce(agent.executor)
+3. Define one deterministic axiom, @axiom(on_violation="BLOCK"), that blocks destructive tool calls unless they are explicitly approved.
+4. Run `aeon chaos run "degrade gateway latency" --blast-radius=staging` and show me the ALERT → LIMIT → BLOCK result.
+5. Run `aeon audit verify` and confirm the provenance chain replays.</pre></div></div>
+    </section>
+
+    <section id="integrate">
+      <h2 data-i18n="intH">Integrations</h2>
+      <p data-i18n="intP">The axiom engine ships as an independent module, aeon-axioms. Import it alone and wrap the executor of the framework you already run. No rewrite, no lock-in.</p>
+      <div class="cw"><div class="cw-h"><span>PYTHON</span><span>ANY FRAMEWORK</span></div><div class="cw-b"><pre><span class="k">from</span> aeon.axioms <span class="k">import</span> axiom, enforce
+
+<span class="c"># testable, versioned, deterministic</span>
+<span class="n">@axiom</span>(on_violation=<span class="s">"BLOCK"</span>)
+<span class="k">def</span> <span class="f">no_destructive_tool_call</span>(action):
+    <span class="k">return</span> action.tool <span class="k">not in</span> DESTRUCTIVE <span class="k">or</span> action.approved
+
+<span class="c"># wrap ANY executor: LangGraph, CrewAI, MCP host, A2A endpoint</span>
+agent.executor = <span class="f">enforce</span>(agent.executor)</pre></div></div>
+      <div id="intChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div>
     </section>
 
     <section id="architecture">
@@ -165,6 +202,13 @@ event=AXIOM_BLOCK  ts=2026-06-18T15:58:13Z
   prev=0x7c1a…b4  hash=<span class="f">0x9f3a…e1</span>  sig=ed25519:ok</pre></div></div>
     </section>
 
+    <section id="compliance">
+      <h2 data-i18n="compH">Compliance evidence</h2>
+      <p data-i18n="compP">Æon produces three kinds of technical evidence as a by-product of running. It does not by itself certify compliance with any standard; use it as input to your own assessment.</p>
+      <div id="compRows" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"></div>
+      <p style="margin-top:16px"><a href="industrial.dc.html#compliance" style="color:var(--rl-violet-700);font-weight:600" data-i18n="compLink">Compliance & provenance in the safety-critical guide →</a></p>
+    </section>
+
     <section id="cli">
       <h2 data-i18n="cliH">CLI reference</h2>
       <p data-i18n="cliP">The aeon command manages the full lifecycle.</p>
@@ -190,6 +234,8 @@ aeon audit verify           <span class="c"># replay the provenance chain</span>
   </main>
 </div>
 
+<footer id="aeon-footer"></footer>
+<script src="aeon-shared.js"></script>
 <script>
 const I18N={
  en:{navArch:'Architecture',navStd:'Standards',navDocs:'Docs',navUse:'Use cases',navSafety:'Safety-critical',
@@ -205,7 +251,13 @@ const I18N={
   auditH:'Audit & provenance',auditP:'Every reasoning step, tool call and axiom decision is chained into an immutable trail, recorded asynchronously, off the critical path.',
   cliH:'CLI reference',cliP:'The aeon command manages the full lifecycle.',
   cfgH:'Configuration',cfgP:'A single aeon.yaml declares the agent, its budget, and audit guarantees.',
-  gGetting:'Getting started',gCycle:'The cycle',gOps:'Operations',gRef:'Reference'},
+  gGetting:'Getting started',gCycle:'The cycle',gOps:'Operations',gRef:'Reference',
+  conceptsH:'Concepts: from guardrails to gates',conceptsP:'Three layers can sit between a model and the world. Æon is the third, and it composes with the first two instead of replacing them.',
+  conceptsP2:'The unit Æon governs is the composed action: the model\'s reasoning plus the tool call it is about to make over REST, MCP, A2A, a shell or a browser. A deterministic function decides GO or BLOCK before anything runs.',
+  whereP:'Where it runs: in your own environment. Start fully local with Ollama, so your data and your chaos experiments never leave your machine, and switch providers for production without changing the agent code.',
+  promptP:'Prefer to let a coding agent do it? Paste this prompt into Claude Code, Cursor or any coding agent.',
+  intH:'Integrations',intP:'The axiom engine ships as an independent module, aeon-axioms. Import it alone and wrap the executor of the framework you already run. No rewrite, no lock-in.',
+  compH:'Compliance evidence',compP:'Æon produces three kinds of technical evidence as a by-product of running. It does not by itself certify compliance with any standard; use it as input to your own assessment.',compLink:'Compliance & provenance in the safety-critical guide →'},
  pt:{navArch:'Arquitetura',navStd:'Padrões',navDocs:'Docs',navUse:'Casos de uso',navSafety:'Setores críticos',
   kicker:'MANUAL TÉCNICO',title:'Documentação Æon',lede:'O guia definitivo para construir agentes LLM confiáveis com chaos engineering no núcleo.',
   introH:'Introdução',introP1:'O Æon não é um wrapper de LLM. É um runtime chaos-native que envolve o raciocínio do agente num Safety Envelope determinístico. A maioria dos frameworks é Pensar → Agir. O Æon é Pensar → Verificar → Agir.',
@@ -219,36 +271,57 @@ const I18N={
   auditH:'Auditoria & proveniência',auditP:'Cada passo de raciocínio, chamada e decisão de axioma é encadeado numa trilha imutável, gravada de forma assíncrona, fora do caminho crítico.',
   cliH:'Referência da CLI',cliP:'O comando aeon gerencia todo o ciclo de vida.',
   cfgH:'Configuração',cfgP:'Um único aeon.yaml declara o agente, seu budget e as garantias de auditoria.',
-  gGetting:'Primeiros passos',gCycle:'O ciclo',gOps:'Operações',gRef:'Referência'}
+  gGetting:'Primeiros passos',gCycle:'O ciclo',gOps:'Operações',gRef:'Referência',
+  conceptsH:'Conceitos: de guardrails a gates',conceptsP:'Três camadas podem ficar entre um modelo e o mundo. O Æon é a terceira, e compõe com as duas primeiras em vez de substituí-las.',
+  conceptsP2:'A unidade que o Æon governa é a ação composta: o raciocínio do modelo mais a tool call que ele está prestes a fazer via REST, MCP, A2A, shell ou browser. Uma função determinística decide GO ou BLOCK antes de qualquer execução.',
+  whereP:'Onde roda: no seu próprio ambiente. Comece 100% local com Ollama, para que seus dados e seus experimentos de caos nunca saiam da sua máquina, e troque de provedor em produção sem mudar o código do agente.',
+  promptP:'Prefere deixar um agente de código fazer isso? Cole este prompt no Claude Code, no Cursor ou em qualquer agente de código.',
+  intH:'Integrações',intP:'O motor de axiomas é distribuído como módulo independente, o aeon-axioms. Importe só ele e envolva o executor do framework que você já usa. Sem rewrite, sem lock-in.',
+  compH:'Evidência de conformidade',compP:'O Æon gera três tipos de evidência técnica como subproduto da execução. Ele não certifica, por si só, conformidade com nenhuma norma; use-o como insumo para a sua própria avaliação.',compLink:'Conformidade e proveniência no guia safety-critical →'}
 };
-const SECTIONS=[['intro','install','quickstart'],['architecture','axioms','chaos'],['gate','audit'],['cli','config']];
+const CONCEPTS={en:[['CONTENT FILTER','Screens generated text','Output only. Blind to what the agent does next with tools.',0],['GUARDRAILS','Steer the model','Prompts, policies and LLM judges. Probabilistic, and persuadable by design.',0],['AXIOMS','Gate the composed action','Deterministic, testable decision functions enforced in code before execution.',1]],
+ pt:[['CONTENT FILTER','Filtra o texto gerado','Só output. Cego para o que o agente faz em seguida com ferramentas.',0],['GUARDRAILS','Guiam o modelo','Prompts, políticas e juízes LLM. Probabilístico e persuadível por design.',0],['AXIOMAS','Governam a ação composta','Funções de decisão determinísticas e testáveis, aplicadas em código antes da execução.',1]]};
+const COMPEV={en:[['Provenance chain','ISO 27001','Every axiom decision and Safe-State transition is hash-chained and signed. Replay it with aeon audit verify.'],['Integrity-level mapping','DO-178C / IEC 61508','Agent governance mapped onto recognised safety levels, with evidence chained for assessor review.'],['Resilience-test record','Resilience testing','Chaos runs versioned in Git and gated in CI/CD leave a repeatable record of tests under failure.']],
+ pt:[['Cadeia de proveniência','ISO 27001','Cada decisão de axioma e transição para Safe State é encadeada por hash e assinada. Reexecute com aeon audit verify.'],['Mapeamento de níveis de integridade','DO-178C / IEC 61508','Governança do agente mapeada em níveis de segurança reconhecidos, com evidência encadeada para revisão do avaliador.'],['Registro de testes de resiliência','Teste de resiliência','Execuções de caos versionadas no Git e usadas como gate no CI/CD deixam um registro repetível de testes sob falha.']]};
+const ICHIPS=['LangGraph','CrewAI','MCP servers','A2A','REST APIs','shell / browser','Ollama'];
+const SECTIONS=[['intro','concepts','install','quickstart','integrate'],['architecture','axioms','chaos'],['gate','audit','compliance'],['cli','config']];
 const GROUPKEYS=['gGetting','gCycle','gOps','gRef'];
 const GROUPCOL=['var(--rl-ink-3)','var(--rl-ink-3)','var(--rl-danger)','var(--rl-ink-3)'];
-const LBL={en:{intro:'Introduction',install:'Installation',quickstart:'Quickstart',architecture:'Architecture',axioms:'Axioms',chaos:'Chaos experiments',gate:'Resilience gate',audit:'Audit & provenance',cli:'CLI reference',config:'Configuration'},
- pt:{intro:'Introdução',install:'Instalação',quickstart:'Quickstart',architecture:'Arquitetura',axioms:'Axiomas',chaos:'Experimentos de caos',gate:'Gate de resiliência',audit:'Auditoria',cli:'CLI',config:'Configuração'}};
+const LBL={en:{intro:'Introduction',concepts:'Concepts',install:'Installation',quickstart:'Quickstart',integrate:'Integrations',architecture:'Architecture',axioms:'Axioms',chaos:'Chaos experiments',gate:'Resilience gate',audit:'Audit & provenance',compliance:'Compliance evidence',cli:'CLI reference',config:'Configuration'},
+ pt:{intro:'Introdução',concepts:'Conceitos',install:'Instalação',quickstart:'Quickstart',integrate:'Integrações',architecture:'Arquitetura',axioms:'Axiomas',chaos:'Experimentos de caos',gate:'Gate de resiliência',audit:'Auditoria',compliance:'Evidência de conformidade',cli:'CLI',config:'Configuração'}};
 const LNAMES={en:['Planning','Metrics','Detection','Execution','Control','Audit','Feedback'],pt:['Planejamento','Métricas','Detecção','Execução','Controle','Auditoria','Feedback']};
 const TAGS=['BUDGET','RRINDEX','ALERT·LIMIT','BLOCK','RaC','PROVENANCE','POLICY'];
 let lang='en',active='intro';
 function setLang(l){lang=l;document.documentElement.lang=l;
  document.getElementById('benEN').classList.toggle('on',l==='en');document.getElementById('benPT').classList.toggle('on',l==='pt');
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(I18N[l][k]!=null)el.textContent=I18N[l][k];});
- renderToc();renderLayers();}
+ renderToc();renderLayers();renderExtra();}
+function renderExtra(){
+ document.getElementById('conceptRows').innerHTML=CONCEPTS[lang].map(c=>`<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:${c[3]?'var(--rl-violet-100)':'var(--rl-paper-2)'};border:${c[3]?'1.5px solid var(--rl-violet-400)':'1px solid var(--rl-line)'};border-radius:12px;padding:14px 18px">
+  <span style="font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--rl-violet-700);min-width:110px">${c[0]}</span>
+  <span style="font-weight:600;font-size:.92rem;min-width:150px">${c[1]}</span>
+  <span style="font-size:.86rem;color:var(--rl-ink-3);line-height:1.5">${c[2]}</span></div>`).join('');
+ document.getElementById('compRows').innerHTML=COMPEV[lang].map(c=>`<div style="display:flex;gap:14px;align-items:flex-start;background:var(--rl-paper-2);border:1px solid var(--rl-line);border-radius:12px;padding:14px 18px">
+  <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:4px 10px;border-radius:999px;white-space:nowrap;margin-top:1px">${c[1]}</span>
+  <div><div style="font-weight:600;font-size:.94rem">${c[0]}</div><div style="font-size:.86rem;color:var(--rl-ink-3);line-height:1.5;margin-top:3px">${c[2]}</div></div></div>`).join('');
+ document.getElementById('intChips').innerHTML=ICHIPS.map(t=>`<span style="font-family:var(--font-mono);font-size:.72rem;color:var(--rl-ink-3);background:#fff;border:1px solid var(--rl-line);padding:6px 12px;border-radius:999px">${t}</span>`).join('');
+}
 function renderToc(){
  document.getElementById('toc').innerHTML=SECTIONS.map((grp,gi)=>`<div style="margin-bottom:22px">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:${GROUPCOL[gi]};font-weight:700;margin:0 0 8px 12px">${I18N[lang][GROUPKEYS[gi]]}</div>
+  <div style="font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:${GROUPCOL[gi]};font-weight:700;margin:0 0 8px 12px">${I18N[lang][GROUPKEYS[gi]]}</div>
   ${grp.map(id=>`<a href="#${id}" class="doc-link ${active===id?'on':''}">${LBL[lang][id]}</a>`).join('')}</div>`).join('');
 }
 function renderLayers(){
  document.getElementById('layerRows').innerHTML=LNAMES[lang].map((n,i)=>`<div style="display:flex;gap:12px;align-items:center;background:var(--rl-paper-2);border:1px solid var(--rl-line);border-radius:10px;padding:12px 14px">
-  <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.82rem;color:var(--rl-violet-700)">L${i+1}</span>
+  <span style="font-family:var(--font-mono);font-weight:700;font-size:.82rem;color:var(--rl-violet-700)">L${i+1}</span>
   <span style="font-size:.9rem;font-weight:600">${n}</span>
-  <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--rl-ink-4)">${TAGS[i]}</span></div>`).join('');
+  <span style="margin-left:auto;font-family:var(--font-mono);font-size:.6rem;color:var(--rl-ink-4)">${TAGS[i]}</span></div>`).join('');
 }
 const allIds=SECTIONS.flat();
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){active=e.target.id;
  document.querySelectorAll('.doc-link').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+active));}});},{rootMargin:'-80px 0px -65% 0px'});
 allIds.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
-renderToc();renderLayers();
+renderToc();renderLayers();renderExtra();
 </script>
 </body>
 </html>

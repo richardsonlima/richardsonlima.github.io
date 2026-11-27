@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.800
+Agents don't just talk. They act: REST, MCP, A2A, shell, browser.
+
+00:00:04.400 --> 00:00:08.800
+Filters read text. Guardrails steer the model.
+Axioms gate the action itself.
+
+00:00:09.200 --> 00:00:10.700
+Inject a controlled fault and watch
+the safety envelope react.
+
+00:00:10.800 --> 00:00:11.650
+Deviation crosses ALERT, then LIMIT.
+
+00:00:11.700 --> 00:00:13.050
+BLOCK: the kill-switch aborts in milliseconds.
+
+00:00:13.100 --> 00:00:16.800
+The agent returns to a Safe State, and the decision
+is chained into the audit trail.
+
+00:00:17.400 --> 00:00:20.800
+Every decision is hash-chained and signed.
+Replay it with aeon audit verify.
+
+00:00:21.600 --> 00:00:24.800
+Build agents that fail safe.
