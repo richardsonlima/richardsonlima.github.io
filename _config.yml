@@ -181,3 +181,6 @@ social:
   # - icon: desktop 
   #   url: /slides/
   #   desc: View my Presentations
+# MkDocs output under aeon/docs ships a stylesheet whose name starts with "_"
+include:
+  - _mkdocstrings.css
