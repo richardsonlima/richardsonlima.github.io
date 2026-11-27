@@ -15,7 +15,7 @@ o envelope de segurança reagir.
 O desvio cruza ALERT e depois LIMIT.
 
 00:00:11.700 --> 00:00:13.050
-BLOCK: o kill-switch aborta em milissegundos.
+BLOCK: o kill-switch barra a ação antes de ela executar.
 
 00:00:13.100 --> 00:00:16.800
 O agente volta a um Safe State e a decisão

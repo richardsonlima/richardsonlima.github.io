@@ -1,2 +1,4 @@
 - index hero: animated safety-envelope loop (SVG/SMIL, no external assets; freezes on the Safe State frame for prefers-reduced-motion)
 - index "How it works": 25 s explainer video (aeon-explainer.mp4 + poster) with EN and PT captions (.vtt); captions switch with the EN/PT toggle. Click-to-play, no autoplay, preload=metadata.
+- community copy: MECADE credited as inspiration (not as Æon's own evidence)
+- MECADE credited only as inspiration (no ITA/mestrado link); removed unmeasured '0.1 ms' from the proof strip label (now 'design target'), hero animation and explainer video

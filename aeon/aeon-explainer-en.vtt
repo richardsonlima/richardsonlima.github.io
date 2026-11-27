@@ -15,7 +15,7 @@ the safety envelope react.
 Deviation crosses ALERT, then LIMIT.
 
 00:00:11.700 --> 00:00:13.050
-BLOCK: the kill-switch aborts in milliseconds.
+BLOCK: the kill-switch stops the action before it runs.
 
 00:00:13.100 --> 00:00:16.800
 The agent returns to a Safe State, and the decision
