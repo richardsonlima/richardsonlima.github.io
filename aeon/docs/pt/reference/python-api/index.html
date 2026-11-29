@@ -1306,6 +1306,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.axioms.Gate.emit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.axioms.Gate.observe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3042,6 +3053,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.agents.Rejection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rejection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.Rejection.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.agents.Agent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3406,6 +3445,39 @@
     <span class="md-ellipsis">
       
         WorkflowOutput
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.deny_pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        deny_pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.max_length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        max_length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.is_transient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_transient
       
     </span>
   </a>
@@ -4745,6 +4817,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.axioms.Gate.emit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.axioms.Gate.observe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6481,6 +6564,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.agents.Rejection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rejection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.Rejection.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.agents.Agent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6845,6 +6956,39 @@
     <span class="md-ellipsis">
       
         WorkflowOutput
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.deny_pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        deny_pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.max_length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        max_length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.agents.is_transient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_transient
       
     </span>
   </a>
@@ -7292,6 +7436,53 @@ enforce mode the action does not run; in shadow mode it runs and the error is lo
     <div class="doc doc-contents ">
 
         <p>Decide whether <code>action</code> may run. Never raises.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.axioms.Gate.emit" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">emit</span>
+
+
+<a href="#aeon.axioms.Gate.emit" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">emit</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Write a record of <code>kind</code> to the audit log, in the same hash chain.</p>
+<p>For events around the gate's own decisions, such as an agent's model fallback.
+A failing sink is counted in <code>gate_errors</code>, never raised.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>kind</code> is one the gate writes itself (<code>decision</code>, <code>result</code>,
+<code>mode</code>, <code>kill_switch</code>, <code>safe_state</code>) or starts with <code>audit.</code>, so
+code outside the gate cannot write a record that reads as a verdict.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -11397,7 +11588,8 @@ raises :class:<code>aeon.axioms.ActionBlocked</code>.</p>
 
         <p>Build and run LLM agents with every tool call behind the gate.</p>
 <p>:class:<code>Agent</code> is a model, plain functions as tools, and instructions, with sessions and
-user memory (:class:<code>SqliteDb</code>), structured output, step events and human approval.
+user memory (:class:<code>SqliteDb</code>), structured output, step events, human approval, text
+guardrails and run hooks.
 :class:<code>Team</code> delegates to member agents and :class:<code>Workflow</code> runs steps in order. The
 clients reach a provider over HTTP with the standard library only; the official SDK
 clients work too. No SDK is imported here.</p>
@@ -11863,6 +12055,145 @@ client.chat.completions.create(model="qwen2.5:3b", messages=[...])  # doctest: +
 
 
 
+<h4 id="aeon.agents.Rejection" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Rejection</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aeon.agents.Rejection" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Why a guardrail stopped a run.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.Rejection.stage">stage</span></code></td>
+            <td>
+                  <code><span title="aeon.agents.guardrails.Stage">Stage</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>input</code> or <code>output</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.Rejection.guardrail">guardrail</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The guardrail's name.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.Rejection.reason">reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What it returned, or the type of the error it raised.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.Rejection.length">length</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Length of the text it rejected, in characters.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.Rejection.digest">digest</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First 16 hex digits of the text's SHA-256, to match it without storing it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.agents.Rejection.to_dict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_dict</span>
+
+
+<a href="#aeon.agents.Rejection.to_dict" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The rejection as a plain dict, for events and the audit log.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
 <h4 id="aeon.agents.Agent" class="doc doc-heading">
             <span class="doc doc-object-name doc-class-name">Agent</span>
 
@@ -12151,6 +12482,118 @@ any tool) and put the saved facts in context. Needs <code>db</code> and a user i
             </td>
             <td>
                   <code>&#39;pause&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fallback_models</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span> | <a class="autorefs autorefs-internal" title="Model
+
+
+  
+      dataclass
+   (aeon.agents.models.Model)" href="#aeon.agents.Model">Model</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Models to try, in order, when a request fails with a transient
+error (unreachable server, timeout, HTTP 404, 408, 429 or 5xx). The run stays
+on the model that answered. They must speak the same API as <code>model</code> (Chat
+Completions or Messages). <code>run.model</code> names the model that answered last.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fallback_on</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<span title="BaseException">BaseException</span>], <span title="bool">bool</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Decides which errors move to the next model. Defaults to
+:func:<code>is_transient</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input_guardrails</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="aeon.agents.guardrails.Guardrail">Guardrail</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Functions <code>(text) -&gt; reason | None</code> run on every user message
+of the turn before the first model call. A reason (or an error) stops the run
+with <code>stop_reason="input_rejected"</code>. See :mod:<code>aeon.agents.guardrails</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_guardrails</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="aeon.agents.guardrails.Guardrail">Guardrail</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same, on the final answer before it is accepted
+(<code>"output_rejected"</code>); the answer is withheld from the run and the session.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pre_hooks</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="aeon.agents.loop.Hook">Hook</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Functions <code>(run) -&gt; None</code> called once at the start of a run, before
+the input guardrails. They may change <code>run.messages</code>. An error propagates
+and ends the run there: nothing is stored and no post-run hook is called.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>post_hooks</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="aeon.agents.loop.Hook">Hook</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Functions <code>(run) -&gt; None</code> called once when a run ends (completed or
+stopped, not paused), after it is stored. An error is recorded in
+<code>run.hook_errors</code> and the audit log, and the remaining hooks still run.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -12572,6 +13015,56 @@ agent.print_response("Summarise notes.txt")  # doctest: +SKIP</p>
             <td>
               <div class="doc-md-description">
                 <p>Tool calls waiting for approval when the run is paused.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.RunOutput.model">model</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The model that answered the last request (a fallback, if one was used).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.RunOutput.fallbacks">fallbacks</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One entry per failed request that moved to the next model
+(<code>model</code>, <code>next</code>, <code>error</code>, <code>step</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.RunOutput.rejection">rejection</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Rejection
+
+
+  
+      dataclass
+   (aeon.agents.guardrails.Rejection)" href="#aeon.agents.Rejection">Rejection</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The guardrail rejection that stopped the run, if one did.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.agents.RunOutput.hook_errors">hook_errors</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"hook: Error: message"</code> for each post-run hook that raised.</p>
               </div>
             </td>
           </tr>
@@ -13751,6 +14244,166 @@ then synthesize a recommendation".</p>
 
 </div>
 
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.agents.deny_pattern" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">deny_pattern</span>
+
+
+<a href="#aeon.agents.deny_pattern" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">deny_pattern</span><span class="p">(</span>
+    <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">flags</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Guardrail</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Reject text that matches a regular expression.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>pattern</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="re.Pattern">Pattern</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The expression, searched anywhere in the text.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>reason</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The rejection reason. Defaults to naming the pattern.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>flags</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>re</code> flags; case-insensitive by default.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="re.IGNORECASE">IGNORECASE</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>no_keys = deny_pattern(r"sk-[A-Za-z0-9]{20,}", "looks like an API key")
+no_keys("my key is sk-" + "a" * 24)
+'looks like an API key'
+no_keys("hello") is None
+True</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.agents.max_length" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">max_length</span>
+
+
+<a href="#aeon.agents.max_length" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">max_length</span><span class="p">(</span><span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Guardrail</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Reject text longer than <code>limit</code> characters.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>max_length(5)("too long")
+'longer than 5 characters (8)'</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.agents.is_transient" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_transient</span>
+
+
+<a href="#aeon.agents.is_transient" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">is_transient</span><span class="p">(</span><span class="n">exc</span><span class="p">:</span> <span class="ne">BaseException</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Whether a model request error is worth sending to the next model.</p>
+<p>True for no usable response (unreachable, timeout, a reply that is not JSON), HTTP
+404 (model gone or no endpoint for the request), 408, 409, 425, 429 and 5xx, and for
+the official SDKs' connection, timeout, rate limit and server errors. False for
+anything else: bad requests, auth errors and bugs in the caller would fail the same
+way on every model.</p>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 

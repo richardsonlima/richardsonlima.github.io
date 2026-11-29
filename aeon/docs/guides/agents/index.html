@@ -848,6 +848,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fallback-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fallback models
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -855,6 +872,17 @@
     <span class="md-ellipsis">
       
         Human approval
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guardrails-and-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrails and hooks
       
     </span>
   </a>
@@ -2367,6 +2395,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fallback-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fallback models
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2374,6 +2419,17 @@
     <span class="md-ellipsis">
       
         Human approval
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guardrails-and-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardrails and hooks
       
     </span>
   </a>
@@ -2526,6 +2582,17 @@
 </tbody>
 </table>
 <p>You can also pass an official SDK client: <code>Agent("gpt-4o-mini", tools, client=openai.OpenAI())</code>. Reasoning fields the provider returns (<code>reasoning_details</code>) are sent back unchanged.</p>
+<h3 id="fallback-models">Fallback models<a class="headerlink" href="#fallback-models" title="Permanent link">&para;</a></h3>
+<p><code>fallback_models</code> lists models to try, in order, when a request fails with a transient error: an unreachable server, a timeout, HTTP 404 (the model is gone or has no endpoint for the request), 408, 429 or 5xx.</p>
+<div class="highlight"><pre><span></span><code><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="s2">"openrouter:openai/gpt-4o-mini"</span><span class="p">,</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">read_file</span><span class="p">],</span>
+    <span class="n">fallback_models</span><span class="o">=</span><span class="p">[</span><span class="s2">"openrouter:qwen/qwen3-32b"</span><span class="p">,</span> <span class="s2">"groq:llama-3.1-8b-instant"</span><span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Once a fallback answers, the run stays on it; the next run starts on the primary again. Each switch emits a <code>ModelFallback</code> event, adds an entry to <code>run.fallbacks</code> (<code>model</code>, <code>provider</code>, <code>next</code>, <code>next_provider</code>, <code>error</code>, <code>step</code>) and writes a <code>model_fallback</code> record to the gate's audit log, so a conversation that moved to another provider is on record. <code>run.model</code> names the model that answered last.</p>
+<p>Errors that every model would repeat (a bad request, a context that is too long, a wrong key, a bug in a tool spec) are raised at once, as is any error after the kill-switch was engaged. <code>fallback_on=lambda exc: ...</code> replaces that rule; the default is <code>aeon.agents.is_transient</code>. When the last model fails, its error is raised.</p>
+<p>The fallbacks have to speak the same API as the primary (Chat Completions or Messages); mixing them raises <code>ValueError</code> when the agent is built. Fields one provider adds to the conversation (<code>reasoning_details</code>, thinking blocks) are removed before it goes to the next model; a turn left empty by that is dropped. The tools, the <code>request=</code> fields and the gate stay the same whichever model answers, so keep <code>request=</code> to fields every fallback accepts. When every model fails, the <code>ModelFallback</code> events are still streamed before the error.</p>
 <h2 id="human-approval">Human approval<a class="headerlink" href="#human-approval" title="Permanent link">&para;</a></h2>
 <p>A <code>require_approval</code> rule makes a tool a <code>LIMIT</code>: the run pauses instead of running it.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.axioms.builtin</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_approval</span>
@@ -2537,6 +2604,32 @@
     <span class="n">run</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">continue_run</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="n">approve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># or approve={"delete_file": False}</span>
 </code></pre></div>
 <p><code>approval="deny"</code> refuses without pausing; <code>approval=lambda call: ...</code> decides inline. The yes applies to that one call only.</p>
+<h2 id="guardrails-and-hooks">Guardrails and hooks<a class="headerlink" href="#guardrails-and-hooks" title="Permanent link">&para;</a></h2>
+<p>A guardrail is a function <code>(text) -&gt; reason | None</code> that checks the text going in or coming out. <code>None</code> lets it through; a reason stops the run.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">deny_pattern</span><span class="p">,</span> <span class="n">max_length</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">read_file</span><span class="p">],</span>
+    <span class="n">input_guardrails</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">max_length</span><span class="p">(</span><span class="mi">4000</span><span class="p">),</span>
+        <span class="n">deny_pattern</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b\d</span><span class="si">{3}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{4}</span><span class="s2">\b"</span><span class="p">,</span> <span class="s2">"looks like an SSN"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="n">output_guardrails</span><span class="o">=</span><span class="p">[</span><span class="n">deny_pattern</span><span class="p">(</span><span class="sa">r</span><span class="s2">"sk-[A-Za-z0-9]{20,}"</span><span class="p">,</span> <span class="s2">"looks like an API key"</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"..."</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">run</span><span class="o">.</span><span class="n">stop_reason</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"input_rejected"</span><span class="p">,</span> <span class="s2">"output_rejected"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">rejection</span><span class="o">.</span><span class="n">guardrail</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">rejection</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Input guardrails</strong> check every user message of the turn (string content and text blocks) before the first model call. A rejection stops the run with <code>stop_reason="input_rejected"</code>, and no model is called. The rejected messages are removed from <code>run.messages</code>, and the rest of the conversation is kept, so a rejected message is not replayed as history, and <code>run.input</code> and the session keep a placeholder in its place.</li>
+<li><strong>Output guardrails</strong> check the final answer before it is parsed or accepted. A rejection stops the run with <code>stop_reason="output_rejected"</code>, with no retry. <code>run.content</code> and <code>run.text</code> are <code>None</code>, the answer is replaced in <code>run.messages</code>, and the session stores no output.</li>
+<li>A guardrail that raises rejects the text: a check that could not run does not pass. Any return value other than <code>None</code> rejects, including <code>""</code> and <code>False</code>.</li>
+<li>Each rejection emits a <code>GuardrailTripped</code> event and writes a <code>guardrail</code> record to the gate's audit log, with the guardrail's name, the reason, and the length and a SHA-256 prefix of the text. The text itself is not recorded.</li>
+<li>Text the model writes next to a tool call is not checked, and tool results are not either. Guardrails are not a defence against prompt injection: a tool result can still steer the model, and what keeps it from acting on that is the gate, which checks every tool call.</li>
+</ul>
+<p><code>pre_hooks</code> and <code>post_hooks</code> are functions <code>(run) -&gt; None</code>. Pre-run hooks are called once at the start of a run, before the input guardrails, and may change <code>run.messages</code>; an error raised by one propagates and ends the run there, with nothing stored and no post-run hook called. Post-run hooks are called once when the run ends, completed or stopped, after it is stored. They are not called when the run pauses for approval, only when <code>continue_run</code> finishes it. An error raised by a post-run hook is listed in <code>run.hook_errors</code> and written to the audit log as <code>hook_error</code>, and the other hooks still run, so the run is never lost.</p>
+<p>In a team, a member stopped by a guardrail reports <code>[member stopped: input_rejected]</code> to the coordinator. Workflow function steps run no guardrails.</p>
 <h2 id="sessions-and-memory">Sessions and memory<a class="headerlink" href="#sessions-and-memory" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">SqliteDb</span>
 

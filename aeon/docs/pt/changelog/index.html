@@ -2240,9 +2240,21 @@
 <p>Esta página inclui o <code>CHANGELOG.md</code> do repositório. O texto do changelog é mantido em inglês.</p>
 <h1 id="changelog_1">Changelog<a class="headerlink" href="#changelog_1" title="Permanent link">&para;</a></h1>
 <p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the project aims to follow <a href="https://semver.org/">Semantic Versioning</a> once it has a stable release.</p>
-<h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.5.1...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
-<h2 id="051-2026-11-27"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.5.0...v0.5.1">0.5.1</a> - 2026-11-27<a class="headerlink" href="#051-2026-11-27" title="Permanent link">&para;</a></h2>
+<h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.6.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="060-2026-11-29"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.5.1...v0.6.0">0.6.0</a> - 2026-11-29<a class="headerlink" href="#060-2026-11-29" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Agent(fallback_models=[...])</code>: when a model request fails with a transient error (unreachable, timeout, HTTP 404, 408, 429, 5xx), the agent moves to the next model and stays there for the rest of the run. Each switch emits a <code>ModelFallback</code> event, is listed in <code>RunOutput.fallbacks</code> and is written to the audit log; <code>RunOutput.model</code> names the model that answered. Fallbacks must speak the primary's API, and provider-specific fields are removed from the conversation before it moves. <code>fallback_on</code> and <code>aeon.agents.is_transient</code> decide which errors count.</li>
+<li><code>Agent(input_guardrails=[...], output_guardrails=[...])</code>: functions <code>(text) -&gt; reason | None</code> that check every user message of the turn before the first model call and the final answer before it is accepted. A rejection stops the run (<code>input_rejected</code>, <code>output_rejected</code>), withholds the rejected text from the run and the session, emits a <code>GuardrailTripped</code> event and writes a <code>guardrail</code> audit record with the text's length and hash, not the text. A guardrail that raises rejects. Built-ins: <code>deny_pattern</code> and <code>max_length</code> in <code>aeon.agents.guardrails</code>.</li>
+<li><code>Agent(pre_hooks=[...], post_hooks=[...])</code>: functions <code>(run) -&gt; None</code> called once at the start and once at the end of a run (not on a pause). A failing post-run hook is listed in <code>RunOutput.hook_errors</code> and audited, and the run is still stored and returned.</li>
+<li><code>Gate.emit(kind, data)</code>: write a record to the gate's audit log from code around the gate. The gate's own record kinds are refused.</li>
+</ul>
+<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Through OpenRouter on 2026-11-29: with an unreachable primary, <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> answered as fallbacks, one <code>model_fallback</code> record per run, and the gate still blocked a <code>delete_file</code> call injected through a tool result; an invalid model id (HTTP 400) raised without falling back. An output guardrail for API keys stopped both models from printing a key held in a tool result (<code>output_rejected</code>), with the key absent from the answer, the assistant messages and the audit records. Single runs, not rates: see Known limits.</li>
+</ul>
+<h2 id="051-2026-11-27"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.5.0...v0.5.1">0.5.1</a> - 2026-11-27<a class="headerlink" href="#051-2026-11-27" title="Permanent link">&para;</a></h2>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>aeon.agents</code>: an agent SDK with every tool call behind the gate. <code>Agent</code> takes a <code>provider:model</code> string (OpenRouter, OpenAI, Anthropic, Groq, Ollama, any Chat Completions server) and plain functions as tools, and adds instructions, sessions and user memory in SQLite (<code>SqliteDb</code>), human approval (<code>require_approval</code> pauses the run, <code>continue_run</code> resumes it), structured output from a dataclass, Pydantic model or JSON schema, step events with <code>run(stream=True)</code>, <code>print_response</code>, <code>cli_app</code> and a debug mode. The loop stops before the next model call on the kill-switch or Safe State.</li>
 <li><code>Team</code> (members are gated tools of a coordinator) and <code>Workflow</code> (steps over agents, teams and functions, stopping at the first step that does not complete).</li>
@@ -2254,13 +2266,13 @@
 <ul>
 <li>README links are absolute, so they work on the PyPI page.</li>
 </ul>
-<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_1">Evidence<a class="headerlink" href="#evidence_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The agent loop ran against real models through OpenRouter on 2026-11-27 (<code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code>, <code>google/gemini-2.5-flash-lite</code>, and <code>openai/gpt-5-nano</code> with reasoning). Single runs, not rates: see Known limits.</li>
 </ul>
 <h2 id="050-2026-11-27"><a href="https://github.com/richardsonlima/aeon-core/releases/tag/v0.5.0">0.5.0</a> - 2026-11-27<a class="headerlink" href="#050-2026-11-27" title="Permanent link">&para;</a></h2>
 <p>The v0.5.0 rewrite, published to PyPI as <code>aeon-core</code> 0.5.0. The previous code is kept at tag <code>v0.4.0-ULTRA</code>.</p>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>aeon.axioms</code>: <code>@axiom</code>, <code>enforce</code>, <code>Gate</code>, the autonomy levels <code>GO</code>, <code>ALERT</code>, <code>LIMIT</code> and <code>BLOCK</code>, per-agent Safe State, a kill-switch, and shadow mode as the default. The gate fails safe: an axiom or gate error blocks the action in enforce mode and is recorded in shadow mode. No third-party dependencies.</li>
 <li><code>aeon.axioms.builtin</code>: <code>deny_tools</code>, <code>allow_tools</code>, <code>rate_limit</code>, <code>deny_arg_pattern</code> and <code>require_approval</code>.</li>

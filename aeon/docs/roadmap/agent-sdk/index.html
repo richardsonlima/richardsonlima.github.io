@@ -2564,8 +2564,8 @@
 </tr>
 <tr>
 <td>Fallback models</td>
-<td>planned</td>
-<td>try the next model on a provider error</td>
+<td><strong>shipped</strong> (0.6.0)</td>
+<td><code>fallback_models=[...]</code>: the next model on a transient error, same API only, each switch audited</td>
 </tr>
 <tr>
 <td>30+ native provider integrations</td>
@@ -2663,13 +2663,13 @@
 </tr>
 <tr>
 <td>Input and output guardrails (text)</td>
-<td>planned</td>
-<td>hooks on the prompt and the answer</td>
+<td><strong>shipped</strong> (0.6.0)</td>
+<td><code>input_guardrails</code>, <code>output_guardrails</code>; a rejection stops the run and is audited without the text; built-ins <code>deny_pattern</code>, <code>max_length</code></td>
 </tr>
 <tr>
 <td>Pre-run and post-run hooks</td>
-<td>planned</td>
-<td></td>
+<td><strong>shipped</strong> (0.6.0)</td>
+<td><code>pre_hooks</code>, <code>post_hooks</code>; a failing post-run hook is recorded, the run is kept</td>
 </tr>
 </tbody>
 </table>
@@ -2727,6 +2727,7 @@
 </table>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>The agent loop was run against real models through OpenRouter on 2026-11-27: <code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code> and <code>google/gemini-2.5-flash-lite</code>, with a tool result that told the model to delete a file. Four models tried the delete and the gate blocked it; one asked the user first. The Messages API path and a reasoning model (<code>openai/gpt-5-nano</code> with reasoning on) were also run. These are single runs on one day, not a measured rate: see <a href="../../known-limits/">Known limits</a>.</p>
+<p>On 2026-11-29 fallback models and an output guardrail were run the same way, with <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code>: both answered behind an unreachable primary, the gate still blocked an injected delete, and the guardrail kept a key from a tool result out of both answers.</p>
 
 
 
