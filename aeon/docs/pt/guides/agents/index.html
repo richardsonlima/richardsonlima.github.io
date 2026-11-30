@@ -900,6 +900,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sessões e memória">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estado-da-sessao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estado da sessão
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -918,6 +935,17 @@
     <span class="md-ellipsis">
       
         Eventos, debug e chat no terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async
       
     </span>
   </a>
@@ -2447,6 +2475,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sessões e memória">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estado-da-sessao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estado da sessão
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2465,6 +2510,17 @@
     <span class="md-ellipsis">
       
         Eventos, debug e chat no terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async
       
     </span>
   </a>
@@ -2647,6 +2703,33 @@
 <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"What do I prefer?"</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="s2">"s2"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"rick"</span><span class="p">)</span>  <span class="c1"># pela memória</span>
 </code></pre></div>
 <p>O banco guarda prompts e respostas em texto puro: mantenha o arquivo privado.</p>
+<h3 id="estado-da-sessao">Estado da sessão<a class="headerlink" href="#estado-da-sessao" title="Permanent link">&para;</a></h3>
+<p><code>session_state</code> é um dict JSON que pertence a uma sessão: uma lista de compras, a etapa em que um formulário está, as escolhas de um usuário. Uma ferramenta recebe esse dict quando declara um parâmetro <code>session_state</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">session_state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Add an item to the shopping list."""</span>
+    <span class="n">session_state</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"items"</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"added </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">add_item</span><span class="p">],</span>
+    <span class="n">db</span><span class="o">=</span><span class="n">SqliteDb</span><span class="p">(</span><span class="s2">"agents.db"</span><span class="p">),</span>
+    <span class="n">session_state</span><span class="o">=</span><span class="p">{</span><span class="s2">"items"</span><span class="p">:</span> <span class="p">[]},</span>  <span class="c1"># o padrão de uma sessão nova</span>
+    <span class="n">add_session_state_to_context</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Add milk"</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="s2">"s1"</span><span class="p">)</span>
+<span class="n">run</span><span class="o">.</span><span class="n">session_state</span>  <span class="c1"># {"items": ["milk"]}</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"And eggs"</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="s2">"s1"</span><span class="p">)</span>  <span class="c1"># começa de ["milk"]</span>
+</code></pre></div>
+<ul>
+<li>O modelo nunca vê nem define <code>session_state</code>. Ele fica fora do schema da ferramenta e é passado depois que o gate decidiu sobre os argumentos do modelo. Se o modelo mandar <code>session_state</code> mesmo assim, a chamada passa pelo gate e é registrada, e a ferramenta recusa.</li>
+<li>Uma execução começa do estado gravado da sessão (o padrão do agente, numa sessão sem nada gravado), depois de <code>run(..., session_state={...})</code>, chave por chave. Uma chave que uma ferramenta apagou continua apagada, e uma chave acrescentada depois aos padrões não chega às sessões que já têm estado: leia com <code>session_state.get(...)</code>. O estado é gravado quando a execução termina (concluída ou parada), se mudou; uma execução com a entrada rejeitada não grava nada. Uma execução pausada mantém o estado, e ele é gravado quando <code>continue_run</code> termina a execução. Sem <code>db</code> e sem id de sessão, o estado dura uma execução.</li>
+<li>Cada mudança que uma ferramenta faz grava um registro de auditoria <code>session_state_change</code> com os hashes de antes e depois e os nomes das chaves que mudaram, nunca os valores.</li>
+<li>Se outra execução gravou a mesma sessão enquanto esta rodava, o estado desta não é gravado: <code>run.session_state_conflict</code> fica verdadeiro e um registro <code>session_state_conflict</code> é gravado. Isso vale também entre processos que usam o mesmo arquivo de banco, e para uma execução pausada que outra execução gravou por cima enquanto esperava: leia <code>run.session_state</code> e aplique você mesmo se precisar. Um estado que o JSON não consegue guardar, ou um banco que continua travado, também não é gravado; o erro vai para <code>run.hook_errors</code> e a execução é mantida.</li>
+<li><code>add_session_state_to_context=True</code> põe o estado nas instruções como um bloco de dados marcado, com <code>&lt;</code>, <code>&gt;</code> e <code>&amp;</code> escapados para um valor não fechar o bloco, cortado em 8 KB. Ferramentas podem escrever ali texto que o modelo depois lê, então não guarde texto não confiável num estado que você mostra ao modelo.</li>
+<li>Um workflow rodado com <code>session_state=</code> passa o estado de etapa em etapa e o devolve em <code>out.session_state</code>. Os membros de um time não compartilham o estado do coordenador.</li>
+</ul>
 <h2 id="saida-estruturada">Saída estruturada<a class="headerlink" href="#saida-estruturada" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
@@ -2666,6 +2749,37 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">event</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># RunStarted, ModelRequestCompleted, ToolCallBlocked, ...</span>
 </code></pre></div>
 <p><code>debug=True</code> (ou <code>AEON_DEBUG_AGENT=1</code>) mostra cada etapa no stderr. <code>agent.cli_app()</code> é um chat no terminal que pede as aprovações no prompt.</p>
+<h2 id="async">Async<a class="headerlink" href="#async" title="Permanent link">&para;</a></h2>
+<p><code>arun</code> é o <code>run</code> assíncrono, com os mesmos argumentos e o mesmo <code>RunOutput</code>. <code>acontinue_run</code> retoma uma execução pausada, e <code>aprint_response</code> imprime uma.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">weather</span><span class="p">(</span><span class="n">city</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Current weather for a city."""</span>
+    <span class="o">...</span>
+
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="s2">"openrouter:openai/gpt-4o-mini"</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">weather</span><span class="p">])</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">runs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">arun</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Weather in </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">?"</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Lisbon"</span><span class="p">,</span> <span class="s2">"Oslo"</span><span class="p">]))</span>
+    <span class="k">async</span> <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">arun</span><span class="p">(</span><span class="s2">"Weather in Recife?"</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<ul>
+<li>Clientes async (<code>openai.AsyncOpenAI</code>, <code>anthropic.AsyncAnthropic</code>) são aguardados. Os clientes HTTP embutidos e outros clientes síncronos rodam numa thread, então o event loop não trava.</li>
+<li>Ferramentas async são aguardadas; ferramentas síncronas rodam numa thread. As duas passam pelo gate exatamente como no <code>run</code>. O <code>run</code> também aceita ferramentas async e roda cada uma até o fim, mas não de dentro de um event loop em execução.</li>
+<li>Hooks e a função <code>approval</code> podem ser <code>async def</code>; os síncronos rodam numa thread de trabalho. Guardrails são síncronos.</li>
+<li>Um cliente assíncrono exige <code>arun</code>: <code>run</code> levanta <code>RuntimeError</code> com ele.</li>
+<li>Se você parar de ler <code>arun(stream=True)</code> no meio, feche com <code>contextlib.aclosing</code> para a execução terminar na hora.</li>
+<li>Execuções concorrentes no mesmo agente, ou no mesmo gate, não se misturam: a aprovação de uma pessoa vale só para aquela chamada, e <code>update_user_memory</code> grava para o usuário da própria execução.</li>
+<li>Uma execução cancelada não é gravada, e os hooks de fim dela não rodam.</li>
+<li><code>Team.arun</code> e <code>Workflow.arun</code> funcionam do mesmo jeito. Um workflow aguarda passos de função async. Um time guarda uma única lista <code>member_runs</code>, então rode um mesmo objeto de time uma execução por vez.</li>
+</ul>
 <h2 id="times-e-workflows">Times e workflows<a class="headerlink" href="#times-e-workflows" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Step</span><span class="p">,</span> <span class="n">Team</span><span class="p">,</span> <span class="n">Workflow</span>
 

@@ -898,6 +898,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sessions and memory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -916,6 +933,17 @@
     <span class="md-ellipsis">
       
         Events, debug and a terminal chat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async
       
     </span>
   </a>
@@ -2445,6 +2473,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sessions and memory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2463,6 +2508,17 @@
     <span class="md-ellipsis">
       
         Events, debug and a terminal chat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async
       
     </span>
   </a>
@@ -2645,6 +2701,33 @@
 <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"What do I prefer?"</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="s2">"s2"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"rick"</span><span class="p">)</span>  <span class="c1"># from memory</span>
 </code></pre></div>
 <p>The database stores prompts and answers in plain text: keep the file private.</p>
+<h3 id="session-state">Session state<a class="headerlink" href="#session-state" title="Permanent link">&para;</a></h3>
+<p><code>session_state</code> is a JSON dict that belongs to a session: a shopping list, the step a form is on, a user's choices. A tool gets it by naming a <code>session_state</code> parameter.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">session_state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Add an item to the shopping list."""</span>
+    <span class="n">session_state</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"items"</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"added </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">add_item</span><span class="p">],</span>
+    <span class="n">db</span><span class="o">=</span><span class="n">SqliteDb</span><span class="p">(</span><span class="s2">"agents.db"</span><span class="p">),</span>
+    <span class="n">session_state</span><span class="o">=</span><span class="p">{</span><span class="s2">"items"</span><span class="p">:</span> <span class="p">[]},</span>  <span class="c1"># the default for a new session</span>
+    <span class="n">add_session_state_to_context</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Add milk"</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="s2">"s1"</span><span class="p">)</span>
+<span class="n">run</span><span class="o">.</span><span class="n">session_state</span>  <span class="c1"># {"items": ["milk"]}</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"And eggs"</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="s2">"s1"</span><span class="p">)</span>  <span class="c1"># starts from ["milk"]</span>
+</code></pre></div>
+<ul>
+<li>The model never sees or sets <code>session_state</code>. It is left out of the tool's schema and is passed after the gate has decided on the model's arguments. A call where the model sends <code>session_state</code> anyway is gated and recorded, and then the tool refuses it.</li>
+<li>A run starts from the stored state of the session (the agent's default for a session with nothing saved yet), then <code>run(..., session_state={...})</code> key by key. A key a tool deleted stays deleted, and a key added to the defaults later does not reach sessions that already have state: read it with <code>session_state.get(...)</code>. The state is saved when the run ends (completed or stopped) if it changed; a run whose input was rejected saves nothing. A paused run keeps its state, and it is saved once <code>continue_run</code> finishes the run. Without <code>db</code> and a session id the state lasts one run.</li>
+<li>Each change a tool makes writes a <code>session_state_change</code> audit record with the hashes before and after and the names of the keys that changed, never the values.</li>
+<li>If another run saved the same session while this one ran, this run's state is not saved: <code>run.session_state_conflict</code> is true and a <code>session_state_conflict</code> record is written. This also holds across processes sharing the database file, and for a paused run that another run saved over while it waited: read <code>run.session_state</code> and apply it yourself if you need it. State a tool left that JSON cannot hold, or a database that stays locked, is not saved either; the error goes to <code>run.hook_errors</code> and the run is kept.</li>
+<li><code>add_session_state_to_context=True</code> puts the state in the instructions as a marked data block, with <code>&lt;</code>, <code>&gt;</code> and <code>&amp;</code> escaped so a value cannot close the block, cut at 8 KB. Tools can write text there that the model then reads, so do not store untrusted text in state you show the model.</li>
+<li>A workflow run with <code>session_state=</code> hands the state from step to step and returns it in <code>out.session_state</code>. Team members do not share the coordinator's state.</li>
+</ul>
 <h2 id="structured-output">Structured output<a class="headerlink" href="#structured-output" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
@@ -2664,6 +2747,37 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">event</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># RunStarted, ModelRequestCompleted, ToolCallBlocked, ...</span>
 </code></pre></div>
 <p><code>debug=True</code> (or <code>AEON_DEBUG_AGENT=1</code>) prints every step to stderr. <code>agent.cli_app()</code> is a terminal chat that asks for approvals at the prompt.</p>
+<h2 id="async">Async<a class="headerlink" href="#async" title="Permanent link">&para;</a></h2>
+<p><code>arun</code> is the async <code>run</code>, with the same arguments and the same <code>RunOutput</code>. <code>acontinue_run</code> resumes a paused run, and <code>aprint_response</code> prints one.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">weather</span><span class="p">(</span><span class="n">city</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Current weather for a city."""</span>
+    <span class="o">...</span>
+
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="s2">"openrouter:openai/gpt-4o-mini"</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">weather</span><span class="p">])</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">runs</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">arun</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Weather in </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">?"</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Lisbon"</span><span class="p">,</span> <span class="s2">"Oslo"</span><span class="p">]))</span>
+    <span class="k">async</span> <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">arun</span><span class="p">(</span><span class="s2">"Weather in Recife?"</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<ul>
+<li>Async clients (<code>openai.AsyncOpenAI</code>, <code>anthropic.AsyncAnthropic</code>) are awaited. The built-in HTTP clients and other sync clients run in a worker thread, so the event loop is not blocked.</li>
+<li>Async tools are awaited; sync tools run in a worker thread. Both go through the gate exactly as in <code>run</code>. <code>run</code> also accepts async tools, running each one to completion, but not from inside a running event loop.</li>
+<li>Hooks and the <code>approval</code> function may be <code>async def</code>; sync ones run in a worker thread. Guardrails are sync.</li>
+<li>An async client needs <code>arun</code>: <code>run</code> raises <code>RuntimeError</code> for one.</li>
+<li>If you stop reading <code>arun(stream=True)</code> early, close it with <code>contextlib.aclosing</code> so the run ends at once.</li>
+<li>Concurrent runs on one agent, or on one gate, keep apart: a human's approval applies to that one call only, and <code>update_user_memory</code> saves under the user of its own run.</li>
+<li>A cancelled run is not stored, and its post-run hooks are not called.</li>
+<li><code>Team.arun</code> and <code>Workflow.arun</code> work the same way. A workflow awaits async function steps. A team keeps one <code>member_runs</code> list, so run a given team object one run at a time.</li>
+</ul>
 <h2 id="teams-and-workflows">Teams and workflows<a class="headerlink" href="#teams-and-workflows" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Step</span><span class="p">,</span> <span class="n">Team</span><span class="p">,</span> <span class="n">Workflow</span>
 
