@@ -2368,7 +2368,7 @@
 <h1 id="on-core">Æon Core<a class="headerlink" href="#on-core" title="Permanent link">&para;</a></h1>
 <p>O Æon é um runtime Python gratuito e de código aberto que <strong>controla as ações de agentes LLM</strong> e <strong>injeta falhas controladas</strong> para verificar se eles falham de forma segura.</p>
 <p>Você envolve a função pela qual o agente executa ferramentas. Antes de cada chamada, um gate pequeno e síncrono decide: seguir, alertar, limitar ou bloquear. Depois da chamada, um caminho assíncrono grava um log de auditoria encadeado por hash e compara o agente com a sua própria baseline. Campanhas de caos então quebram coisas de propósito (um timeout, uma saída de ferramenta envenenada, um 429) e informam se o gate pegou, com falsos positivos e falhas impressos ao lado dos acertos.</p>
-<p><em>Inspirado no framework MECADE (engenharia do caos para confiabilidade); um projeto independente, sem relação com nenhum programa acadêmico.</em></p>
+
 <div class="admonition warning">
 <p class="admonition-title">Status: alfa, v0.5.0 em desenvolvimento</p>
 <p>Alfa, publicado no PyPI como <code>aeon-core</code>. O gate, a cadeia de auditoria, o orçamento, o catálogo de falhas, as campanhas, os adaptadores, o runtime e os servidores MCP estão implementados e testados. Registros de auditoria assinados, uma âncora externa para a cadeia, um backend Postgres e qualquer teste contra um LLM real <strong>não foram construídos</strong>. Leia <a href="known-limits/">Limites conhecidos</a> antes de depender dele.</p>
@@ -2494,7 +2494,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Apache-2.0. Inspired by the MECADE framework; an independent project.
+      Apache-2.0.
     </div>
   
   
