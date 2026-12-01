@@ -40,7 +40,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
 .cm-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
 .tablewrap{border:1px solid var(--rl-line);border-radius:var(--radius-xl);overflow:hidden;background:#fff}
 @media(max-width:900px){.stack-grid{grid-template-columns:1fr}.rail{position:static!important}.navlinks{display:none!important}}
-@media(max-width:600px){.cm-grid{grid-template-columns:1fr}nav{padding:13px 16px!important}h1{font-size:2.1rem!important}.tablewrap{overflow-x:auto}}
+@media(max-width:600px){.lyr{grid-template-columns:44px minmax(0,1fr)!important;gap:12px!important;padding:16px 18px!important}.lyr>*:last-child{grid-column:2/-1;justify-self:start}.cm-grid{grid-template-columns:1fr}nav{padding:13px 16px!important}h1{font-size:2.1rem!important}.tablewrap{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -58,7 +58,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
     <div class="navlinks" style="display:flex;gap:24px">
       <a href="core.dc.html" class="nav-a on" data-i18n="navArch">Architecture</a>
       <a href="standards.dc.html" class="nav-a" data-i18n="navStd">Standards</a>
-      <a href="docs.dc.html" class="nav-a" data-i18n="navDocs">Docs</a>
+      <a href="docs/" data-doc="" class="nav-a" data-i18n="navDocs">Docs</a>
       <a href="personal-assistant.dc.html" class="nav-a" data-i18n="navUse">Use cases</a>
       <a href="industrial.dc.html" class="nav-a" data-i18n="navSafety">Safety-critical</a>
     </div>
@@ -66,7 +66,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
       <button class="lang-b on" id="benEN" onclick="setLang('en')">EN</button>
       <button class="lang-b" id="benPT" onclick="setLang('pt')">PT</button>
     </div>
-    <a href="docs.dc.html" class="btn-ink" data-i18n="navInstall">Install</a>
+    <a href="docs/get-started/install/" data-doc="get-started/install/" class="btn-ink" data-i18n="navInstall">Install</a>
   </div>
 </nav>
 
