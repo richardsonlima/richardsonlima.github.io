@@ -1,3 +1,10 @@
+## 2026-12-02 (audit against aeon-core 0.7.0)
+
+- core: the seven-layer loop (FMEA, RRIndex, service mesh, GitOps, on-chain provenance, self-evolving policy) replaced by the seven real components an action passes through: agent, gate, approval, Safe State, monitor, audit chain, chaos campaigns; measured gate latency with its context; integration chips limited to what exists (no A2A, CrewAI, shell or browser); component table with the real modules and commands
+- standards: four verdicts with their real semantics and default CUSUM thresholds; budget and absolute envelope as implemented; audit table with measured figures and stated limits instead of blockchain-style requirements (500 ms, permissioned, smart contracts, on-chain); conventions limited to what the code does
+- personal-assistant: build guide rewritten on the real API (aeon.agents.Agent with "provider:model", Gate(registry(), monitor=Monitor(Budget(...))), @axiom from aeon.axioms, deny_pattern guardrail, cli_app, aeon chaos run "poisoned output", aeon report); removed playwright, Capability, aeon.integrations, Telegram, Discord, AWS Bedrock and the standalone aeon-axioms package; providers match the agent SDK (Ollama, OpenRouter, OpenAI, Anthropic, Groq); snippets run against aeon-core main
+- footers: "Alpha · not certified"
+
 ## 2026-12-02 (later)
 
 - scenarios.dc.html: all six scenarios playable: satellite ground segment, infusion pump (soft limit as LIMIT with clinician approval, hard limit as BLOCK), aircraft maintenance (inspector sign-off, append-only records), lab automation (immutable results, edited log caught by aeon audit verify with its stated limit), aerospace factory (cure profile drift, door interlock), patient-note injection (the gate judges the action, plus a residual-risk act where an in-range injected change passes); scenario is linkable by URL hash (#pump, #mro, #lims, #fab, #ehr)

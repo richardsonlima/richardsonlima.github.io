@@ -74,8 +74,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
   <div style="position:absolute;inset:0;background:var(--hero-wash);pointer-events:none"></div>
   <div style="position:relative;max-width:920px;margin:0 auto;padding:84px 24px 56px;text-align:center">
     <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="eyebrow">CORE ARCHITECTURE</span>
-    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">The resilience runtime,</span> <span class="aurora-text" data-i18n="h1b">engineered as a loop.</span></h1>
-    <p style="font-size:1.16rem;line-height:1.6;color:var(--rl-ink-2);margin:22px auto 0;max-width:660px" data-i18n="sub">Æon orchestrates seven interdependent layers into a closed cybernetic cycle. Observability intelligence is logically separated from fault execution, so deterministic protection never waits on anything slow.</p>
+    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">A gate on every action,</span> <span class="aurora-text" data-i18n="h1b">and the evidence around it.</span></h1>
+    <p style="font-size:1.16rem;line-height:1.6;color:var(--rl-ink-2);margin:22px auto 0;max-width:660px" data-i18n="sub">Æon is a gate that decides on every tool call, an audit chain that records each decision, a behavioural monitor that watches what ran, and chaos campaigns that test the whole. It is alpha software; the limits are published.</p>
   </div>
 </header>
 
@@ -84,14 +84,14 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
     <div id="stack" style="display:flex;flex-direction:column;gap:10px"></div>
     <div class="rail" style="position:sticky;top:96px;display:flex;flex-direction:column;gap:14px;font-family:var(--font-mono)">
       <div style="border:1.5px solid var(--rl-cyan-400);border-radius:var(--radius-md);padding:14px;background:var(--rl-cyan-100)">
-        <div style="font-size:.72rem;font-weight:700;color:var(--rl-cyan-600)">MON</div>
-        <div style="font-size:.66rem;color:var(--rl-ink-3);margin-top:5px;line-height:1.45" data-i18n="monNote">Layers 1–3 observe and decide. Critical path.</div>
+        <div style="font-size:.72rem;font-weight:700;color:var(--rl-cyan-600)">DECISION · 1–4</div>
+        <div style="font-size:.66rem;color:var(--rl-ink-3);margin-top:5px;line-height:1.45" data-i18n="monNote">Steps 1 to 4 are on the decision path: in your process, before the tool runs.</div>
       </div>
       <div style="border:1.5px solid var(--rl-violet-400);border-radius:var(--radius-md);padding:14px;background:var(--rl-violet-100)">
-        <div style="font-size:.72rem;font-weight:700;color:var(--rl-violet-700)">COM</div>
-        <div style="font-size:.66rem;color:var(--rl-ink-3);margin-top:5px;line-height:1.45" data-i18n="comNote">Layers 4–5 execute and contain. Acts on MON signals.</div>
+        <div style="font-size:.72rem;font-weight:700;color:var(--rl-violet-700)">OBSERVATION · 5–6</div>
+        <div style="font-size:.66rem;color:var(--rl-ink-3);margin-top:5px;line-height:1.45" data-i18n="comNote">Steps 5 and 6 observe what ran; their findings reach the next decision.</div>
       </div>
-      <div style="font-size:.62rem;color:var(--rl-ink-4);line-height:1.5;padding:4px 2px">↻ <span data-i18n="feedbackNote">Feedback (L6–L7) closes the loop asynchronously, negative entropy refines the next cycle.</span></div>
+      <div style="font-size:.62rem;color:var(--rl-ink-4);line-height:1.5;padding:4px 2px">↻ <span data-i18n="feedbackNote">Campaigns (7) test the whole path. Budgets are recalibrated by people, from reports.</span></div>
     </div>
   </div>
 </section>
@@ -99,21 +99,21 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
 <section style="position:relative;z-index:1;background:linear-gradient(180deg,#fff,var(--rl-paper-2));border-top:1px solid var(--rl-line);border-bottom:1px solid var(--rl-line)">
   <div style="max-width:1100px;margin:0 auto;padding:72px 24px">
     <div style="max-width:620px;margin:0 0 36px">
-      <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="sepEyebrow">THE COM/MON PRINCIPLE</span>
-      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.2vw,2.5rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="sepTitle">Detection and execution, deliberately decoupled</h2>
-      <p style="font-size:1.04rem;color:var(--rl-ink-2);margin:14px 0 0;line-height:1.6" data-i18n="sepSub">Borrowed from avionics command-and-monitor architecture: the part that watches is never the part that acts. That separation is what lets BLOCK fire in milliseconds, independent of anything downstream.</p>
+      <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="sepEyebrow">DECISION AND OBSERVATION</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.2vw,2.5rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="sepTitle">What runs before the tool, and what runs after</h2>
+      <p style="font-size:1.04rem;color:var(--rl-ink-2);margin:14px 0 0;line-height:1.6" data-i18n="sepSub">The gate decides in the calling process, before the tool runs: p99 15.0 µs with 10 axioms, worst single call 195 µs (one Apple M1, audit off; no real-time bound). Audit writes go through a bounded queue off that path; with the JSONL audit on, the worst decision measured was 3.4 ms.</p>
     </div>
     <div class="cm-grid">
       <div style="background:#fff;border:1px solid var(--rl-line);border-radius:var(--radius-xl);padding:32px;box-shadow:var(--shadow-sm)">
-        <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-cyan-600);background:var(--rl-cyan-100);padding:4px 10px;border-radius:999px">L3 · MONITOR</span>
-        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:16px 0 0" data-i18n="monTitle">Observe &amp; decide</h3>
-        <p style="font-size:.95rem;color:var(--rl-ink-2);margin:10px 0 0;line-height:1.55" data-i18n="monBody">Gray-failure detection over live telemetry. Computes the deviation integral and fires ALERT / LIMIT against the Safety Envelope, with zero coupling to execution.</p>
+        <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-cyan-600);background:var(--rl-cyan-100);padding:4px 10px;border-radius:999px">GATE · DECISION PATH</span>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:16px 0 0" data-i18n="monTitle">Decide</h3>
+        <p style="font-size:.95rem;color:var(--rl-ink-2);margin:10px 0 0;line-height:1.55" data-i18n="monBody">Axioms run on each tool call: the tool, its arguments, the agent and whether a human approved it. The kill switch is checked first. BLOCK stops the action and moves the agent to Safe State; LIMIT holds it until approved.</p>
       </div>
-      <div style="font-family:var(--font-mono);font-size:.8rem;color:var(--rl-ink-3);text-align:center;line-height:1.4">⟷<br><span style="font-size:.6rem" data-i18n="decoupled">decoupled</span></div>
+      <div style="font-family:var(--font-mono);font-size:.8rem;color:var(--rl-ink-3);text-align:center;line-height:1.4">⟷<br><span style="font-size:.6rem" data-i18n="decoupled">next decision</span></div>
       <div style="background:#fff;border:1px solid var(--rl-line);border-radius:var(--radius-xl);padding:32px;box-shadow:var(--shadow-sm)">
-        <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:4px 10px;border-radius:999px">L4 · COMMAND</span>
-        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:16px 0 0" data-i18n="comTitle">Execute &amp; contain</h3>
-        <p style="font-size:.95rem;color:var(--rl-ink-2);margin:10px 0 0;line-height:1.55" data-i18n="comBody">Controlled fault injection and the deterministic kill-switch. On a LIMIT signal, BLOCK aborts within milliseconds and drives the agent to a Safe State.</p>
+        <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:4px 10px;border-radius:999px">MONITOR · OBSERVATION PATH</span>
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.3rem;margin:16px 0 0" data-i18n="comTitle">Observe</h3>
+        <p style="font-size:.95rem;color:var(--rl-ink-2);margin:10px 0 0;line-height:1.55" data-i18n="comBody">After a tool runs, its latency and errors feed a per-agent baseline. A CUSUM score raises ALERT, LIMIT or BLOCK on the next decision, and an absolute envelope (p99_ms, error_rate, max_cost, max_tokens) needs no calibration.</p>
       </div>
     </div>
   </div>
@@ -121,20 +121,20 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
 
 <section style="position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:72px 24px">
   <div style="background:linear-gradient(100deg,var(--rl-violet-100),var(--rl-cyan-100));border:1px solid var(--rl-violet-300);border-radius:var(--radius-xl);padding:32px 36px">
-    <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px">aeon-axioms · L3→L4</span>
-    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:-.025em;margin:16px 0 0" data-i18n="odaT">The enforcement point between thought and action</h2>
-    <p style="font-size:1.02rem;color:var(--rl-ink-2);line-height:1.6;margin:12px 0 0;max-width:820px" data-i18n="odaD">Operational Deterministic Axioms sit exactly on the L3→L4 boundary: every composed action, the LLM reasoning plus the tool call it would trigger over REST APIs, MCP servers or A2A, passes through them before execution. This is where COM/MON becomes concrete, and the engine ships as a standalone module that composes with content filters and role-aware guardrails rather than replacing them.</p>
+    <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px">aeon.axioms</span>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:-.025em;margin:16px 0 0" data-i18n="odaT">Where the gate sits</h2>
+    <p style="font-size:1.02rem;color:var(--rl-ink-2);line-height:1.6;margin:12px 0 0;max-width:820px" data-i18n="odaD">Axioms are plain Python functions the gate runs on each tool call before it executes. The gate sees the call, not the model's reasoning, and it covers only calls that go through it: wrap your executor with enforce, use a ToolBox, the agent SDK or one of the adapters. Text guardrails on prompts and answers live in the agent SDK and work alongside axioms.</p>
     <div id="odaChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"></div>
   </div>
 </section>
-    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.2vw,2.5rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="subTitle">What lives in each layer</h2>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.2vw,2.5rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="subTitle">What ships in aeon-core</h2>
   </div>
   <div class="tablewrap">
     <table style="width:100%;border-collapse:collapse">
       <thead><tr style="background:var(--rl-paper-3)">
-        <th style="text-align:left;padding:16px 22px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thLayer">Layer</th>
-        <th style="text-align:left;padding:16px 22px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thSub">Subsystem</th>
-        <th style="text-align:left;padding:16px 22px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thPurpose">Core purpose</th>
+        <th style="text-align:left;padding:16px 22px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thLayer">Component</th>
+        <th style="text-align:left;padding:16px 22px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thSub">Where</th>
+        <th style="text-align:left;padding:16px 22px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rl-ink-3);font-weight:700" data-i18n="thPurpose">What it does</th>
       </tr></thead>
       <tbody id="subBody"></tbody>
     </table>
@@ -146,71 +146,53 @@ tbody tr{transition:background .2s}tbody tr:hover{background:var(--rl-violet-100
 
 <script>
 const I18N={
- en:{navArch:'Architecture',navStd:'Standards',navDocs:'Docs',navUse:'Use cases',navSafety:'Safety-critical',navInstall:'Install',
-  eyebrow:'CORE ARCHITECTURE',h1a:'The resilience runtime,',h1b:'engineered as a loop.',
-  sub:'Æon orchestrates seven interdependent layers into a closed cybernetic cycle. Observability intelligence is logically separated from fault execution, so deterministic protection never waits on anything slow.',
-  monNote:'Layers 1–3 observe and decide. Critical path.',comNote:'Layers 4–5 execute and contain. Acts on MON signals.',feedbackNote:'Feedback (L6–L7) closes the loop asynchronously, negative entropy refines the next cycle.',
-  sepEyebrow:'THE COM/MON PRINCIPLE',sepTitle:'Detection and execution, deliberately decoupled',
-  sepSub:'Borrowed from avionics command-and-monitor architecture: the part that watches is never the part that acts. That separation is what lets BLOCK fire in milliseconds, independent of anything downstream.',
-  monTitle:'Observe & decide',monBody:'Gray-failure detection over live telemetry. Computes the deviation integral and fires ALERT / LIMIT against the Safety Envelope, with zero coupling to execution.',
-  decoupled:'decoupled',comTitle:'Execute & contain',comBody:'Controlled fault injection and the deterministic kill-switch. On a LIMIT signal, BLOCK aborts within milliseconds and drives the agent to a Safe State.',
-  subEyebrow:'SUBSYSTEMS',subTitle:'What lives in each layer',thLayer:'Layer',thSub:'Subsystem',thPurpose:'Core purpose',footTag:'Standards-first · safety-native · built by Richardson Lima',
-  odaT:'The enforcement point between thought and action',odaD:'Operational Deterministic Axioms sit exactly on the L3→L4 boundary: every composed action, the LLM reasoning plus the tool call it would trigger over REST APIs, MCP servers or A2A, passes through them before execution. This is where COM/MON becomes concrete, and the engine ships as a standalone module that composes with content filters and role-aware guardrails rather than replacing them.'},
- pt:{navArch:'Arquitetura',navStd:'Padrões',navDocs:'Docs',navUse:'Casos de uso',navSafety:'Setores críticos',navInstall:'Instalar',
-  eyebrow:'ARQUITETURA CORE',h1a:'O runtime de resiliência,',h1b:'projetado como um loop.',
-  sub:'O Æon orquestra sete camadas interdependentes num ciclo cibernético fechado. A inteligência de observabilidade é separada logicamente da execução de falhas, então a proteção determinística nunca espera por algo lento.',
-  monNote:'Camadas 1–3 observam e decidem. Caminho crítico.',comNote:'Camadas 4–5 executam e contêm. Agem sobre sinais MON.',feedbackNote:'O feedback (L6–L7) fecha o ciclo de forma assíncrona, a entropia negativa refina o próximo ciclo.',
-  sepEyebrow:'O PRINCÍPIO COM/MON',sepTitle:'Detecção e execução, deliberadamente desacopladas',
-  sepSub:'Emprestado da arquitetura command-and-monitor da aviônica: quem observa nunca é quem age. Essa separação é o que permite ao BLOCK disparar em milissegundos, independente de qualquer coisa a jusante.',
-  monTitle:'Observar & decidir',monBody:'Detecção de gray-failures sobre telemetria ao vivo. Calcula a integral do desvio e dispara ALERT / LIMIT contra o Safety Envelope, sem acoplamento com a execução.',
-  decoupled:'desacoplado',comTitle:'Executar & conter',comBody:'Injeção de falhas controlada e o kill-switch determinístico. Em um sinal LIMIT, o BLOCK aborta em milissegundos e leva o agente a um Safe State.',
-  subEyebrow:'SUBSISTEMAS',subTitle:'O que vive em cada camada',thLayer:'Camada',thSub:'Subsistema',thPurpose:'Propósito central',footTag:'Standards-first · safety-native · feito por Richardson Lima',
-  odaT:'O ponto de enforcement entre pensamento e ação',odaD:'Os Axiomas Operacionais Determinísticos ficam exatamente na fronteira L3→L4: toda ação composta, o reasoning do LLM mais a tool call que ele dispararia via REST APIs, servidores MCP ou A2A, passa por eles antes da execução. É aqui que o COM/MON se torna concreto, e o motor é distribuído como módulo independente que compõe com content filters e guardrails role-aware, em vez de substituí-los.'}
+ en:{navArch:'Architecture',navStd:'Standards',navDocs:'Docs',navUse:'Use cases',navSafety:'Safety-critical',navInstall:'Install',eyebrow:'CORE ARCHITECTURE',h1a:'A gate on every action,',h1b:'and the evidence around it.',sub:'Æon is a gate that decides on every tool call, an audit chain that records each decision, a behavioural monitor that watches what ran, and chaos campaigns that test the whole. It is alpha software; the limits are published.',monNote:'Steps 1 to 4 are on the decision path: in your process, before the tool runs.',comNote:'Steps 5 and 6 observe what ran; their findings reach the next decision.',feedbackNote:'Campaigns (7) test the whole path. Budgets are recalibrated by people, from reports.',sepEyebrow:'DECISION AND OBSERVATION',sepTitle:'What runs before the tool, and what runs after',sepSub:'The gate decides in the calling process, before the tool runs: p99 15.0 µs with 10 axioms, worst single call 195 µs (one Apple M1, audit off; no real-time bound). Audit writes go through a bounded queue off that path; with the JSONL audit on, the worst decision measured was 3.4 ms.',monTitle:'Decide',monBody:'Axioms run on each tool call: the tool, its arguments, the agent and whether a human approved it. The kill switch is checked first. BLOCK stops the action and moves the agent to Safe State; LIMIT holds it until approved.',decoupled:'next decision',comTitle:'Observe',comBody:'After a tool runs, its latency and errors feed a per-agent baseline. A CUSUM score raises ALERT, LIMIT or BLOCK on the next decision, and an absolute envelope (p99_ms, error_rate, max_cost, max_tokens) needs no calibration.',subEyebrow:'COMPONENTS',subTitle:'What ships in aeon-core',thLayer:'Component',thSub:'Where',thPurpose:'What it does',footTag:'Alpha · not certified · built by Richardson Lima',odaT:'Where the gate sits',odaD:'Axioms are plain Python functions the gate runs on each tool call before it executes. The gate sees the call, not the model\'s reasoning, and it covers only calls that go through it: wrap your executor with enforce, use a ToolBox, the agent SDK or one of the adapters. Text guardrails on prompts and answers live in the agent SDK and work alongside axioms.'},
+ pt:{navArch:'Arquitetura',navStd:'Padrões',navDocs:'Docs',navUse:'Casos de uso',navSafety:'Setores críticos',navInstall:'Instalar',eyebrow:'ARQUITETURA CORE',h1a:'Um gate em cada ação,',h1b:'e a evidência em volta dele.',sub:'O Æon é um gate que decide sobre cada chamada de ferramenta, uma cadeia de auditoria que registra cada decisão, um monitor de comportamento que observa o que rodou e campanhas de caos que testam o conjunto. É software alfa; os limites são publicados.',monNote:'Os passos 1 a 4 estão no caminho de decisão: no seu processo, antes de a ferramenta rodar.',comNote:'Os passos 5 e 6 observam o que rodou; o que acham chega à próxima decisão.',feedbackNote:'As campanhas (7) testam o caminho inteiro. Os budgets são recalibrados por pessoas, a partir dos relatórios.',sepEyebrow:'DECISÃO E OBSERVAÇÃO',sepTitle:'O que roda antes da ferramenta, e o que roda depois',sepSub:'O gate decide no processo chamador, antes de a ferramenta rodar: p99 de 15,0 µs com 10 axiomas, pior chamada isolada de 195 µs (um Apple M1, auditoria desligada; sem limite de tempo real). A gravação da auditoria passa por uma fila limitada fora desse caminho; com a auditoria JSONL ligada, a pior decisão medida levou 3,4 ms.',monTitle:'Decidir',monBody:'Os axiomas rodam em cada chamada de ferramenta: a ferramenta, os argumentos, o agente e se um humano aprovou. O kill switch é checado primeiro. O BLOCK para a ação e leva o agente ao Safe State; o LIMIT a retém até ser aprovada.',decoupled:'próxima decisão',comTitle:'Observar',comBody:'Depois que uma ferramenta roda, a latência e os erros alimentam uma linha de base por agente. Um score CUSUM levanta ALERT, LIMIT ou BLOCK na próxima decisão, e um envelope absoluto (p99_ms, error_rate, max_cost, max_tokens) não precisa de calibração.',subEyebrow:'COMPONENTES',subTitle:'O que vem no aeon-core',thLayer:'Componente',thSub:'Onde',thPurpose:'O que faz',footTag:'Alpha · sem certificação · feito por Richardson Lima',odaT:'Onde o gate fica',odaD:'Axiomas são funções Python comuns que o gate executa em cada chamada de ferramenta antes de ela rodar. O gate vê a chamada, não o raciocínio do modelo, e cobre só as chamadas que passam por ele: envolva o executor com enforce, use um ToolBox, o SDK de agentes ou um dos adaptadores. Guardrails de texto em prompts e respostas ficam no SDK de agentes e funcionam junto com os axiomas.'}
 };
 const STACK={en:[
- ['Planning','CHAOS BUDGET','FMEA, hypotheses and the Safety Envelope, the blast radius is fixed before any fault.','pre-flight'],
- ['Metrics','RRINDEX · SLO','SLOs, latency percentiles and resilience-scalability indices.','continuous'],
- ['Detection','ALERT · LIMIT','Gray-failure detection; deviation integral against the envelope.','critical · ms'],
- ['Execution','BLOCK','Controlled fault injection and the deterministic kill-switch.','critical · ms'],
- ['Control','RESILIENCE-AS-CODE','Chaos as a mandatory CI/CD gate. Shift-left resilience, GitOps-versioned.','pipeline'],
- ['Audit','PROVENANCE','Immutable digital black box, hybrid off-chain/on-chain provenance.','asynchronous'],
- ['Feedback','POLICY vn+1','Negative entropy feeds the Knowledge Base; budgets and thresholds evolve.','asynchronous']],
+ ['Your agent','TOOL CALL','The agent SDK, LangGraph, OpenAI or Anthropic adapters, or any executor wrapped with enforce. Only calls that go through the gate are covered.','your code'],
+ ['Gate','GO · ALERT · LIMIT · BLOCK','Axioms decide before the tool runs. The kill switch is checked first and stops every agent in any mode.','decision · µs'],
+ ['Approval','LIMIT','The action waits for a human (action.approved or an approver hook) and does not run without it.','human in the loop'],
+ ['Safe State','BLOCK','An enforced BLOCK holds the agent until someone calls gate.reset(agent).','containment'],
+ ['Monitor','BUDGET · CUSUM','Per-agent baseline over latency, errors, repeats, tokens and tool mix, plus an absolute envelope.','observation'],
+ ['Audit chain','SHA-256','Append-only hash chain in JSONL, SQLite or memory, written off the decision path. Tamper-evident, not tamper-proof; not signed yet.','asynchronous'],
+ ['Chaos campaigns','6 FAULTS','Seeded runs with controls and a blast-radius ceiling; reports with 95% Wilson intervals; --strict fails a CI job.','offline · CI']],
  pt:[
- ['Planejamento','CHAOS BUDGET','FMEA, hipóteses e o Safety Envelope, o blast radius é fixado antes de qualquer falha.','pré-voo'],
- ['Métricas','RRINDEX · SLO','SLOs, percentis de latência e índices de escalabilidade de resiliência.','contínuo'],
- ['Detecção','ALERT · LIMIT','Detecção de gray-failures; integral do desvio contra o envelope.','crítico · ms'],
- ['Execução','BLOCK','Injeção de falhas controlada e o kill-switch determinístico.','crítico · ms'],
- ['Controle','RESILIENCE-AS-CODE','Caos como gate obrigatório de CI/CD. Shift-left resilience, versionado por GitOps.','pipeline'],
- ['Auditoria','PROVENANCE','Caixa-preta digital imutável, proveniência híbrida off-chain/on-chain.','assíncrono'],
- ['Feedback','POLICY vn+1','Entropia negativa alimenta a Knowledge Base; budgets e limiares evoluem.','assíncrono']]};
+ ['Seu agente','CHAMADA DE FERRAMENTA','O SDK de agentes, os adaptadores LangGraph, OpenAI ou Anthropic, ou qualquer executor envolvido com enforce. Só as chamadas que passam pelo gate são cobertas.','seu código'],
+ ['Gate','GO · ALERT · LIMIT · BLOCK','Os axiomas decidem antes de a ferramenta rodar. O kill switch é checado primeiro e para todos os agentes em qualquer modo.','decisão · µs'],
+ ['Aprovação','LIMIT','A ação espera um humano (action.approved ou um hook de aprovação) e não roda sem ele.','humano no circuito'],
+ ['Safe State','BLOCK','Um BLOCK imposto retém o agente até alguém chamar gate.reset(agent).','contenção'],
+ ['Monitor','BUDGET · CUSUM','Linha de base por agente sobre latência, erros, repetições, tokens e mistura de ferramentas, mais um envelope absoluto.','observação'],
+ ['Cadeia de auditoria','SHA-256','Cadeia de hashes append-only em JSONL, SQLite ou memória, gravada fora do caminho de decisão. Detecta adulteração, não a impede; ainda sem assinatura.','assíncrono'],
+ ['Campanhas de caos','6 FALHAS','Execuções com seed, controles e teto de blast radius; relatórios com intervalos de Wilson de 95%; --strict falha um job de CI.','offline · CI']]};
 const SUBS={en:[
- ['L1','Planner','FMEA modelling, Chaos Budget and Safety Envelope definition.'],
- ['L2','Metrology','SLO catalog, latency percentiles, resilience-scalability indices (ηI, ηt, RRIndex).'],
- ['L3','Sentinel','Gray-failure detection over traces; ALERT and LIMIT axiom triggers.'],
- ['L4','Executor','Fault injection in service mesh; BLOCK kill-switch and Safe-State transition.'],
- ['L5','Gatekeeper','Resilience-as-Code; CI/CD resilience gate and GitOps promotion.'],
- ['L6','Ledger','Hybrid off-chain/on-chain provenance; immutable, forensic audit trail.'],
- ['L7','Curator','Chaos Knowledge Base; policy evolution and threshold recalibration.']],
+ ['Gate','aeon.axioms','@axiom, enforce, Gate(mode="shadow" or "enforce"), kill switch, reset(agent)'],
+ ['Monitor','aeon.baseline','Budget and Monitor: baseline, CUSUM thresholds, absolute envelope'],
+ ['Audit','aeon audit tail · verify · export','Read the chain; verify finds the first broken link; --expect-head catches truncation'],
+ ['Chaos','aeon chaos list · run','Six faults, seeds, controls, blast radius, shadow or enforce, --strict'],
+ ['Reports','aeon report','Detection, false positives, Safe State and time to detect, with 95% Wilson intervals'],
+ ['Agent SDK','aeon.agents','Agent("provider:model", tools, gate=...), sessions, guardrails, fallback models, teams'],
+ ['Runtime','aeon runtime start · mcp','HTTP API and MCP server for the gate, plus the control plane (extra: runtime)']],
  pt:[
- ['L1','Planner','Modelagem FMEA, definição do Chaos Budget e do Safety Envelope.'],
- ['L2','Metrology','Catálogo de SLOs, percentis de latência, índices de resiliência (ηI, ηt, RRIndex).'],
- ['L3','Sentinel','Detecção de gray-failures sobre traces; gatilhos dos axiomas ALERT e LIMIT.'],
- ['L4','Executor','Injeção de falhas no service mesh; kill-switch BLOCK e transição para Safe State.'],
- ['L5','Gatekeeper','Resilience-as-Code; gate de resiliência no CI/CD e promoção via GitOps.'],
- ['L6','Ledger','Proveniência híbrida off-chain/on-chain; trilha de auditoria imutável e forense.'],
- ['L7','Curator','Chaos Knowledge Base; evolução de políticas e recalibração de limiares.']]};
+ ['Gate','aeon.axioms','@axiom, enforce, Gate(mode="shadow" ou "enforce"), kill switch, reset(agent)'],
+ ['Monitor','aeon.baseline','Budget e Monitor: linha de base, limiares do CUSUM, envelope absoluto'],
+ ['Auditoria','aeon audit tail · verify · export','Lê a cadeia; verify acha o primeiro elo quebrado; --expect-head pega truncamento'],
+ ['Caos','aeon chaos list · run','Seis falhas, seeds, controles, blast radius, shadow ou enforce, --strict'],
+ ['Relatórios','aeon report','Detecção, falsos positivos, Safe State e tempo até detectar, com intervalos de Wilson de 95%'],
+ ['SDK de agentes','aeon.agents','Agent("provedor:modelo", tools, gate=...), sessões, guardrails, modelos de reserva, times'],
+ ['Runtime','aeon runtime start · mcp','API HTTP e servidor MCP do gate, mais o painel de controle (extra: runtime)']]};
 const EDGES=['#00d0dd','#00b8c4','#6600ff','#6600ff','#8a3dff','#57ad68','#57ad68'];
 let lang='en';
 function setLang(l){lang=l;document.documentElement.lang=l;
  document.getElementById('benEN').classList.toggle('on',l==='en');document.getElementById('benPT').classList.toggle('on',l==='pt');
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(I18N[l][k]!=null)el.textContent=I18N[l][k];});
  renderStack();renderSubs();renderOdaChips();}
-const ODACHIPS=['REST APIs','MCP servers','A2A protocol','LangGraph','CrewAI','shell / browser'];
+const ODACHIPS=['plain Python · enforce','ToolBox','agent SDK','LangGraph','OpenAI SDK','Anthropic SDK','MCP server (gate)','HTTP runtime'];
 function renderOdaChips(){document.getElementById('odaChips').innerHTML=ODACHIPS.map(t=>`<span style="font-family:var(--font-mono);font-size:.72rem;color:var(--rl-ink-3);background:#fff;border:1px solid var(--rl-line);padding:6px 12px;border-radius:999px">${t}</span>`).join('');}
 function renderStack(){
- document.getElementById('stack').innerHTML=STACK[lang].map((r,i)=>{const crit=r[3].indexOf('ms')>=0||r[3].indexOf('crít')>=0;
+ document.getElementById('stack').innerHTML=STACK[lang].map((r,i)=>{const crit=r[3].indexOf('µs')>=0;
   return `<div class="lyr" style="display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;background:#fff;border:1px solid var(--rl-line);border-left:3px solid ${EDGES[i]};border-radius:var(--radius-lg);padding:20px 24px;box-shadow:var(--shadow-xs)">
-   <div style="font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--rl-violet-500)">L${i+1}</div>
+   <div style="font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--rl-violet-500)">${i+1}</div>
    <div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:var(--font-display);font-weight:700;font-size:1.12rem">${r[0]}</span>
    <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;color:${crit?'var(--rl-danger)':'var(--rl-violet-700)'};background:${crit?'var(--rl-danger-100)':'var(--rl-violet-100)'};padding:3px 9px;border-radius:999px">${r[1]}</span></div>
    <p style="font-size:.9rem;color:var(--rl-ink-3);margin:6px 0 0;line-height:1.5">${r[2]}</p></div>
