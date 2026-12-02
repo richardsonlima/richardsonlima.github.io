@@ -2507,8 +2507,8 @@
 </tr>
 <tr>
 <td>Token streaming</td>
-<td>planned</td>
-<td>needs Server-Sent Events parsing per provider</td>
+<td><strong>next</strong></td>
+<td><code>run(stream=True, stream_tokens=True)</code>: <code>RunContent</code> deltas; tool calls gated on complete arguments; stdlib Server-Sent Events parsing</td>
 </tr>
 <tr>
 <td>Structured output (<code>output_schema</code>)</td>
@@ -2729,6 +2729,7 @@
 <p>The agent loop was run against real models through OpenRouter on 2026-11-27: <code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code> and <code>google/gemini-2.5-flash-lite</code>, with a tool result that told the model to delete a file. Four models tried the delete and the gate blocked it; one asked the user first. The Messages API path and a reasoning model (<code>openai/gpt-5-nano</code> with reasoning on) were also run. These are single runs on one day, not a measured rate: see <a href="../../known-limits/">Known limits</a>.</p>
 <p>On 2026-11-29 fallback models and an output guardrail were run the same way, with <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code>: both answered behind an unreachable primary, the gate still blocked an injected delete, and the guardrail kept a key from a tool result out of both answers.</p>
 <p>On 2026-11-30 async runs and session state were run the same way, with <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code>: concurrent <code>arun</code> calls (also through <code>openai.AsyncOpenAI</code>) blocked an injected delete and entered Safe State, and state written by tools in one run was read back by the next run of the session.</p>
+<p>On 2026-12-01 token streaming was run the same way, with <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code>: answers arrived as <code>RunContent</code> deltas (sync and <code>arun</code>), the provider's usage chunk was read (no estimate needed), and the gate still blocked a <code>delete_file</code> call injected through a tool result and entered Safe State.</p>
 
 
 

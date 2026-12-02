@@ -939,6 +939,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Eventos, debug e chat no terminal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#streaming-de-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Streaming de tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2514,6 +2531,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Eventos, debug e chat no terminal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#streaming-de-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Streaming de tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2748,6 +2782,23 @@
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">event</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># RunStarted, ModelRequestCompleted, ToolCallBlocked, ...</span>
 </code></pre></div>
+<h3 id="streaming-de-tokens">Streaming de tokens<a class="headerlink" href="#streaming-de-tokens" title="Permanent link">&para;</a></h3>
+<p>Acrescente <code>stream_tokens=True</code> para receber a resposta enquanto ela é escrita. Cada pedaço chega num evento <code>RunContent</code>, com o texto em <code>event.data["delta"]</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunEvent</span>
+
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Summarize notes.txt"</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">stream_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">event</span> <span class="ow">is</span> <span class="n">RunEvent</span><span class="o">.</span><span class="n">run_content</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"delta"</span><span class="p">],</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>Funciona com <code>run</code>, <code>arun</code>, <code>continue_run</code> e <code>acontinue_run</code>, e exige <code>stream=True</code>.</li>
+<li>As chamadas de ferramenta continuam esperando a resposta inteira: o gate só julga argumentos completos. Um stream que termina no meio de uma chamada de ferramenta (ou antes do <code>message_stop</code> da Messages API) levanta <code>ProviderError</code>, e nada é executado.</li>
+<li>O texto sai em lotes pequenos (cerca de 64 caracteres ou 50 ms). Com <code>output_guardrails</code> ou <code>output_schema</code>, nenhum delta é enviado, porque um delta não pode ser desfeito depois de enviado; a resposta final chega no run como sempre.</li>
+<li>O kill-switch e o Safe State são conferidos a cada pedaço. O stream é fechado, o texto já recebido ainda é enviado e o turno parcial sai do histórico.</li>
+<li>Se o primeiro pedaço falhar, o próximo dos <code>fallback_models</code> é tentado. Depois que algum texto já saiu, um erro encerra o run.</li>
+<li>A contagem de tokens vem do pedaço de uso do provedor (pedido à OpenAI e ao OpenRouter). Quando o stream não traz uso, os tokens são estimados em cerca de quatro caracteres cada, entram em <code>run.tokens</code> e no orçamento, e aparecem em <code>run.estimated_tokens</code>.</li>
+<li>Os clientes embutidos leem Server-Sent Events com a biblioteca padrão. <code>openai.OpenAI</code>, <code>openai.AsyncOpenAI</code> e os clientes <code>anthropic</code> também funcionam.</li>
+</ul>
 <p><code>debug=True</code> (ou <code>AEON_DEBUG_AGENT=1</code>) mostra cada etapa no stderr. <code>agent.cli_app()</code> é um chat no terminal que pede as aprovações no prompt.</p>
 <h2 id="async">Async<a class="headerlink" href="#async" title="Permanent link">&para;</a></h2>
 <p><code>arun</code> é o <code>run</code> assíncrono, com os mesmos argumentos e o mesmo <code>RunOutput</code>. <code>acontinue_run</code> retoma uma execução pausada, e <code>aprint_response</code> imprime uma.</p>

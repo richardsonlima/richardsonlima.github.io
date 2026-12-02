@@ -2239,14 +2239,37 @@
 <h1 id="changelog_1">Changelog<a class="headerlink" href="#changelog_1" title="Permanent link">&para;</a></h1>
 <p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the project aims to follow <a href="https://semver.org/">Semantic Versioning</a> once it has a stable release.</p>
 <h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
-<h2 id="070-2026-11-30"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.6.0...v0.7.0">0.7.0</a> - 2026-11-30<a class="headerlink" href="#070-2026-11-30" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Token streaming: <code>run(..., stream=True, stream_tokens=True)</code> (also <code>arun</code>, <code>continue_run</code>, <code>acontinue_run</code>) yields <code>RunContent</code> events with each piece of the answer in <code>data["delta"]</code>, batched to about 64 characters or 50 ms. Tool calls are assembled from the stream and reach the gate only with complete arguments. The kill-switch and Safe State are checked after every chunk; the stream is closed and the partial turn dropped. A failure before the first chunk falls back to the next model. No deltas are sent when output guardrails or an output schema are set. Works with the built-in clients, <code>openai.OpenAI</code>/<code>AsyncOpenAI</code> and the <code>anthropic</code> clients.</li>
+<li><code>RunOutput.estimated_tokens</code>: tokens estimated (about four characters each) for a stream that sent no usage; included in <code>tokens</code> and the budget.</li>
+<li><code>aeon.agents.clients.EventStream</code>: the built-in clients return one for <code>create(..., stream=True)</code>, decoding Server-Sent Events with the standard library.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The wheel, the sdist and the Docker image ship a <code>NOTICE</code> file next to the Apache-2.0 <code>LICENSE</code>.</li>
+<li><code>SECURITY.md</code> lists 0.7.x as the supported line.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The Docker image builds again: the builder stage copies the docs the wheel bundles. CI now builds the image and runs <code>aeon version</code> in it.</li>
+</ul>
+<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A stream that ends inside a tool call, or a Messages API stream that ends before <code>message_stop</code>, raises <code>ProviderError</code> and its reply is not used, so a cut connection cannot run a tool with half-sent arguments. An <code>error</code> object inside a chunk, or <code>finish_reason: "error"</code>, is raised the same way.</li>
+</ul>
+<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Through OpenRouter on 2026-12-01: <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> streamed answers as <code>RunContent</code> deltas under <code>run</code> and <code>arun</code>, with token counts from the provider's usage chunk, and the gate blocked a <code>delete_file</code> call injected through a tool result and entered Safe State. Single runs, not rates: see Known limits. The Messages API stream was tested with recorded event sequences only.</li>
+</ul>
+<h2 id="070-2026-11-30"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.6.0...v0.7.0">0.7.0</a> - 2026-11-30<a class="headerlink" href="#070-2026-11-30" title="Permanent link">&para;</a></h2>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Agent.arun</code>, <code>Agent.acontinue_run</code> and <code>Agent.aprint_response</code>; <code>arun(stream=True)</code> is an async iterator of the same events. Async clients (<code>AsyncOpenAI</code>, <code>AsyncAnthropic</code>) are awaited, while sync clients and sync tools run in a worker thread. Async tools, hooks and approval functions are awaited. <code>Team.arun</code>, <code>Team.acontinue_run</code> and <code>Workflow.arun</code> (which awaits async function steps).</li>
 <li>Session state: <code>Agent(session_state=..., add_session_state_to_context=...)</code> and <code>run(..., session_state=...)</code>. A tool that names a <code>session_state</code> parameter gets the run's state; the parameter is left out of the tool schema and filled in after the gate's decision, and a model-sent <code>session_state</code> is refused. <code>SqliteDb</code> saves it per session with a version check (<code>get_session_state</code>, <code>set_session_state</code>, <code>clear_session_state</code>); a concurrent save sets <code>run.session_state_conflict</code> instead of overwriting. Changes are audited as <code>session_state_change</code> records with hashes and key names only. <code>Workflow.run(..., session_state=...)</code> hands it from step to step.</li>
 <li><code>ToolBox.call(..., approved=True)</code> and <code>acall(..., approved=True)</code>: run a call a human approved. The gate still decides and records <code>approved</code> in the decision.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The agent loop yields its model requests, tool calls and hook calls to a driver, so <code>run</code> and <code>arun</code> share one loop.</li>
 <li>A human's approval is passed with the action itself instead of swapping the gate's approver for the call. Concurrent runs on one gate can no longer pick up each other's approval.</li>
@@ -2256,24 +2279,24 @@
 <li><code>run</code> with an async model client raises <code>RuntimeError</code> and points to <code>arun</code>.</li>
 <li>Under <code>arun</code>, a team delegates with the member's <code>arun</code>, so a member's async client stays on the caller's event loop. Sync hooks and the approval function run in a worker thread.</li>
 </ul>
-<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_1">Evidence<a class="headerlink" href="#evidence_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Through OpenRouter on 2026-11-30: <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> ran concurrently under <code>arun</code> (<code>asyncio.gather</code>), with the built-in client and with <code>openai.AsyncOpenAI</code>; the gate blocked a <code>delete_file</code> call injected through a tool result and entered Safe State in each run. <code>arun(stream=True)</code>, a pause with <code>acontinue_run</code>, and a team whose member used <code>AsyncOpenAI</code> completed. With session state, items added by tools in one run were saved and read back by the next run of the session (sync and async), and the audit records held hashes and key names only. Single runs, not rates: see Known limits.</li>
 </ul>
 <h2 id="060-2026-11-29"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.5.1...v0.6.0">0.6.0</a> - 2026-11-29<a class="headerlink" href="#060-2026-11-29" title="Permanent link">&para;</a></h2>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Agent(fallback_models=[...])</code>: when a model request fails with a transient error (unreachable, timeout, HTTP 404, 408, 429, 5xx), the agent moves to the next model and stays there for the rest of the run. Each switch emits a <code>ModelFallback</code> event, is listed in <code>RunOutput.fallbacks</code> and is written to the audit log; <code>RunOutput.model</code> names the model that answered. Fallbacks must speak the primary's API, and provider-specific fields are removed from the conversation before it moves. <code>fallback_on</code> and <code>aeon.agents.is_transient</code> decide which errors count.</li>
 <li><code>Agent(input_guardrails=[...], output_guardrails=[...])</code>: functions <code>(text) -&gt; reason | None</code> that check every user message of the turn before the first model call and the final answer before it is accepted. A rejection stops the run (<code>input_rejected</code>, <code>output_rejected</code>), withholds the rejected text from the run and the session, emits a <code>GuardrailTripped</code> event and writes a <code>guardrail</code> audit record with the text's length and hash, not the text. A guardrail that raises rejects. Built-ins: <code>deny_pattern</code> and <code>max_length</code> in <code>aeon.agents.guardrails</code>.</li>
 <li><code>Agent(pre_hooks=[...], post_hooks=[...])</code>: functions <code>(run) -&gt; None</code> called once at the start and once at the end of a run (not on a pause). A failing post-run hook is listed in <code>RunOutput.hook_errors</code> and audited, and the run is still stored and returned.</li>
 <li><code>Gate.emit(kind, data)</code>: write a record to the gate's audit log from code around the gate. The gate's own record kinds are refused.</li>
 </ul>
-<h3 id="evidence_1">Evidence<a class="headerlink" href="#evidence_1" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_2">Evidence<a class="headerlink" href="#evidence_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Through OpenRouter on 2026-11-29: with an unreachable primary, <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> answered as fallbacks, one <code>model_fallback</code> record per run, and the gate still blocked a <code>delete_file</code> call injected through a tool result; an invalid model id (HTTP 400) raised without falling back. An output guardrail for API keys stopped both models from printing a key held in a tool result (<code>output_rejected</code>), with the key absent from the answer, the assistant messages and the audit records. Single runs, not rates: see Known limits.</li>
 </ul>
 <h2 id="051-2026-11-27"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.5.0...v0.5.1">0.5.1</a> - 2026-11-27<a class="headerlink" href="#051-2026-11-27" title="Permanent link">&para;</a></h2>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>aeon.agents</code>: an agent SDK with every tool call behind the gate. <code>Agent</code> takes a <code>provider:model</code> string (OpenRouter, OpenAI, Anthropic, Groq, Ollama, any Chat Completions server) and plain functions as tools, and adds instructions, sessions and user memory in SQLite (<code>SqliteDb</code>), human approval (<code>require_approval</code> pauses the run, <code>continue_run</code> resumes it), structured output from a dataclass, Pydantic model or JSON schema, step events with <code>run(stream=True)</code>, <code>print_response</code>, <code>cli_app</code> and a debug mode. The loop stops before the next model call on the kill-switch or Safe State.</li>
 <li><code>Team</code> (members are gated tools of a coordinator) and <code>Workflow</code> (steps over agents, teams and functions, stopping at the first step that does not complete).</li>
@@ -2281,17 +2304,17 @@
 <li><code>aeon agent run</code>: run a prompt through a real model with tools from a Python file and the gate from <code>aeon.toml</code>.</li>
 <li><code>examples/agent_sdk</code>, the <a href="https://www.richardsonlima.com.br/aeon/docs/guides/agents/">Build an agent</a> guide and the agent SDK roadmap.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>README links are absolute, so they work on the PyPI page.</li>
 </ul>
-<h3 id="evidence_2">Evidence<a class="headerlink" href="#evidence_2" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_3">Evidence<a class="headerlink" href="#evidence_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The agent loop ran against real models through OpenRouter on 2026-11-27 (<code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code>, <code>google/gemini-2.5-flash-lite</code>, and <code>openai/gpt-5-nano</code> with reasoning). Single runs, not rates: see Known limits.</li>
 </ul>
 <h2 id="050-2026-11-27"><a href="https://github.com/richardsonlima/aeon-core/releases/tag/v0.5.0">0.5.0</a> - 2026-11-27<a class="headerlink" href="#050-2026-11-27" title="Permanent link">&para;</a></h2>
 <p>The v0.5.0 rewrite, published to PyPI as <code>aeon-core</code> 0.5.0. The previous code is kept at tag <code>v0.4.0-ULTRA</code>.</p>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>aeon.axioms</code>: <code>@axiom</code>, <code>enforce</code>, <code>Gate</code>, the autonomy levels <code>GO</code>, <code>ALERT</code>, <code>LIMIT</code> and <code>BLOCK</code>, per-agent Safe State, a kill-switch, and shadow mode as the default. The gate fails safe: an axiom or gate error blocks the action in enforce mode and is recorded in shadow mode. No third-party dependencies.</li>
 <li><code>aeon.axioms.builtin</code>: <code>deny_tools</code>, <code>allow_tools</code>, <code>rate_limit</code>, <code>deny_arg_pattern</code> and <code>require_approval</code>.</li>
@@ -2306,7 +2329,7 @@
 <li>Benchmarks (<code>benchmarks/</code>, <code>python benchmarks/run_all.py</code>) with committed results, and <code>docs/claims.yaml</code> generated from tests and results with a <code>specified</code>, <code>implemented</code>, <code>measured</code> status ladder.</li>
 <li>A test suite, CI, and documentation in English and Brazilian Portuguese: concepts, guides, reference, a knowledge base, known limits, a security page, an audit of v0.4, architecture decision records, draft blog posts and <code>llms.txt</code>.</li>
 </ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The package is a rewrite with a different purpose: gating the actions of LLM agents and checking that they fail safe, not a general assistant framework. See <code>docs/decisions/001-rewrite-v0.5.md</code>.</li>
 <li>Python 3.10 or newer (v0.4 declared 3.9 and documented 3.10).</li>
