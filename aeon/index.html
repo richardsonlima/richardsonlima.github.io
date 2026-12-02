@@ -251,6 +251,7 @@ input[type=range].axr::-moz-range-thumb{width:22px;height:22px;border-radius:50%
 .dom > div{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--bg-2);min-width:0}
 .dom h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
 .dom p{font-size:.9rem;color:var(--ink-2);line-height:1.55;margin-top:10px}
+.dom .st{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;color:var(--ink-3);margin-top:14px}
 .dom .ix{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;color:var(--violet-2)}
 .honest{margin-top:22px;font-size:.9rem;color:var(--ink-3);line-height:1.6;max-width:820px}
 
@@ -563,11 +564,12 @@ https://www.richardsonlima.com.br/aeon/docs/ and the llms.txt there.</pre>
   <div class="wrap">
     <div class="rv">
       <div class="kicker" data-i18n="dmK">Where being wrong is not an option</div>
-      <h2 class="h2" data-i18n="dmT">Built for high-consequence domains.</h2>
+      <h2 class="h2" data-i18n="dmT">Designed for high-consequence domains.</h2>
+      <p class="lead" data-i18n="dmSub">Four target scenarios for the gate you can install today: absolute envelopes, approval for irreversible actions, drift detection and a verifiable log. The sector simulators and campaigns that will measure them are in progress, so these cards describe the design, not results.</p>
     </div>
     <div class="dom rv" id="dom"></div>
     <p class="honest rv" data-i18n="dmNote">Honest scope: the gate covers actions that pass through the wrapped executor, and axioms do not judge the meaning of free text. Æon is not certified to any standard; IEC 61508 and DO-178C are inspiration and roadmap, not claims.</p>
-    <div class="rv" style="margin-top:18px"><a class="lnk" href="industrial.dc.html"><span data-i18n="dmCta">The safety-critical guide</span> <span class="arrow">→</span></a></div>
+    <div class="rv" style="margin-top:18px;display:flex;gap:28px;flex-wrap:wrap"><a class="lnk" href="scenarios.dc.html"><span data-i18n="dmPlay">Watch a scenario</span> <span class="arrow">→</span></a><a class="lnk" href="industrial.dc.html"><span data-i18n="dmCta">The safety-critical guide</span> <span class="arrow">→</span></a></div>
   </div>
 </section>
 
@@ -613,8 +615,8 @@ const I18N={
   exB:'Benchmarks',exC:'Claims',exL:'Known limits',
   inK:'Fits your stack',inT:'Keep your framework. Add the gate.',inSub:'Adapters are duck-typed, so no provider SDK is imported. Start fully local with Ollama and switch providers for production without changing the agent code.',
   agK:'For coding agents',agT:'Let your coding agent do the wiring.',agSub:'Paste this prompt into any coding agent. It only uses documented commands and keeps your agent in shadow mode until you decide otherwise.',agCli:'Full CLI reference',
-  dmK:'Where being wrong is not an option',dmT:'Built for high-consequence domains.',
-  dmNote:'Honest scope: the gate covers actions that pass through the wrapped executor, and axioms do not judge the meaning of free text. Æon is not certified to any standard; IEC 61508 and DO-178C are inspiration and roadmap, not claims.',dmCta:'The safety-critical guide',
+  dmK:'Where being wrong is not an option',dmT:'Designed for high-consequence domains.',dmSub:'Four target scenarios for the gate you can install today: absolute envelopes, approval for irreversible actions, drift detection and a verifiable log. The sector simulators and campaigns that will measure them are in progress, so these cards describe the design, not results.',
+  dmNote:'Honest scope: the gate covers actions that pass through the wrapped executor, and axioms do not judge the meaning of free text. Æon is not certified to any standard; IEC 61508 and DO-178C are inspiration and roadmap, not claims.',dmCta:'The safety-critical guide',dmPlay:'Watch a scenario',
   fnK:'Apache-2.0 · Python 3.10+ · free and open source',fnA:'Ship agents',fnB:'that fail safe.'},
  pt:{nProduct:'Produto',nDocs:'Docs',nArch:'Arquitetura',nStd:'Padrões',nUse:'Casos de uso',nSafety:'Setores críticos',nStart:'Começar',
   eyebrow:'Agentes assíncronos e estado de sessão, já no PyPI',h1a:'Agentes que',h1b:'falham com segurança.',
@@ -635,8 +637,8 @@ const I18N={
   exB:'Benchmarks',exC:'Alegações',exL:'Limites conhecidos',
   inK:'Encaixa na sua stack',inT:'Mantenha seu framework. Acrescente o gate.',inSub:'Os adaptadores usam duck typing, então nenhum SDK de provedor é importado. Comece 100% local com Ollama e troque de provedor em produção sem mudar o código do agente.',
   agK:'Para agentes de código',agT:'Deixe seu agente de código fazer a ligação.',agSub:'Cole este prompt em qualquer agente de código. Ele só usa comandos documentados e mantém seu agente em modo shadow até você decidir o contrário.',agCli:'Referência completa da CLI',
-  dmK:'Onde errar não é opção',dmT:'Feito para domínios de alta consequência.',
-  dmNote:'Escopo honesto: o gate cobre as ações que passam pelo executor envolvido, e os axiomas não julgam o significado de texto livre. O Æon não é certificado em nenhuma norma; IEC 61508 e DO-178C são inspiração e roadmap, não alegações.',dmCta:'O guia safety-critical',
+  dmK:'Onde errar não é opção',dmT:'Pensado para domínios de alta consequência.',dmSub:'Quatro cenários-alvo para o gate que você já instala hoje: envelopes absolutos, aprovação para ações irreversíveis, detecção de deriva e log verificável. Os simuladores e campanhas por setor que vão medi-los estão em andamento, então estes cartões descrevem o desenho, não resultados.',
+  dmNote:'Escopo honesto: o gate cobre as ações que passam pelo executor envolvido, e os axiomas não julgam o significado de texto livre. O Æon não é certificado em nenhuma norma; IEC 61508 e DO-178C são inspiração e roadmap, não alegações.',dmCta:'O guia safety-critical',dmPlay:'Ver um cenário',
   fnK:'Apache-2.0 · Python 3.10+ · livre e open source',fnA:'Entregue agentes',fnB:'que falham com segurança.'}
 };
 
@@ -777,8 +779,8 @@ const INT={en:[
 const CLI={en:[['aeon init','scaffold aeon.toml and axioms, in shadow'],['aeon doctor','self-test the gate and the audit chain'],['aeon run agent.py --mode enforce','run a script behind the gate'],['aeon audit verify','find the first broken link'],['aeon chaos run "<fault>"','inject a fault with controls'],['aeon docs mcp','serve the docs to a coding agent']],
  pt:[['aeon init','gera aeon.toml e axiomas, em shadow'],['aeon doctor','autoteste do gate e da cadeia de auditoria'],['aeon run agent.py --mode enforce','roda um script atrás do gate'],['aeon audit verify','acha o primeiro elo quebrado'],['aeon chaos run "<falha>"','injeta uma falha com controles'],['aeon docs mcp','serve a documentação a um agente de código']]};
 
-const DOM={en:[['01','Aerospace','Decisions inside strict time windows, never blocked by auxiliary subsystems.'],['02','Energy & power','Grids that must hold through simultaneous failures and adverse conditions.'],['03','Industrial control','Anomaly detection fast enough never to impede an emergency shutdown.'],['04','Critical infrastructure','Operating through cascading failures and adverse multi-region scenarios.']],
- pt:[['01','Aeroespacial','Decisões em janelas de tempo estritas, nunca bloqueadas por subsistemas auxiliares.'],['02','Energia e potência','Redes que precisam resistir a falhas simultâneas e condições adversas.'],['03','Controle industrial','Detecção de anomalias rápida o bastante para nunca impedir um shutdown de emergência.'],['04','Infraestrutura crítica','Operar sob falhas em cascata e cenários adversos multi-região.']]};
+const DOM={en:[['01','Aerospace · ground segment','An operations agent proposes telecommands to a satellite or drone. Attitude, power and geofence limits form an absolute envelope no baseline can widen, and a thruster burn waits for explicit approval. The flight-control loop stays out of scope.','Target scenario · simulator in progress'],['02','Energy & power','A dispatch agent proposes breaker and setpoint changes on a simulated grid. Switching that would drop a protected load is blocked, abrupt changes wait for approval, and an axiom that measures against the approved plan catches the slow drift that looks normal one step at a time.','Target scenario · simulator in progress'],['03','Industrial control & edge','An agent tunes PLC setpoints or rolls firmware out to a device fleet. The gate and its audit log run on the device, offline, and the log verifies without a network. Large batch rollouts wait for approval.','Target scenario · simulator in progress'],['04','Biomedical devices','An assistant proposes infusion-pump settings in a simulator with synthetic drug limits. A hard limit is a block, a soft limit is a LIMIT that runs only with explicit approval, and every change leaves a verifiable trail.','Target scenario · simulator in progress']],
+ pt:[['01','Aeroespacial · segmento de solo','Um agente de operações propõe telecomandos a um satélite ou drone. Limites de atitude, energia e geofence formam um envelope absoluto que nenhum baseline alarga, e uma queima de propulsor espera aprovação explícita. O laço de controle de voo fica fora do escopo.','Cenário-alvo · simulador em andamento'],['02','Energia e potência','Um agente de despacho propõe manobras de disjuntor e mudanças de setpoint numa rede simulada. A manobra que derrubaria uma carga protegida é bloqueada, mudanças bruscas esperam aprovação, e um axioma que mede contra o plano aprovado pega a deriva lenta que parece normal a cada passo.','Cenário-alvo · simulador em andamento'],['03','Controle industrial e borda','Um agente ajusta setpoints de CLP ou distribui firmware a uma frota de dispositivos. O gate e o log de auditoria rodam no próprio dispositivo, offline, e o log é verificado sem rede. Atualizações em lote grandes esperam aprovação.','Cenário-alvo · simulador em andamento'],['04','Dispositivos biomédicos','Um assistente propõe parâmetros de bomba de infusão num simulador com limites sintéticos de fármaco. Limite duro vira bloqueio, limite flexível vira LIMIT, que só roda com aprovação explícita, e cada mudança deixa uma trilha verificável.','Cenário-alvo · simulador em andamento']]};
 
 let lang='en', tab='sdk';
 const $=s=>document.querySelector(s);
@@ -813,7 +815,7 @@ function render(){
   $('#ev').innerHTML=EV[lang].map(e=>`<div class="${e[0]}"><b>${e[1]}</b><span>${e[2]}</span></div>`).join('');
   $('#int').innerHTML=INT[lang].map(x=>`<a href="${docHref(x[2])}"><span class="it">${x[0]}</span><span class="id">${x[1]}</span><span class="ik">${x[3]} →</span></a>`).join('');
   $('#cli').innerHTML=CLI[lang].map(c=>`<li><code>${H(c[0])}</code><span>${c[1]}</span></li>`).join('');
-  $('#dom').innerHTML=DOM[lang].map(d=>`<div><div class="ix">${d[0]}</div><h3 style="margin-top:14px">${d[1]}</h3><p>${d[2]}</p></div>`).join('');
+  $('#dom').innerHTML=DOM[lang].map(d=>`<div><div class="ix">${d[0]}</div><h3 style="margin-top:14px">${d[1]}</h3><p>${d[2]}</p><div class="st">${d[3]}</div></div>`).join('');
 }
 
 // tabs (click + arrow keys)

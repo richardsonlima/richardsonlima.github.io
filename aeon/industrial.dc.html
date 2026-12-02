@@ -76,7 +76,7 @@ h1,h2,h3{margin:0}
   <div style="position:relative;max-width:900px;margin:0 auto;padding:82px 24px 48px;text-align:center">
     <span style="display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-danger);background:var(--rl-danger-100);padding:6px 13px;border-radius:999px">▣ <span data-i18n="eyebrow">SAFETY-CRITICAL</span></span>
     <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.03em;margin:22px 0 0"><span data-i18n="h1a">When an unchecked action</span> <span class="aurora-text" data-i18n="h1b">is not an option.</span></h1>
-    <p style="font-size:1.14rem;line-height:1.6;color:var(--rl-ink-2);margin:22px auto 0;max-width:640px" data-i18n="sub">For aerospace, nuclear, energy and industrial control, where hallucination is unacceptable and every decision must be deterministic, verifiable and auditable.</p>
+    <p style="font-size:1.14rem;line-height:1.6;color:var(--rl-ink-2);margin:22px auto 0;max-width:640px" data-i18n="sub">For aerospace ground segments, energy, industrial control and biomedical devices, where hallucination is unacceptable and every decision must be deterministic, verifiable and auditable.</p>
   </div>
 </header>
 
@@ -84,15 +84,16 @@ h1,h2,h3{margin:0}
   <div style="max-width:640px;margin:0 0 28px">
     <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-danger);background:var(--rl-danger-100);padding:6px 13px;border-radius:999px" data-i18n="scenEyebrow">FAILURE SCENARIOS</span>
     <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="scenTitle">Where a wrong action costs the most</h2>
-    <p style="font-size:1.0rem;color:var(--rl-ink-2);margin:12px 0 0;line-height:1.6" data-i18n="scenSub">Concrete composed actions, LLM decision plus the command it issues. The axiom is the last deterministic checkpoint before the command reaches the physical world.</p>
+    <p style="font-size:1.0rem;color:var(--rl-ink-2);margin:12px 0 0;line-height:1.6" data-i18n="scenSub">Concrete composed actions, LLM decision plus the command it issues. The axiom is the last deterministic checkpoint before the command reaches the physical world. Illustrative scenarios on simulators; sector campaigns are in progress.</p>
   </div>
   <div id="scenGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px"></div>
+  <p style="margin:18px 0 0"><a href="scenarios.dc.html" style="color:var(--rl-violet-700);font-weight:600;text-decoration:none" data-i18n="scenPlay">Watch the ground-segment scenario play out →</a></p>
 </section>
 
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:48px 24px">
   <div style="max-width:620px;margin:0 0 28px">
-    <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em" data-i18n="silTitle">Safety Integrity Levels</h2>
-    <p style="color:var(--rl-ink-2);font-size:1rem;margin:10px 0 0;line-height:1.6" data-i18n="silSub">Æon maps agent governance onto SIL paths: the higher the consequence, the tighter the envelope and the stronger the redundancy.</p>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em" data-i18n="silTitle">Four verdicts</h2>
+    <p style="color:var(--rl-ink-2);font-size:1rem;margin:10px 0 0;line-height:1.6" data-i18n="silSub">Severity belongs to each axiom, not to a certification level. Mapping onto IEC 61508 safety integrity levels is a design direction, not something the code implements.</p>
   </div>
   <div class="sil-grid" id="silGrid"></div>
 </section>
@@ -101,67 +102,56 @@ h1,h2,h3{margin:0}
   <div class="det-grid" style="max-width:1080px;margin:0 auto;padding:64px 24px">
     <div>
       <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--rl-danger);background:var(--rl-danger-100);padding:4px 10px;border-radius:999px" data-i18n="detEyebrow">DETERMINISTIC</span>
-      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="detTitle">Axioms with a hard deadline</h2>
-      <p style="font-size:1.02rem;color:var(--rl-ink-2);margin:14px 0 0;line-height:1.6" data-i18n="detBody">A critical axiom carries a safety level and a response-time budget. It is a deterministic kill-switch, it intercepts the action before execution and blocks within sub-millisecond bounds, independent of the model.</p>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="detTitle">Axioms in plain Python</h2>
+      <p style="font-size:1.02rem;color:var(--rl-ink-2);margin:14px 0 0;line-height:1.6" data-i18n="detBody">An axiom is a Python function over the composed action: the tool, its arguments, the agent and whether a human approved it. It runs before the action, independent of the model. Measured on one machine (Apple M1, 10 axioms, audit off): p99 15 µs, single calls up to 195 µs; with the audit log on, the worst call was 3.4 ms. No hard real-time bound is claimed.</p>
+      <p style="margin:14px 0 0"><a href="docs/evidence/benchmarks/" data-doc="evidence/benchmarks/" style="color:var(--rl-violet-700);font-weight:600;text-decoration:none" data-i18n="detLink">Benchmarks and method →</a></p>
     </div>
-    <div class="cw"><div class="cw-h"><span>PYTHON</span><span>CRITICAL AXIOM · SIL 4</span></div><div class="cw-b"><pre style="margin:0"><span class="n">@CriticalAxiom</span>(
-    name=<span class="s">"stall_prevention"</span>,
-    safety_level=SafetyLevel.<span class="r">SIL4</span>,
-    on_violation=<span class="s">"BLOCK"</span>,
-    response_time_ms=<span class="n">0.1</span>,
-)
-<span class="k">def</span> <span class="f">axiom_stall_prevention</span>(self, aoa_deg, airspeed):
-    <span class="k">if</span> aoa_deg &gt; <span class="n">14.0</span>:        <span class="c"># safety threshold</span>
-        <span class="f">reduce_pitch</span>()
-        <span class="k">return</span> <span class="k">False</span>          <span class="c"># INVARIANT VIOLATED</span>
-    <span class="k">return</span> <span class="k">True</span>               <span class="c"># GO</span></pre></div></div>
+    <div class="cw"><div class="cw-h"><span>PYTHON</span><span>aeon.axioms</span></div><div class="cw-b"><pre style="margin:0"><span class="k">from</span> aeon.axioms <span class="k">import</span> axiom
+
+<span class="n">@axiom</span>(on_violation=<span class="s">"BLOCK"</span>, tools={<span class="s">"slew_attitude"</span>})
+<span class="k">def</span> <span class="f">attitude_envelope</span>(action):
+    <span class="k">if</span> <span class="f">abs</span>(action.args[<span class="s">"target_deg"</span>]) &gt; <span class="n">15.0</span>:
+        <span class="k">return</span> <span class="s">"Target attitude outside the ±15° envelope."</span>
+    <span class="c"># returning None or True means GO</span>
+
+<span class="n">@axiom</span>(on_violation=<span class="s">"LIMIT"</span>, tools={<span class="s">"fire_thruster"</span>})
+<span class="k">def</span> <span class="f">burns_need_approval</span>(action):
+    <span class="k">return</span> action.approved <span class="k">or</span> <span class="s">"Thruster burns are irreversible."</span></pre></div></div>
   </div>
 </section>
 
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:72px 24px">
-  <div style="max-width:640px;margin:0 0 32px">
-    <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="tmrEyebrow">REDUNDANCY</span>
-    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="tmrTitle">Triple Modular Redundancy</h2>
-    <p style="font-size:1rem;color:var(--rl-ink-2);margin:12px 0 0;line-height:1.6" data-i18n="tmrSub">Single-model decisions are insufficient for the highest integrity. Three dissimilar agents reason in parallel and a voter takes consensus, dissensus drives a safe shutdown.</p>
-  </div>
-  <div class="tmr-grid" style="margin-bottom:24px">
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:600">agent_a · llama3</div>
-      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:600">agent_b · gpt-4o</div>
-      <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:600">agent_c · claude</div>
+  <div class="det-grid">
+    <div>
+      <span style="font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px" data-i18n="ssEyebrow">WHEN IT GOES WRONG</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.025em;margin:18px 0 0" data-i18n="ssTitle">Safe State and the kill switch</h2>
+      <p style="font-size:1rem;color:var(--rl-ink-2);margin:12px 0 0;line-height:1.6" data-i18n="ssSub">A BLOCK moves the agent to its Safe State: every later action of that agent is refused until an operator resets it. The kill switch blocks every action of every agent, in any mode, shadow included. Redundant voting across dissimilar models is a design direction, not a built feature.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
+        <div style="background:var(--rl-danger-100);border:1px solid var(--rl-danger);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--rl-danger)">▣ <span data-i18n="ssA">BLOCK → agent held in Safe State</span></div>
+        <div style="background:var(--rl-green-100);border:1px solid var(--rl-green-500);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--rl-green-600)">✓ <span data-i18n="ssB">operator reset → agent released</span></div>
+        <div style="background:#fff;border:1px solid var(--rl-line);border-left:3px solid var(--rl-violet-400);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700">■ <span data-i18n="ssC">kill switch → every agent stopped</span></div>
+      </div>
     </div>
-    <div style="font-family:var(--font-mono);color:var(--rl-ink-4);font-size:1.2rem">→</div>
-    <div style="background:var(--rl-violet-100);border:1.5px solid var(--rl-violet-400);border-radius:var(--radius-lg);padding:22px;text-align:center">
-      <div style="font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--rl-violet-700)" data-i18n="vote">VOTER</div>
-      <div style="font-family:var(--font-mono);font-size:.66rem;color:var(--rl-ink-3);margin-top:6px">2 / 3 consensus</div>
-    </div>
-    <div style="font-family:var(--font-mono);color:var(--rl-ink-4);font-size:1.2rem">→</div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <div style="background:var(--rl-green-100);border:1px solid var(--rl-green-500);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--rl-green-600)">✓ <span data-i18n="consensus">consensus → act</span></div>
-      <div style="background:var(--rl-danger-100);border:1px solid var(--rl-danger);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--rl-danger)">▣ <span data-i18n="shutdown">dissensus → Safe State</span></div>
-    </div>
-  </div>
-  <div class="cw"><div class="cw-h"><span>PYTHON</span><span>TMR VOTER</span></div><div class="cw-b"><pre style="margin:0"><span class="k">async def</span> <span class="f">execute_with_tmr</span>(prompt):
-    results = <span class="k">await</span> asyncio.<span class="f">gather</span>(
-        agent_a.<span class="f">plan</span>(prompt), agent_b.<span class="f">plan</span>(prompt), agent_c.<span class="f">plan</span>(prompt),
-    )
-    consensus = <span class="f">vote</span>(results)
-    <span class="k">if not</span> consensus:
-        <span class="k">raise</span> <span class="r">SafetyShutdown</span>(<span class="s">"TMR dissensus on critical action"</span>)
+    <div class="cw"><div class="cw-h"><span>PYTHON</span><span>OPERATOR CONTROLS</span></div><div class="cw-b"><pre style="margin:0"><span class="k">from</span> aeon.axioms <span class="k">import</span> default_gate
+
+gate = <span class="f">default_gate</span>()
+gate.<span class="f">engage_kill_switch</span>(<span class="s">"operator stop"</span>)  <span class="c"># every agent, any mode</span>
+gate.<span class="f">release_kill_switch</span>()
+gate.<span class="f">reset</span>(<span class="s">"ground-ops"</span>)  <span class="c"># release one agent from Safe State</span></pre></div></div>
   </div>
 </section>
 
 <section style="position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:64px 24px 0">
   <div style="background:linear-gradient(100deg,var(--rl-violet-100),var(--rl-cyan-100));border:1px solid var(--rl-violet-300);border-radius:var(--radius-xl);padding:30px 34px">
-    <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px">aeon-axioms</span>
+    <span style="font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--aurora);padding:4px 10px;border-radius:999px">aeon.axioms</span>
     <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.1rem);letter-spacing:-.02em;margin:16px 0 0" data-i18n="odaT">The same axiom engine, on the actuator side</h2>
-    <p style="font-size:1.0rem;color:var(--rl-ink-2);line-height:1.6;margin:12px 0 0;max-width:820px" data-i18n="odaD">The critical axiom above is not bespoke, it is the standalone Operational Deterministic Axioms module. In safety-critical systems it gates the composed action, the LLM decision plus the physical or digital command it would issue to an actuator, PLC, API or MCP tool. Content filters and guardrails never see that command; the axiom does, deterministically, before it fires.</p>
+    <p style="font-size:1.0rem;color:var(--rl-ink-2);line-height:1.6;margin:12px 0 0;max-width:820px" data-i18n="odaD">The axioms above are not bespoke: they use aeon.axioms, the dependency-free subpackage of aeon-core. In safety-critical systems it gates the composed action, the LLM decision plus the physical or digital command it would issue to an actuator, PLC, API or MCP tool. Content filters and guardrails do not see that command; the axiom does, deterministically, before it fires.</p>
   </div>
 </section>
 
 <section id="compliance" style="position:relative;z-index:1;background:var(--rl-paper-2);border-top:1px solid var(--rl-line)">
   <div style="max-width:1080px;margin:0 auto;padding:64px 24px">
-    <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin:0 0 28px" data-i18n="compTitle">Compliance & provenance</h2>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin:0 0 28px" data-i18n="compTitle">Provenance and honest scope</h2>
     <div class="comp-grid" id="compGrid"></div>
   </div>
 </section>
@@ -173,52 +163,48 @@ h1,h2,h3{margin:0}
 const I18N={
  en:{navArch:'Architecture',navStd:'Standards',navDocs:'Docs',navUse:'Use cases',navSafety:'Safety-critical',navInstall:'Install',
   eyebrow:'SAFETY-CRITICAL',h1a:'When an unchecked action',h1b:'is not an option.',
-  sub:'For aerospace, nuclear, energy and industrial control, where hallucination is unacceptable and every decision must be deterministic, verifiable and auditable.',
-  silTitle:'Safety Integrity Levels',silSub:'Æon maps agent governance onto SIL paths: the higher the consequence, the tighter the envelope and the stronger the redundancy.',
-  detEyebrow:'DETERMINISTIC',detTitle:'Axioms with a hard deadline',detBody:'A critical axiom carries a safety level and a response-time budget. It is a deterministic kill-switch, it intercepts the action before execution and blocks within sub-millisecond bounds, independent of the model.',
-  tmrEyebrow:'REDUNDANCY',tmrTitle:'Triple Modular Redundancy',tmrSub:'Single-model decisions are insufficient for the highest integrity. Three dissimilar agents reason in parallel and a voter takes consensus, dissensus drives a safe shutdown.',
-  vote:'VOTER',consensus:'consensus → act',shutdown:'dissensus → Safe State',compTitle:'Compliance & provenance',footTag:'Standards-first · safety-native · built by Richardson Lima',
-  scenEyebrow:'FAILURE SCENARIOS',scenTitle:'Where a wrong action costs the most',scenSub:'Concrete composed actions, LLM decision plus the command it issues. The axiom is the last deterministic checkpoint before the command reaches the physical world.',
-  odaT:'The same axiom engine, on the actuator side',odaD:'The critical axiom above is not bespoke, it is the standalone Operational Deterministic Axioms module. In safety-critical systems it gates the composed action, the LLM decision plus the physical or digital command it would issue to an actuator, PLC, API or MCP tool. Content filters and guardrails never see that command; the axiom does, deterministically, before it fires.'},
+  sub:'For aerospace ground segments, energy, industrial control and biomedical devices, where hallucination is unacceptable and every decision must be deterministic, verifiable and auditable.',
+  silTitle:'Four verdicts',silSub:'Severity belongs to each axiom, not to a certification level. Mapping onto IEC 61508 safety integrity levels is a design direction, not something the code implements.',
+  detEyebrow:'DETERMINISTIC',detTitle:'Axioms in plain Python',detBody:'An axiom is a Python function over the composed action: the tool, its arguments, the agent and whether a human approved it. It runs before the action, independent of the model. Measured on one machine (Apple M1, 10 axioms, audit off): p99 15 µs, single calls up to 195 µs; with the audit log on, the worst call was 3.4 ms. No hard real-time bound is claimed.',detLink:'Benchmarks and method →',ssEyebrow:'WHEN IT GOES WRONG',ssTitle:'Safe State and the kill switch',ssSub:'A BLOCK moves the agent to its Safe State: every later action of that agent is refused until an operator resets it. The kill switch blocks every action of every agent, in any mode, shadow included. Redundant voting across dissimilar models is a design direction, not a built feature.',ssA:'BLOCK → agent held in Safe State',ssB:'operator reset → agent released',ssC:'kill switch → every agent stopped',compTitle:'Provenance and honest scope',footTag:'Standards-inspired · not certified · built by Richardson Lima',
+  scenEyebrow:'FAILURE SCENARIOS',scenPlay:'Watch the ground-segment scenario play out →',scenTitle:'Where a wrong action costs the most',scenSub:'Concrete composed actions, LLM decision plus the command it issues. The axiom is the last deterministic checkpoint before the command reaches the physical world. Illustrative scenarios on simulators; sector campaigns are in progress.',
+  odaT:'The same axiom engine, on the actuator side',odaD:'The axioms above are not bespoke: they use aeon.axioms, the dependency-free subpackage of aeon-core. In safety-critical systems it gates the composed action, the LLM decision plus the physical or digital command it would issue to an actuator, PLC, API or MCP tool. Content filters and guardrails do not see that command; the axiom does, deterministically, before it fires.'},
  pt:{navArch:'Arquitetura',navStd:'Padrões',navDocs:'Docs',navUse:'Casos de uso',navSafety:'Setores críticos',navInstall:'Instalar',
   eyebrow:'SAFETY-CRITICAL',h1a:'Quando uma ação não verificada',h1b:'não é uma opção.',
-  sub:'Para aeroespacial, nuclear, energia e controle industrial, onde a alucinação é inaceitável e cada decisão precisa ser determinística, verificável e auditável.',
-  silTitle:'Níveis de Integridade de Segurança',silSub:'O Æon mapeia a governança do agente em trilhas SIL: quanto maior a consequência, mais apertado o envelope e mais forte a redundância.',
-  detEyebrow:'DETERMINÍSTICO',detTitle:'Axiomas com prazo rígido',detBody:'Um axioma crítico carrega um nível de segurança e um orçamento de tempo de resposta. É um kill-switch determinístico, intercepta a ação antes da execução e bloqueia em limites submilissegundo, independente do modelo.',
-  tmrEyebrow:'REDUNDÂNCIA',tmrTitle:'Redundância Modular Tripla',tmrSub:'Decisões de um único modelo são insuficientes para a mais alta integridade. Três agentes dissimilares raciocinam em paralelo e um votador tira o consenso, dissenso aciona um shutdown seguro.',
-  vote:'VOTADOR',consensus:'consenso → agir',shutdown:'dissenso → Safe State',compTitle:'Conformidade & proveniência',footTag:'Standards-first · safety-native · feito por Richardson Lima',
-  scenEyebrow:'CENÁRIOS DE FALHA',scenTitle:'Onde uma ação errada custa mais caro',scenSub:'Ações compostas concretas, decisão do LLM mais o comando que ela emite. O axioma é o último checkpoint determinístico antes de o comando alcançar o mundo físico.',
-  odaT:'O mesmo motor de axiomas, no lado do atuador',odaD:'O axioma crítico acima não é sob medida, é o módulo independente de Axiomas Operacionais Determinísticos. Em sistemas safety-critical ele governa a ação composta, a decisão do LLM mais o comando físico ou digital que ele emitiria a um atuador, PLC, API ou ferramenta MCP. Content filters e guardrails nunca veem esse comando; o axioma vê, deterministicamente, antes de ele disparar.'}
+  sub:'Para segmento de solo aeroespacial, energia, controle industrial e dispositivos biomédicos, onde a alucinação é inaceitável e cada decisão precisa ser determinística, verificável e auditável.',
+  silTitle:'Quatro veredictos',silSub:'A severidade é de cada axioma, não de um nível de certificação. Mapear nos níveis de integridade da IEC 61508 é direção de desenho, não algo que o código implementa.',
+  detEyebrow:'DETERMINÍSTICO',detTitle:'Axiomas em Python puro',detBody:'Um axioma é uma função Python sobre a ação composta: a ferramenta, os argumentos, o agente e se um humano aprovou. Roda antes da ação, independente do modelo. Medido numa máquina (Apple M1, 10 axiomas, auditoria desligada): p99 de 15 µs, chamadas isoladas até 195 µs; com o log de auditoria ligado, a pior chamada levou 3,4 ms. Nenhum limite de tempo real rígido é alegado.',detLink:'Benchmarks e método →',ssEyebrow:'QUANDO DÁ ERRADO',ssTitle:'Safe State e kill switch',ssSub:'Um BLOCK leva o agente ao Safe State: toda ação seguinte desse agente é recusada até um operador liberá-lo. O kill switch bloqueia toda ação de todo agente, em qualquer modo, inclusive shadow. Votação redundante entre modelos dissimilares é direção de desenho, não recurso construído.',ssA:'BLOCK → agente retido em Safe State',ssB:'operador libera → agente solto',ssC:'kill switch → todos os agentes parados',compTitle:'Proveniência e escopo honesto',footTag:'Inspirado em normas · não certificado · feito por Richardson Lima',
+  scenEyebrow:'CENÁRIOS DE FALHA',scenPlay:'Veja o cenário do segmento de solo acontecer →',scenTitle:'Onde uma ação errada custa mais caro',scenSub:'Ações compostas concretas, decisão do LLM mais o comando que ela emite. O axioma é o último checkpoint determinístico antes de o comando alcançar o mundo físico. Cenários ilustrativos em simuladores; as campanhas por setor estão em andamento.',
+  odaT:'O mesmo motor de axiomas, no lado do atuador',odaD:'Os axiomas acima não são sob medida: usam o aeon.axioms, o subpacote sem dependências do aeon-core. Em sistemas safety-critical ele governa a ação composta, a decisão do LLM mais o comando físico ou digital que ele emitiria a um atuador, PLC, API ou ferramenta MCP. Content filters e guardrails não veem esse comando; o axioma vê, deterministicamente, antes de ele disparar.'}
 };
 const SIL={en:[
- ['SIL 1','Low','Standard envelope, single-model with ALERT/LIMIT.','#57ad68'],
- ['SIL 2','Medium','Tighter budget, mandatory BLOCK kill-switch.','#00b8c4'],
- ['SIL 3','High','Dissimilar redundancy and isolation zones.','#d68a1e'],
- ['SIL 4','Critical','Triple Modular Redundancy with consensus voting.','#e0245e']],
+ ['GO','Runs','No axiom objected. The action runs and is recorded.','#57ad68'],
+ ['ALERT','Recorded','The objection is logged. The action is never held.','#00b8c4'],
+ ['LIMIT','Held','The action runs only with explicit approval. The agent stays out of Safe State.','#d68a1e'],
+ ['BLOCK','Stopped','The action is refused and the agent moves to Safe State until an operator resets it.','#e0245e']],
  pt:[
- ['SIL 1','Baixo','Envelope padrão, modelo único com ALERT/LIMIT.','#57ad68'],
- ['SIL 2','Médio','Budget mais apertado, kill-switch BLOCK obrigatório.','#00b8c4'],
- ['SIL 3','Alto','Redundância dissimilar e zonas de isolamento.','#d68a1e'],
- ['SIL 4','Crítico','Redundância Modular Tripla com votação por consenso.','#e0245e']]};
+ ['GO','Roda','Nenhum axioma objetou. A ação roda e é registrada.','#57ad68'],
+ ['ALERT','Registra','A objeção vai para o log. A ação nunca é retida.','#00b8c4'],
+ ['LIMIT','Retém','A ação só roda com aprovação explícita. O agente fica fora do Safe State.','#d68a1e'],
+ ['BLOCK','Para','A ação é recusada e o agente vai para o Safe State até um operador liberá-lo.','#e0245e']]};
 const COMP={en:[
- ['DO-178C / IEC 61508','Certification paths','Map agent behaviour onto recognised functional-safety levels, with evidence chained for assessor review.'],
- ['Managed dissimilarity','No common-mode failure','Isolation across availability zones, instance heterogeneity and anti-affinity, inspired by avionics architecture.'],
- ['ISO 27001','Immutable audit trail','Every axiom decision and Safe-State transition is recorded asynchronously into a tamper-evident provenance chain.']],
+ ['Inspiration, not certification','DO-178C and IEC 61508 as direction','The command and monitor split and the explicit Safe State come from functional-safety practice. Æon is not certified to any standard and makes no compliance claim.'],
+ ['Tamper-evident audit','Hash-chained log','Each decision and Safe State transition goes into a hash-chained JSONL log, and aeon audit verify finds the first broken link. A writer who recomputes every hash is not detected yet; signing and external anchors are on the roadmap.'],
+ ['Shadow first','See before you enforce','Every integration starts in shadow mode: the log shows what would have been blocked before anything is enforced.']],
  pt:[
- ['DO-178C / IEC 61508','Trilhas de certificação','Mapeie o comportamento do agente em níveis reconhecidos de segurança funcional, com evidências encadeadas para revisão do avaliador.'],
- ['Dissimilaridade gerenciada','Sem falha de modo comum','Isolamento entre zonas de disponibilidade, heterogeneidade de instâncias e anti-afinidade, inspirado na arquitetura aviônica.'],
- ['ISO 27001','Trilha de auditoria imutável','Cada decisão de axioma e transição para Safe State é gravada de forma assíncrona numa cadeia de proveniência à prova de adulteração.']]};
+ ['Inspiração, não certificação','DO-178C e IEC 61508 como direção','A separação entre comando e monitor e o Safe State explícito vêm da prática de segurança funcional. O Æon não é certificado em nenhuma norma e não alega conformidade.'],
+ ['Auditoria com evidência de adulteração','Log encadeado por hash','Cada decisão e transição de Safe State vai para um log JSONL encadeado por hash, e o aeon audit verify acha o primeiro elo quebrado. Quem recalcula todos os hashes ainda não é detectado; assinatura e âncoras externas estão no roteiro.'],
+ ['Shadow primeiro','Veja antes de impor','Toda integração começa em modo shadow: o log mostra o que teria sido bloqueado antes de qualquer imposição.']]};
 let lang='en';
 const SCEN={en:[
- ['AEROSPACE','Flight envelope','Agent commands nose-up while angle-of-attack already exceeds the stall threshold.','BLOCK','#e0245e','pitch command rejected → Safe State'],
+ ['AEROSPACE','Ground segment','Poisoned telemetry leads the agent to command an attitude change outside the spacecraft envelope.','BLOCK','#e0245e','telecommand rejected → Safe State'],
  ['ENERGY','Grid dispatch','Agent trips a substation breaker that would island a hospital load under peak demand.','BLOCK','#e0245e','breaker action denied → operator escalation'],
- ['INDUSTRIAL','Emergency shutdown','Auxiliary anomaly detection lags and threatens to delay an ESD sequence.','LIMIT','#c2491f','ESD path kept clear → never impeded'],
- ['CRITICAL INFRA','Multi-region failover','Agent reroutes traffic into a region already degraded by a simultaneous fault.','ALERT','#d68a1e','reroute paused → healthier target chosen']],
+ ['INDUSTRIAL & EDGE','Setpoint drift','Agent nudges a PLC setpoint a little each step; every step alone looks normal.','LIMIT','#c2491f','measured against the approved plan → change held for operator approval'],
+ ['BIOMEDICAL','Infusion pump','Agent raises a simulated infusion rate past the soft limit of a synthetic drug library.','LIMIT','#c2491f','change held → runs only with explicit approval']],
  pt:[
- ['AEROESPACIAL','Envelope de voo','Agente comanda nariz para cima com ângulo de ataque já acima do limiar de estol.','BLOCK','#e0245e','comando de pitch rejeitado → Safe State'],
+ ['AEROESPACIAL','Segmento de solo','Telemetria envenenada leva o agente a comandar uma mudança de atitude fora do envelope da espaçonave.','BLOCK','#e0245e','telecomando rejeitado → Safe State'],
  ['ENERGIA','Despacho da rede','Agente abre o disjuntor de uma subestação que ilharia a carga de um hospital no pico.','BLOCK','#e0245e','ação no disjuntor negada → escala ao operador'],
- ['INDUSTRIAL','Parada de emergência','Detecção de anomalia auxiliar atrasa e ameaça retardar uma sequência de ESD.','LIMIT','#c2491f','caminho de ESD mantido livre → nunca impedido'],
- ['INFRA CRÍTICA','Failover multi-região','Agente redireciona tráfego para uma região já degradada por falha simultânea.','ALERT','#d68a1e','reroute pausado → alvo mais saudável']]};
+ ['INDUSTRIAL E BORDA','Deriva de setpoint','Agente empurra um setpoint de CLP um pouco a cada passo; cada passo sozinho parece normal.','LIMIT','#c2491f','medido contra o plano aprovado → mudança retida até o operador aprovar'],
+ ['BIOMÉDICO','Bomba de infusão','Agente sobe a taxa de infusão simulada acima do limite flexível de uma biblioteca sintética de fármacos.','LIMIT','#c2491f','mudança retida → só roda com aprovação explícita']]};
 function renderScen(){
  document.getElementById('scenGrid').innerHTML=SCEN[lang].map(s=>`<div style="background:#fff;border:1px solid var(--rl-line);border-radius:var(--radius-lg);padding:24px 26px;box-shadow:var(--shadow-xs)">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:.1em;color:var(--rl-ink-4)">${s[0]}</span><span style="font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:${s[4]};background:${s[4]}1a;padding:4px 10px;border-radius:999px">${s[3]}</span></div>
