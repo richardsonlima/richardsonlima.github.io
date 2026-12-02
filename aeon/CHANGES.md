@@ -1,3 +1,7 @@
+## 2026-12-02 (later)
+
+- scenarios.dc.html: all six scenarios playable: satellite ground segment, infusion pump (soft limit as LIMIT with clinician approval, hard limit as BLOCK), aircraft maintenance (inspector sign-off, append-only records), lab automation (immutable results, edited log caught by aeon audit verify with its stated limit), aerospace factory (cure profile drift, door interlock), patient-note injection (the gate judges the action, plus a residual-risk act where an in-range injected change passes); scenario is linkable by URL hash (#pump, #mro, #lims, #fab, #ehr)
+
 ## 2026-12-02
 
 - index "high-consequence domains": rewritten as four target scenarios on released gate features (aerospace ground segment, energy, industrial control and edge, biomedical devices), each labelled "simulator in progress"; title "Designed for"; critical-infrastructure card dropped; link to the scenario player
