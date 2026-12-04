@@ -297,3 +297,20 @@ section{position:relative}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* tabs (code examples per framework) */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabs button{font:600 .82rem var(--font-body);border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink-2);padding:9px 15px;border-radius:999px;cursor:pointer;min-height:40px;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{color:var(--ink);border-color:var(--line-3)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--violet-2);outline-offset:2px}
+.tabpanel[hidden]{display:none}
+.tabpanel .tp-note{font-size:.9rem;color:var(--ink-3);line-height:1.6;margin:14px 2px 0;max-width:820px}
+.tabpanel .tp-note code{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2)}
+/* two-way comparison */
+.way{display:flex;flex-direction:column;gap:14px}
+.way .wtag{font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-2)}
+.way ul{margin:4px 0 0;padding-left:18px;color:var(--ink-2);font-size:.92rem;line-height:1.7}
+.way .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.72rem;color:var(--ink-3)}
+.way .chain b{font-weight:600;color:var(--ink);border:1px solid var(--line-2);background:var(--glass-1);padding:6px 10px;border-radius:9px}
+.way .chain b.g{border-color:color-mix(in srgb,var(--violet-2) 55%,transparent);color:var(--violet-2)}

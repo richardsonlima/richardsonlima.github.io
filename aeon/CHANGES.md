@@ -1,3 +1,9 @@
+## 2026-12-04 (personal assistants and industrial layer)
+
+- personal-assistant: rebuilt as the personal-assistant page: why a gate, two ways in (Æon on its own, or a layer in front of OpenClaw, Hermes Agent and any MCP client), the six-rule policy, three runnable checks (offline demo, Ollama chat, 17-check MCP end to end), OpenClaw and Hermes configuration, operator controls, the build steps and honest scope
+- industrial: plant policy, framework tabs (LangGraph and LangChain, OpenAI SDK, Anthropic SDK, any Python framework, HTTP, Æon on its own), real output of the framework checks, layer versus whole stack table
+- aeon.css and aeon-shared.js: tabs component
+
 ## 2026-12-04 (shared design system, themes)
 
 - aeon.css and aeon-shared.js: one design system for every /aeon page: dark and light themes that follow the device setting (prefers-color-scheme, live), a toggle that cycles system, light and dark and is kept across pages, language from the browser with English as the default and a saved choice, shared nav with a drawer below 1180 px, shared footer with the release from one place
