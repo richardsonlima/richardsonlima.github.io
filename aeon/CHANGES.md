@@ -1,3 +1,8 @@
+## 2026-12-04 (aeon-core 0.7.1)
+
+- home: version 0.7.1 in the PyPI button, badge and eyebrow ("Token streaming through the gate")
+- docs: synced to aeon-core b0cb8f7 (release 0.7.1)
+
 ## 2026-12-02 (audit against aeon-core 0.7.0)
 
 - core: the seven-layer loop (FMEA, RRIndex, service mesh, GitOps, on-chain provenance, self-evolving policy) replaced by the seven real components an action passes through: agent, gate, approval, Safe State, monitor, audit chain, chaos campaigns; measured gate latency with its context; integration chips limited to what exists (no A2A, CrewAI, shell or browser); component table with the real modules and commands

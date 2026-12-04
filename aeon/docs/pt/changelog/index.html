@@ -2239,8 +2239,9 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Esta página inclui o <code>CHANGELOG.md</code> do repositório. O texto do changelog é mantido em inglês.</p>
 <h1 id="changelog_1">Changelog<a class="headerlink" href="#changelog_1" title="Permanent link">&para;</a></h1>
-<p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the project aims to follow <a href="https://semver.org/">Semantic Versioning</a> once it has a stable release.</p>
-<h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the project aims to follow <a href="https://semver.org/">Semantic Versioning</a> once it has a stable release. Until then, a minor release (<code>0.X.0</code>) closes a planned cycle and a patch (<code>0.X.Y</code>) carries fixes and small opt-in additions; see the Versioning section of <code>RELEASE.md</code>.</p>
+<h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.1...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="071-2026-12-04"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.0...v0.7.1">0.7.1</a> - 2026-12-04<a class="headerlink" href="#071-2026-12-04" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Token streaming: <code>run(..., stream=True, stream_tokens=True)</code> (also <code>arun</code>, <code>continue_run</code>, <code>acontinue_run</code>) yields <code>RunContent</code> events with each piece of the answer in <code>data["delta"]</code>, batched to about 64 characters or 50 ms. Tool calls are assembled from the stream and reach the gate only with complete arguments. The kill-switch and Safe State are checked after every chunk; the stream is closed and the partial turn dropped. A failure before the first chunk falls back to the next model. No deltas are sent when output guardrails or an output schema are set. Works with the built-in clients, <code>openai.OpenAI</code>/<code>AsyncOpenAI</code> and the <code>anthropic</code> clients.</li>
@@ -2352,8 +2353,8 @@
 <p>Tag <code>v0.4.0-ULTRA</code>. Autonomous native engine: browser automation, persistent event-sourced memory, trust levels, the <code>aeon</code> CLI built with Typer, a declarative <code>aeon.yaml</code> runtime and a gateway server. No tests existed at this version (see <code>docs/audit.md</code>).</p>
 <h2 id="030-ultra-2026-02-13"><a href="https://github.com/richardsonlima/aeon-core/releases/tag/v0.3.0-ULTRA">0.3.0-ULTRA</a> - 2026-02-13<a class="headerlink" href="#030-ultra-2026-02-13" title="Permanent link">&para;</a></h2>
 <p>Tag <code>v0.3.0-ULTRA</code>. Routing, gateway, security and health layers.</p>
-<h2 id="020-alpha-2026-02-05"><a href="https://github.com/richardsonlima/aeon-core/releases/tag/v0.2.0-alpha">0.2.0-alpha</a> - 2026-02-05<a class="headerlink" href="#020-alpha-2026-02-05" title="Permanent link">&para;</a></h2>
-<p>Tag <code>v0.2.0-alpha</code>.</p>
+<h2 id="020-2026-02-05"><a href="https://github.com/richardsonlima/aeon-core/releases/tag/v0.2.0">0.2.0</a> - 2026-02-05<a class="headerlink" href="#020-2026-02-05" title="Permanent link">&para;</a></h2>
+<p>Tag <code>v0.2.0</code> (first published as <code>v0.2.0-alpha</code>). Declarative <code>Agent(name, model, protocols)</code> and protocol adapters. Not published to PyPI.</p>
 <h2 id="010-2026-02-05"><a href="https://github.com/richardsonlima/aeon-core/releases/tag/v0.1.0">0.1.0</a> - 2026-02-05<a class="headerlink" href="#010-2026-02-05" title="Permanent link">&para;</a></h2>
 <p>Tag <code>v0.1.0</code>. First tagged version.</p>
 

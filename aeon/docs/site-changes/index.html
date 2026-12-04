@@ -2298,6 +2298,18 @@
 <td>0.5.0 is on PyPI; 0.3.0 and 0.4.0 there are the old line.</td>
 <td>Show <code>pip install aeon-core</code>, and say 0.5.0 is a rewrite with a different API.</td>
 </tr>
+<tr>
+<td>10</td>
+<td>"Built for high-consequence domains" (aerospace, energy, industrial control, critical infrastructure), plus a sector outside the plan on the safety-critical page</td>
+<td>No sector simulator, campaign or example backs these domains: <code>campaigns/</code> uses the generic <code>ops-assistant</code> scenario. The aerospace example (a pitch command inside the flight-control loop) is outside any realistic use of the gate, and "never impede an emergency shutdown" has no latency benchmark behind it.</td>
+<td>Describe target scenarios built on released features (envelope, approval, behavioural baseline, offline audit), labelled as simulated and in progress, for the four sectors planned for evidence: aerospace ground segment, energy, industrial control and edge, biomedical devices. Drop sectors outside the plan. Replace each label with measured results when the sector campaigns land.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Architecture, standards and build guide pages (<code>core</code>, <code>standards</code>, <code>personal-assistant</code>)</td>
+<td>They described an earlier design and API: a seven-layer loop with FMEA, RRIndex, service mesh, GitOps and on-chain provenance; blockchain-style audit requirements; <code>Agent(model_provider=..., chaos_budget=...)</code>, <code>@agent.axiom</code>, <code>Capability</code>, <code>aeon.integrations</code> with Telegram and Discord, AWS Bedrock, playwright and a standalone <code>aeon-axioms</code> package. None of this exists.</td>
+<td>Describe the components as implemented (gate, approval, Safe State, monitor, audit chain, campaigns), the four verdicts with their semantics, the measured audit figures with their limits, and a build guide on <code>aeon.agents.Agent</code>, <code>Gate</code>, <code>Monitor</code>, <code>Budget</code> and <code>@axiom</code> whose snippets run against the current code.</td>
+</tr>
 </tbody>
 </table>
 <p>I could not see the site's current source while writing this list. Items 1, 2 and 3 come from the <a href="../audit/">audit</a>, the others from comparing the site's public names with the code. Check each against the live page before editing.</p>
