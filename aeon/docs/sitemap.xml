@@ -218,6 +218,13 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/ci-gate/"/>
     </url>
     <url>
+        <loc>https://www.richardsonlima.com.br/aeon/docs/guides/industrial-layer/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/industrial-layer/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/industrial-layer/"/>
+    </url>
+    <url>
         <loc>https://www.richardsonlima.com.br/aeon/docs/guides/langgraph/</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>daily</changefreq>
@@ -230,6 +237,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/openai/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/openai/"/>
+    </url>
+    <url>
+        <loc>https://www.richardsonlima.com.br/aeon/docs/guides/personal-assistant/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/personal-assistant/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/personal-assistant/"/>
     </url>
     <url>
         <loc>https://www.richardsonlima.com.br/aeon/docs/guides/plain-python/</loc>
@@ -554,6 +568,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/ci-gate/"/>
     </url>
     <url>
+        <loc>https://www.richardsonlima.com.br/aeon/docs/pt/guides/industrial-layer/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/industrial-layer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/industrial-layer/"/>
+    </url>
+    <url>
         <loc>https://www.richardsonlima.com.br/aeon/docs/pt/guides/langgraph/</loc>
         <lastmod>2026-12-04</lastmod>
         <changefreq>daily</changefreq>
@@ -566,6 +587,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/openai/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/openai/"/>
+    </url>
+    <url>
+        <loc>https://www.richardsonlima.com.br/aeon/docs/pt/guides/personal-assistant/</loc>
+        <lastmod>2026-12-04</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/personal-assistant/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/personal-assistant/"/>
     </url>
     <url>
         <loc>https://www.richardsonlima.com.br/aeon/docs/pt/guides/plain-python/</loc>
