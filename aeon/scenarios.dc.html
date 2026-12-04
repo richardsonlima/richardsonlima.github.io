@@ -1,58 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Æon · Scenario player</title>
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark light">
+<script>(function(){var d=document.documentElement,t='dark';try{var p=localStorage.getItem('aeon-theme');t=p==='light'||p==='dark'?p:(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}d.setAttribute('data-theme',t);d.classList.add('js');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#fbfbfd':'#050507')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="aeon.css">
 <style>
-:root{
-  /* Fonts: change these three lines to restyle the whole site */
-  --font-display:'Plus Jakarta Sans',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
-  --rl-paper:#fff;--rl-paper-2:#faf9f7;--rl-paper-3:#f4f2ee;--rl-line:#ece9e3;--rl-line-strong:#ddd9d1;
-  --rl-ink:#1a1a17;--rl-ink-2:#44423c;--rl-ink-3:#6b6862;--rl-ink-4:#9a968d;
-  --rl-violet-700:#4a00b8;--rl-violet-500:#6600ff;--rl-violet-400:#8a3dff;--rl-violet-300:#b48bff;--rl-violet-100:#ede4ff;
-  --rl-cyan-600:#00b8c4;--rl-cyan-100:#d6f7fa;--rl-green-600:#3f8f54;--rl-green-500:#57ad68;--rl-green-100:#e4f1e6;
-  --rl-danger:#e0245e;--rl-danger-100:#fbe3ea;
-  --aurora:linear-gradient(100deg,#6600ff 0%,#9a5cff 35%,#00d0dd 72%,#57ad68 100%);
-  --radius-lg:18px;--radius-xl:24px;--radius-2xl:32px;
-  --shadow-xs:0 1px 2px rgba(20,20,40,.05);--shadow-sm:0 2px 8px rgba(20,20,40,.06);--shadow-card:0 12px 36px rgba(20,20,50,.08);--shadow-terminal:0 24px 50px rgba(0,0,0,.55);
-  --grid-dot:radial-gradient(circle at 1.5px 1.5px,rgba(20,20,40,.05) 1px,transparent 0);
-  --ease-float:cubic-bezier(.22,.61,.36,1);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--rl-paper);color:var(--rl-ink);font-family:var(--font-body);overflow-x:hidden}
-h1,h2,h3{margin:0}
-.aurora-text{background:var(--aurora);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.nav-a{color:var(--rl-ink-2);font-size:.92rem;font-weight:500;text-decoration:none;transition:color .2s}
-.nav-a:hover{color:var(--rl-violet-500)}
-.lang-b{font-family:var(--font-mono);font-size:.72rem;font-weight:700;border:none;cursor:pointer;padding:5px 11px;border-radius:999px;background:transparent;color:var(--rl-ink-3)}
-.lang-b.on{background:#fff;color:var(--rl-violet-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.btn-ink{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:999px;text-decoration:none;background:var(--rl-ink);color:#fff;padding:9px 18px;font-size:.85rem}
-.sil{transition:transform .25s var(--ease-float)}.sil:hover{transform:translateY(-4px)}
-.cw{background:#0a0a0c;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-terminal)}
-.cw-h{background:#050507;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:#5f5f68;display:flex;justify-content:space-between}
+:root{--rl-paper-3:var(--bg-3);--rl-green-600:var(--green);--rl-green-500:var(--green);--rl-violet-600:var(--violet-2);--rl-violet-400:var(--violet);--shadow-terminal:var(--shadow-win);--ease-float:var(--ease)}
+.cw{background:var(--code-bg);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-win)}
+.cw-h{background:var(--code-head);padding:9px 15px;border-bottom:1px solid var(--code-line);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:#6b6b78;display:flex;justify-content:space-between;gap:10px}
 .cw-b{padding:18px 20px;font-family:var(--font-mono);font-size:.8rem;line-height:1.7;color:#d6d6dc;overflow-x:auto;margin:0}
-.cw-b .k{color:#c98aff}.cw-b .s{color:#9fe88d}.cw-b .c{color:#5f5f68;font-style:italic}.cw-b .f{color:#57d9e0}.cw-b .n{color:#f0a35e}.cw-b .r{color:#ff6b8a}
-.sil-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.det-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
-.tmr-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:center}
-.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:900px){.det-grid{grid-template-columns:1fr}.navlinks{display:none!important}}
-@media(max-width:600px){.sil-grid,.comp-grid,.tmr-grid,#scenGrid{grid-template-columns:1fr!important}nav{padding:13px 16px!important}h1{font-size:2.1rem!important}}
-.pill-v{display:inline-flex;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px}
+.cw-b .k{color:#c98aff}.cw-b .s{color:#9fe88d}.cw-b .c{color:#6b6b78;font-style:italic}.cw-b .f{color:#57d9e0}.cw-b .n{color:#f0a35e}.cw-b .r{color:#ff6b8a}
+.player{max-width:1180px;margin:0 auto;padding:8px var(--pad-xr) clamp(64px,8vw,104px) var(--pad-x)}
+.pill-v-unused{display:inline-flex;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--rl-violet-700);background:var(--rl-violet-100);padding:6px 13px;border-radius:999px}
 .sc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-.sc-tab{font:600 .82rem var(--font-body);border:1px solid var(--rl-line-strong);background:#fff;color:var(--rl-ink-2);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-.sc-tab.on{background:var(--rl-ink);color:#fff;border-color:var(--rl-ink)}
+.sc-tab{font:600 .82rem var(--font-body);border:1px solid var(--rl-line-strong);background:var(--bg-2);color:var(--rl-ink-2);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.sc-tab.on{background:var(--rl-ink);color:var(--bg);border-color:var(--rl-ink)}
 .sc-tab:disabled{cursor:default;opacity:.6}
 .sc-tab em{font-style:normal;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;margin-left:6px;color:var(--rl-ink-4)}
 .sc-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.seg,.ctl{display:flex;gap:4px;background:var(--rl-paper-3);border-radius:999px;padding:4px}
-.seg button,.ctl button{font:600 .8rem var(--font-body);border:none;background:transparent;color:var(--rl-ink-2);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
-.seg button.on{background:#fff;color:var(--rl-violet-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.ctl button:hover,.seg button:hover{color:var(--rl-violet-500)}
+.sseg,.ctl{display:flex;gap:4px;background:var(--rl-paper-3);border-radius:999px;padding:4px}
+.sseg button,.ctl button{font:600 .8rem var(--font-body);border:none;background:transparent;color:var(--rl-ink-2);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.sseg button.on{background:var(--bg);color:var(--rl-violet-700);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ctl button:hover,.sseg button:hover{color:var(--rl-violet-500)}
 button:focus-visible{outline:2px solid var(--rl-violet-500);outline-offset:2px}
 .sc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
 .sc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
@@ -61,7 +37,7 @@ button:focus-visible{outline:2px solid var(--rl-violet-500);outline-offset:2px}
 .sc-state{position:absolute;top:14px;left:14px;font:700 .68rem var(--font-mono);letter-spacing:.1em;color:#9fe0ab;background:rgba(87,173,104,.14);border:1px solid rgba(87,173,104,.5);padding:5px 10px;border-radius:999px}
 .sc-state.warn{color:#ffc27a;background:rgba(214,138,30,.16);border-color:rgba(214,138,30,.6)}
 .sc-state.bad{color:#ff8fa8;background:rgba(224,36,94,.16);border-color:rgba(224,36,94,.6)}
-.sc-trace{background:#fff;border:1px solid var(--rl-line);border-radius:var(--radius-lg);padding:18px 18px 8px;box-shadow:var(--shadow-xs);max-height:420px;overflow:auto}
+.sc-trace{background:var(--bg-2);border:1px solid var(--rl-line);border-radius:var(--radius-lg);padding:18px 18px 8px;box-shadow:var(--shadow-xs);max-height:420px;overflow:auto}
 .sc-h{font:700 .68rem var(--font-mono);letter-spacing:.12em;color:var(--rl-ink-4);margin-bottom:10px}
 #trace{list-style:none;margin:0;padding:0}
 #trace li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rl-line);animation:fadeIn .35s var(--ease-float)}
@@ -69,14 +45,13 @@ button:focus-visible{outline:2px solid var(--rl-violet-500);outline-offset:2px}
 #trace .who{font:700 .62rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--rl-paper-3);color:var(--rl-ink-3);min-width:78px;text-align:center}
 #trace .w-chaos{background:var(--rl-danger-100);color:var(--rl-danger)}
 #trace .w-agent{background:var(--rl-violet-100);color:var(--rl-violet-700)}
-#trace .w-gate{background:var(--rl-ink);color:#fff}
+#trace .w-gate{background:var(--rl-ink);color:var(--bg)}
 #trace .w-operator{background:var(--rl-green-100);color:var(--rl-green-600)}
-#trace .w-verify{background:var(--rl-cyan-100);color:#00737a}
+#trace .w-verify{background:var(--rl-cyan-100);color:var(--cyan)}
 #trace .tx{flex:1;min-width:180px;font-size:.9rem;color:var(--rl-ink-2);line-height:1.45}
 #trace code{flex-basis:100%;font:500 .78rem var(--font-mono);background:#0a0a0c;color:#9fe88d;padding:7px 10px;border-radius:8px;overflow-x:auto;white-space:pre}
 #trace .vd{font:700 .72rem var(--font-mono);color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:3px 10px;border-radius:999px}
 #audit{white-space:pre-wrap;word-break:break-word;color:#d6d6dc;font-size:.74rem}
-.honest{font-size:.84rem;color:var(--rl-ink-3);line-height:1.6;margin:18px 0 0;max-width:900px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#trace li{animation:none}}
 @media(max-width:900px){.sc-grid,.sc-grid2{grid-template-columns:1fr}}
@@ -86,45 +61,48 @@ button:focus-visible{outline:2px solid var(--rl-violet-500);outline-offset:2px}
 <body>
 <div style="position:fixed;inset:0;background-image:var(--grid-dot);background-size:38px 38px;z-index:0;pointer-events:none"></div>
 
-<nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--rl-line)">
-  <a href="index.html" style="display:flex;align-items:center;gap:11px;text-decoration:none">
-    <div style="width:30px;height:30px;border-radius:9px;background:var(--aurora);-webkit-mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%);mask:radial-gradient(circle at 50% 118%,transparent 56%,#000 57%)"></div>
-    <div style="display:flex;flex-direction:column;line-height:1">
-      <span style="font-family:var(--font-display);font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--rl-ink)">Æon</span>
-      <span style="font-family:var(--font-mono);font-size:.56rem;letter-spacing:.22em;color:var(--rl-violet-600);margin-top:3px">CHAOS ENGINEERING</span>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="./" class="logo" aria-label="Æon home"><span class="logo-mark"></span><span class="logo-t">Æon</span></a>
+    <nav class="navlinks" aria-label="Main"><a href="./#product" data-i18n="nProduct">Product</a><a href="docs/" data-doc="" data-i18n="nDocs">Docs</a><a href="core.dc.html" data-i18n="nArch">Architecture</a><a href="standards.dc.html" data-i18n="nStd">Standards</a><a href="personal-assistant.dc.html" data-i18n="nUse">Build guide</a><a href="industrial.dc.html" data-i18n="nSafety">Safety-critical</a></nav>
+    <div class="nav-r">
+      <div class="seg seg-lang" role="group" aria-label="Language"><button type="button" data-lang="en" class="on" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
+      <button type="button" class="theme-btn" aria-label="Theme"></button>
+      <a href="https://github.com/richardsonlima/aeon-core" target="_blank" rel="noopener" class="btn btn-line btn-gh">GitHub</a>
+      <a href="docs/get-started/quickstart/" data-doc="get-started/quickstart/" class="btn btn-light btn-start" data-i18n="nStart">Get started</a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
     </div>
-  </a>
-  <div style="display:flex;align-items:center;gap:26px">
-    <div class="navlinks" style="display:flex;gap:24px">
-      <a href="core.dc.html" class="nav-a" data-i18n="navArch">Architecture</a>
-      <a href="standards.dc.html" class="nav-a" data-i18n="navStd">Standards</a>
-      <a href="docs/" data-doc="" class="nav-a" data-i18n="navDocs">Docs</a>
-      <a href="personal-assistant.dc.html" class="nav-a" data-i18n="navUse">Use cases</a>
-      <a href="industrial.dc.html" class="nav-a" data-i18n="navSafety">Safety-critical</a>
-    </div>
-    <div style="display:flex;gap:4px;background:var(--rl-paper-3);border-radius:999px;padding:3px">
-      <button class="lang-b on" id="benEN" onclick="setLang('en')">EN</button>
-      <button class="lang-b" id="benPT" onclick="setLang('pt')">PT</button>
-    </div>
-    <a href="docs/get-started/install/" data-doc="get-started/install/" class="btn-ink" data-i18n="navInstall">Install</a>
-  </div>
-</nav>
-
-<header style="position:relative;z-index:1;overflow:hidden">
-  <div style="position:absolute;inset:0;background:radial-gradient(60% 60% at 75% 12%,rgba(0,184,196,.10),transparent 65%),radial-gradient(50% 50% at 15% 0%,rgba(102,0,255,.08),transparent 60%);pointer-events:none"></div>
-  <div style="position:relative;max-width:900px;margin:0 auto;padding:72px 24px 28px;text-align:center">
-    <span class="pill-v" data-i18n="eyebrow">SCENARIO PLAYER</span>
-    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.05;letter-spacing:-.03em;margin:20px 0 0"><span data-i18n="h1a">Watch the gate</span> <span class="aurora-text" data-i18n="h1b">decide.</span></h1>
-    <p style="font-size:1.08rem;line-height:1.6;color:var(--rl-ink-2);margin:18px auto 0;max-width:660px" data-i18n="sub">An agent proposes, a deterministic axiom decides, the audit log keeps the proof. Switch between shadow and enforce to see what changes.</p>
   </div>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a class="dl" href="./#product" data-i18n="nProduct">Product</a><a class="dl" href="docs/" data-doc="" data-i18n="nDocs">Docs</a><a class="dl" href="core.dc.html" data-i18n="nArch">Architecture</a><a class="dl" href="standards.dc.html" data-i18n="nStd">Standards</a><a class="dl" href="personal-assistant.dc.html" data-i18n="nUse">Build guide</a><a class="dl" href="industrial.dc.html" data-i18n="nSafety">Safety-critical</a>
+  <div class="dr-set"><span data-i18n="nTheme">Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="system" data-i18n="thSystem">System</button><button type="button" data-theme-set="light" data-i18n="thLight">Light</button><button type="button" data-theme-set="dark" data-i18n="thDark">Dark</button></div></div>
+  <div class="dr-set"><span data-i18n="nLang">Language</span><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div></div>
+  <div class="dr-foot">
+    <a href="docs/get-started/quickstart/" data-doc="get-started/quickstart/" class="btn btn-light" data-i18n="nStart">Get started</a>
+    <a href="https://pypi.org/project/aeon-core/" target="_blank" rel="noopener" class="btn btn-line">PyPI · aeon-core 0.7.1</a>
+    <a href="https://github.com/richardsonlima/aeon-core" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+  </div>
+</div>
 
-<section style="position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:12px 24px 24px">
+
+<main>
+<section class="phero" style="padding-bottom:36px">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap phero-in">
+    <span class="tagpill"><i></i><span data-i18n="eyebrow">SCENARIO PLAYER</span></span>
+    <h1 class="ph1" style="max-width:none"><span data-i18n="h1a">Watch the gate</span> <span class="aurora-text" data-i18n="h1b">decide.</span></h1>
+    <p class="psub" data-i18n="sub">An agent proposes, a deterministic axiom decides, the audit log keeps the proof. Switch between shadow and enforce to see what changes.</p>
+  </div>
+</section>
+
+<section class="player">
   <div class="sc-tabs" id="tabs" role="tablist" aria-label="Scenarios"></div>
 
   <div class="sc-bar">
-    <div class="seg" id="acts" role="group" aria-label="Act"></div>
-    <div class="seg" role="group" aria-label="Mode">
+    <div class="sseg" id="acts" role="group" aria-label="Act"></div>
+    <div class="sseg" role="group" aria-label="Mode">
       <button id="mShadow" onclick="setMode('shadow')">shadow</button>
       <button id="mEnforce" class="on" onclick="setMode('enforce')">enforce</button>
     </div>
@@ -153,11 +131,12 @@ button:focus-visible{outline:2px solid var(--rl-violet-500);outline-offset:2px}
   <p class="honest" id="note"></p>
   <p class="honest" data-i18n="honest">Illustrative traces on simulators, not measured results. The audit lines follow the format of aeon audit tail and aeon audit verify; timestamps, names and values are synthetic. The sector simulators and campaigns are in progress, and this player will replay their real traces when they land.</p>
 </section>
+</main>
 
 <footer id="aeon-footer"></footer>
 <script src="aeon-shared.js"></script>
 <script>
-const I18N={
+window.I18N={
  en:{navArch:'Architecture',navStd:'Standards',navDocs:'Docs',navUse:'Use cases',navSafety:'Safety-critical',navInstall:'Install',
   eyebrow:'SCENARIO PLAYER',h1a:'Watch the gate',h1b:'decide.',
   sub:'An agent proposes, a deterministic axiom decides, the audit log keeps the proof. Switch between shadow and enforce to see what changes.',
@@ -454,8 +433,7 @@ function setAct(i){act=i;reset();}
 function setSc(i){sc=i;act=0;try{history.replaceState(null,'','#'+SC[i].key)}catch(_){}reset();}
 function render(){$('tabs').innerHTML=SC.map((s,i)=>`<button class="sc-tab${i===sc?' on':''}" role="tab" aria-selected="${i===sc}" onclick="setSc(${i})">${s.name[lang]}</button>`).join('');
  $('acts').innerHTML=SC[sc].acts.map((a,i)=>`<button class="${i===act?'on':''}" aria-pressed="${i===act}" onclick="setAct(${i})">${a.name[lang]}</button>`).join('');}
-function setLang(l){lang=l==='pt'?'pt':'en';document.documentElement.lang=lang;$('benEN').classList.toggle('on',lang==='en');$('benPT').classList.toggle('on',lang==='pt');
- document.querySelectorAll('[data-i18n]').forEach(el=>{const v=I18N[lang][el.getAttribute('data-i18n')];if(v!=null)el.textContent=v;});reset();}
+AEON.onLang(function(l){lang=l;reset();});
 (function(){const h=location.hash.slice(1),i=SC.findIndex(s=>s.key===h);if(i>=0)sc=i;})();
 reset();
 </script>

@@ -1,3 +1,10 @@
+## 2026-12-04 (shared design system, themes)
+
+- aeon.css and aeon-shared.js: one design system for every /aeon page: dark and light themes that follow the device setting (prefers-color-scheme, live), a toggle that cycles system, light and dark and is kept across pages, language from the browser with English as the default and a saved choice, shared nav with a drawer below 1180 px, shared footer with the release from one place
+- core, standards, personal-assistant, industrial: rebuilt on the home's visual language (hero with horizon, section heads, cards, verdict chips, code windows, closing call to action); content checked against aeon-core 0.7.1: real audit tail output, a Budget snippet that runs, measured latency with its context, links to the honest-scope pages
+- index and scenarios: moved onto the shared nav, themes and language runtime; verdict colours follow the theme
+- checked on desktop 1440, MacBook 1280 and 1366, iPad 744, 820 and 1024, iPad landscape 1180, iPhone 320, 375 and 390, in both themes and both languages: no horizontal scroll, no nav overlap, no script errors
+
 ## 2026-12-04 (aeon-core 0.7.1)
 
 - home: version 0.7.1 in the PyPI button, badge and eyebrow ("Token streaming through the gate")
