@@ -2912,11 +2912,11 @@
 </code></pre></div>
 <ul>
 <li>It works with <code>run</code>, <code>arun</code>, <code>continue_run</code> and <code>acontinue_run</code>, and needs <code>stream=True</code>.</li>
-<li>Tool calls still wait for the whole reply: the gate only judges complete arguments. A stream that ends inside a tool call (or before the Messages API's <code>message_stop</code>) raises <code>ProviderError</code> and nothing runs.</li>
-<li>Text is sent in small batches (about 64 characters or 50 ms). With <code>output_guardrails</code> or an <code>output_schema</code>, no deltas are sent, because a delta cannot be taken back once it is out; the final answer arrives in the run as usual.</li>
+<li>Tool calls still wait for the whole reply: the gate only judges complete arguments. A stream that ends inside a tool call (or before the Messages API's <code>message_stop</code>) raises <code>ProviderError</code> and nothing runs. A text-only reply that ends without a finish reason is accepted, because some compatible servers omit it.</li>
+<li>Text is sent in small batches: once 64 characters are waiting, or when a chunk arrives 50 ms or more after the last batch, and at the end of the stream. The check runs when a chunk arrives, so a short piece of text waits for the next chunk. With <code>output_guardrails</code> or an <code>output_schema</code>, no deltas are sent, because a delta cannot be taken back once it is out; the final answer arrives in the run as usual.</li>
 <li>The kill-switch and Safe State are checked after every chunk. The stream is closed, the text already received is still sent, and the partial turn is dropped from the history.</li>
-<li>If the first chunk fails, the next of the <code>fallback_models</code> is tried. After text has been sent, an error ends the run instead.</li>
-<li>Token counts come from the provider's usage chunk (requested from OpenAI and OpenRouter). When a stream has none, the tokens are estimated at about four characters each, counted in <code>run.tokens</code> and the budget, and shown in <code>run.estimated_tokens</code>.</li>
+<li>If the first chunk fails, or the stream ends before sending any chunk, the next of the <code>fallback_models</code> is tried. After text has been sent, an error ends the run instead.</li>
+<li>Token counts come from the provider's usage chunk (requested from OpenAI and OpenRouter). When a stream has none, or reports zero tokens, the tokens are estimated at about four characters each, counted in <code>run.tokens</code> and the budget, and shown in <code>run.estimated_tokens</code>.</li>
 <li>The built-in clients read Server-Sent Events with the standard library. <code>openai.OpenAI</code>, <code>openai.AsyncOpenAI</code> and the <code>anthropic</code> clients work too.</li>
 </ul>
 <p><code>debug=True</code> (or <code>AEON_DEBUG_AGENT=1</code>) prints every step to stderr. <code>agent.cli_app()</code> is a terminal chat that asks for approvals at the prompt.</p>

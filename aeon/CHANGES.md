@@ -1,3 +1,8 @@
+## 2026-12-06 (aeon-core 0.7.2)
+
+- home and every page: version 0.7.2 in the PyPI button, badge and eyebrow ("Streaming falls back on an empty reply")
+- docs: synced to the aeon-core release 0.7.2
+
 ## 2026-12-04 (personal assistants and industrial layer)
 
 - personal-assistant: rebuilt as the personal-assistant page: why a gate, two ways in (Æon on its own, or a layer in front of OpenClaw, Hermes Agent and any MCP client), the six-rule policy, three runnable checks (offline demo, Ollama chat, 17-check MCP end to end), OpenClaw and Hermes configuration, operator controls, the build steps and honest scope

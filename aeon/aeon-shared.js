@@ -6,7 +6,7 @@
    A page defines a global I18N = {en:{...}, pt:{...}} for its own data-i18n keys and may call
    AEON.onLang(fn) to re-render its dynamic parts. Load this script before the page script. */
 (function () {
-  var VERSION = '0.7.1';
+  var VERSION = '0.7.2';
   var GH = 'https://github.com/richardsonlima/aeon-core';
   var PYPI = 'https://pypi.org/project/aeon-core/';
   var AUTHOR = 'https://www.richardsonlima.com.br/';
