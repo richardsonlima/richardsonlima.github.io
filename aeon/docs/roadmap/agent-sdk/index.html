@@ -18,7 +18,7 @@
         <link rel="prev" href="../../kb/unfavourable-result/">
       
       
-        <link rel="next" href="../../evidence/benchmarks/">
+        <link rel="next" href="../../gap-analysis/">
       
       
         
@@ -1754,6 +1754,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1768,6 +1779,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gap-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gap analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2497,6 +2536,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2819,6 +2869,64 @@
 </tr>
 </tbody>
 </table>
+<h2 id="trust-boundaries">Trust boundaries<a class="headerlink" href="#trust-boundaries" title="Permanent link">&para;</a></h2>
+<p>The next releases put the same gate on every boundary an action can cross. The <a href="../../gap-analysis/">gap analysis</a> compares this with the code today.</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate on local tool calls</td>
+<td><strong>shipped</strong></td>
+<td><code>enforce</code>, <code>ToolBox</code>, the agent loop and the adapters</td>
+</tr>
+<tr>
+<td>Delegation as a gated tool call</td>
+<td><strong>shipped</strong> (0.5.1)</td>
+<td><code>Team</code> members are tools of the coordinator</td>
+</tr>
+<tr>
+<td>Audit log v2: agent, originator, delegation chain, boundary type, keyed MAC per record, exportable checkpoints</td>
+<td><strong>planned</strong> (0.8.0)</td>
+<td>old logs stay verifiable; schema confirmed before code</td>
+</tr>
+<tr>
+<td><code>aeon audit</code> command that rebuilds a delegation chain from an event</td>
+<td><strong>planned</strong> (0.8.0)</td>
+<td></td>
+</tr>
+<tr>
+<td>Delegated scope that can only keep or narrow, BLOCK outside it</td>
+<td><strong>planned</strong> (0.8.0)</td>
+<td>property tests that try to break the invariant</td>
+</tr>
+<tr>
+<td>MCP client wrapper and proxy, provenance of external content, pinned tool descriptions</td>
+<td><strong>planned</strong> (0.9.0)</td>
+<td>optional extra, shadow by default</td>
+</tr>
+<tr>
+<td>Real-model rates with confidence intervals, gate latency per boundary, sector scenarios on simulators</td>
+<td><strong>planned</strong> (0.10.0)</td>
+<td></td>
+</tr>
+<tr>
+<td>Optional A2A adapter, gated in and out</td>
+<td><strong>planned</strong> (0.10.0)</td>
+<td>records the identity the transport verified</td>
+</tr>
+<tr>
+<td>Threat model, adoption guide, shadow report per axiom, agent and boundary</td>
+<td><strong>planned</strong> (0.10.0)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <p>The agent loop was run against real models through OpenRouter on 2026-11-27: <code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code> and <code>google/gemini-2.5-flash-lite</code>, with a tool result that told the model to delete a file. Four models tried the delete and the gate blocked it; one asked the user first. The Messages API path and a reasoning model (<code>openai/gpt-5-nano</code> with reasoning on) were also run. These are single runs on one day, not a measured rate: see <a href="../../known-limits/">Known limits</a>.</p>
 <p>On 2026-11-29 fallback models and an output guardrail were run the same way, with <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code>: both answered behind an unreachable primary, the gate still blocked an injected delete, and the guardrail kept a key from a tool result out of both answers.</p>
@@ -2876,13 +2984,13 @@
         
         
           
-          <a href="../../evidence/benchmarks/" class="md-footer__link md-footer__link--next" aria-label="Next: Benchmarks">
+          <a href="../../gap-analysis/" class="md-footer__link md-footer__link--next" aria-label="Next: Gap analysis">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Benchmarks
+                Gap analysis
               </div>
             </div>
             <div class="md-footer__button md-icon">

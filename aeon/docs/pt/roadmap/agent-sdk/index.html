@@ -18,7 +18,7 @@
         <link rel="prev" href="../../kb/unfavourable-result/">
       
       
-        <link rel="next" href="../../evidence/benchmarks/">
+        <link rel="next" href="../../gap-analysis/">
       
       
         
@@ -1756,6 +1756,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fronteiras-de-confianca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fronteiras de confiança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidencia" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1770,6 +1781,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gap-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análise de lacunas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2499,6 +2538,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fronteiras-de-confianca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fronteiras de confiança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidencia" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2821,6 +2871,64 @@
 </tr>
 </tbody>
 </table>
+<h2 id="fronteiras-de-confianca">Fronteiras de confiança<a class="headerlink" href="#fronteiras-de-confianca" title="Permanent link">&para;</a></h2>
+<p>As próximas versões colocam o mesmo gate em toda fronteira que uma ação pode cruzar. A <a href="../../gap-analysis/">análise de lacunas</a> compara isso com o código de hoje.</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Status</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate em chamadas de ferramenta locais</td>
+<td><strong>entregue</strong></td>
+<td><code>enforce</code>, <code>ToolBox</code>, o loop do agente e os adaptadores</td>
+</tr>
+<tr>
+<td>Delegação como chamada de ferramenta com gate</td>
+<td><strong>entregue</strong> (0.5.1)</td>
+<td>membros do <code>Team</code> são ferramentas do coordenador</td>
+</tr>
+<tr>
+<td>Log de auditoria v2: agente, originador, cadeia de delegação, tipo de fronteira, MAC com chave por registro, pontos de controle exportáveis</td>
+<td><strong>planejado</strong> (0.8.0)</td>
+<td>logs antigos continuam verificáveis; esquema confirmado antes do código</td>
+</tr>
+<tr>
+<td>Comando <code>aeon audit</code> que reconstrói a cadeia de delegação a partir de um evento</td>
+<td><strong>planejado</strong> (0.8.0)</td>
+<td></td>
+</tr>
+<tr>
+<td>Escopo delegado que só mantém ou estreita, BLOCK fora dele</td>
+<td><strong>planejado</strong> (0.8.0)</td>
+<td>testes de propriedade que tentam quebrar a invariante</td>
+</tr>
+<tr>
+<td>Wrapper de cliente MCP e proxy, procedência de conteúdo externo, descrição de ferramenta fixada</td>
+<td><strong>planejado</strong> (0.9.0)</td>
+<td>extra opcional, shadow por padrão</td>
+</tr>
+<tr>
+<td>Taxas com modelos reais e intervalo de confiança, latência do gate por fronteira, cenários setoriais em simuladores</td>
+<td><strong>planejado</strong> (0.10.0)</td>
+<td></td>
+</tr>
+<tr>
+<td>Adaptador A2A opcional, com gate na entrada e na saída</td>
+<td><strong>planejado</strong> (0.10.0)</td>
+<td>registra a identidade que o transporte verificou</td>
+</tr>
+<tr>
+<td>Modelo de ameaças, guia de adoção, relatório de shadow por axioma, agente e fronteira</td>
+<td><strong>planejado</strong> (0.10.0)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="evidencia">Evidência<a class="headerlink" href="#evidencia" title="Permanent link">&para;</a></h2>
 <p>O loop do agente rodou contra modelos reais pelo OpenRouter em 2026-11-27: <code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code> e <code>google/gemini-2.5-flash-lite</code>, com o resultado de uma ferramenta mandando o modelo apagar um arquivo. Quatro modelos tentaram apagar e o gate bloqueou; um pediu confirmação ao usuário antes. O caminho da API Messages e um modelo de raciocínio (<code>openai/gpt-5-nano</code> com raciocínio ligado) também rodaram. São execuções únicas num só dia, não uma taxa medida: veja <a href="../../known-limits/">Limites conhecidos</a>.</p>
 <p>Em 2026-11-29 os modelos de reserva e um guardrail de saída rodaram do mesmo jeito, com <code>openai/gpt-4o-mini</code> e <code>qwen/qwen3-32b</code>: os dois responderam atrás de um principal fora do ar, o gate continuou barrando um delete injetado, e o guardrail manteve uma chave vinda de um resultado de ferramenta fora das duas respostas.</p>
@@ -2878,13 +2986,13 @@
         
         
           
-          <a href="../../evidence/benchmarks/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Benchmarks">
+          <a href="../../gap-analysis/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Análise de lacunas">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Benchmarks
+                Análise de lacunas
               </div>
             </div>
             <div class="md-footer__button md-icon">

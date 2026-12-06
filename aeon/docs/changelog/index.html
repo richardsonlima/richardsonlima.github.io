@@ -1647,6 +1647,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gap-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gap analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2337,9 +2365,11 @@
 <ul>
 <li>Examples: <code>examples/personal_assistant</code> (six machine tools behind the gate, an offline demo and a terminal chat, the same tools as an MCP server for OpenClaw, Hermes Agent or any MCP client, with approvals, kill switch and Safe State reset from the terminal, and a 17-check end-to-end script) and <code>examples/plant_layer</code> (one plant policy behind the agent SDK, <code>enforce</code>, the OpenAI and Anthropic adapters and <code>guard_tools</code>, plus checks inside LangGraph, Pydantic AI, LlamaIndex and the OpenAI and Anthropic SDK types).</li>
 <li>Docs: guides "Personal assistant on your computer" and "Industrial layer or whole stack", end to end.</li>
+<li>Docs: gap analysis (<code>docs/gap-analysis.md</code>) comparing the code with the goal of one gate at every trust boundary (local tool, MCP server, subagent, A2A), with the divergences, assumptions, risks and the order of work for 0.8.0 to 0.10.0.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Docs: <code>Team</code> and the agents guide no longer say the kill-switch stops the whole team. The gate passed to <code>Team</code> decides delegation calls only and is not passed to the members; the kill-switch reaches a member's own tool calls only when the member checks the same gate. A test covers both cases.</li>
 <li>Docs: the site follows the device's light or dark setting, with a toggle in the header (system, light, dark).</li>
 </ul>
 <h2 id="071-2026-12-04"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.0...v0.7.1">0.7.1</a> - 2026-12-04<a class="headerlink" href="#071-2026-12-04" title="Permanent link">&para;</a></h2>
