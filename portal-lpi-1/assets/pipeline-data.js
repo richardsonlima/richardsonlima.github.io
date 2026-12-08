@@ -1,0 +1,148 @@
+/* Dados do estudo de caso "Servidor Linux de ponta a ponta" (pipeline.html).
+   Formato: window.CASE_STAGES = [ estágio, ... ] na ordem do boot ao hardening. Cada estágio:
+     id            texto curto e único (ex.: 'acesso-ssh')
+     title, sub    título e uma linha de contexto; title_en e sub_en traduzem para a interface em inglês
+     env           faixa da visão geral: 'base' (máquina e contas), 'servicos' (serviços e rede) ou 'seguranca'
+     tags          lista de rótulos curtos (ex.: ['101.2', 'boot'])
+     conceptual    true quando o estágio não roda em contêiner (boot, GRUB, X11, hwclock); a página avisa
+                   que a saída mostrada é um exemplo típico
+     purpose       o que este estágio resolve e por quê; aceita HTML simples (<code>, <strong>); purpose_en é a versão em inglês
+     flow          lista de passos curtos, em ordem, desenhados como uma linha na página
+     objectives    ids de lição do catálogo (lessons.js) que este estágio exercita, ex.: ['lpi-107-1-usuarios-grupos']
+     blocks        lista de { lang, title, text }: blocos de código; lang é 'console', 'bash' ou 'ini';
+                   em console use '#' (root) ou '$' no prompt; só comandos e saídas realmente executados
+     pitfalls      lista de armadilhas (texto ou HTML simples), as que a prova cobra ou que quebram o servidor
+     checks        lista de [comando, o que a saída confirma], mostrada como tabela "Como conferir"
+   Toda saída mostrada em 'blocks' vem de uma execução real (docker run --rm debian:12 ou rockylinux:9) ou, se o
+   bloco disser "conceitual", é um exemplo típico que não roda em contêiner. */
+window.CASE_STAGES = [
+  { id: 'identidade', env: 'base', conceptual: true,
+    title: 'Identidade da máquina e boot', title_en: 'Machine identity and boot',
+    sub: 'Do firmware ao systemd, e como confirmar em que sistema você está.', sub_en: 'From firmware to systemd, and how to confirm which system you are on.',
+    tags: ['101.1', '101.2', '101.3', 'boot'],
+    purpose: 'Antes de configurar qualquer coisa, saiba o que está rodando. A sequência é firmware (BIOS ou UEFI), carregador de boot, kernel com o initramfs, o primeiro processo (<code>init</code>, hoje normalmente o systemd) e, por fim, o alvo de boot (<em>target</em>) que define o estado do sistema. Os runlevels do SysV viraram targets: <code>runlevel3.target</code> aponta para <code>multi-user.target</code> e <code>runlevel5.target</code> para <code>graphical.target</code>.',
+    purpose_en: 'Before configuring anything, know what is running. The sequence is firmware (BIOS or UEFI), boot loader, kernel with the initramfs, the first process (<code>init</code>, today usually systemd) and finally the boot target that defines the state of the system. SysV runlevels became targets: <code>runlevel3.target</code> points to <code>multi-user.target</code> and <code>runlevel5.target</code> to <code>graphical.target</code>.',
+    flow: ['BIOS/UEFI', 'carregador de boot', 'kernel + initramfs', 'init (systemd)', 'boot target'],
+    objectives: ['lpi-101-1-hardware', 'lpi-101-2-boot', 'lpi-101-3-runlevels'],
+    blocks: [
+      { lang: 'console', title: 'Identificar a distribuição (executado em debian:12)', text: '# grep -E "^(PRETTY_NAME|VERSION_ID)=" /etc/os-release\nPRETTY_NAME="Debian GNU/Linux 12 (bookworm)"\nVERSION_ID="12"\n# uname -s\nLinux' },
+      { lang: 'console', title: 'Exemplo típico em uma máquina com systemd (conceitual, não executado no contêiner)', text: '# systemctl get-default\nmulti-user.target\n# systemctl set-default graphical.target\n# dmesg | head -1\n# lsblk' },
+    ],
+    pitfalls: ['O boot em si (firmware, GRUB, initramfs) e o <code>systemctl</code> contra um systemd real não rodam em contêiner: nesta etapa o conteúdo é conceitual.', 'Contêiner compartilha o kernel do hospedeiro, então <code>uname -r</code> dentro dele mostra o kernel do hospedeiro, não o da imagem.'],
+    checks: [['grep PRETTY_NAME /etc/os-release', 'Mostra o nome e a versão da distribuição.'], ['uname -s', 'Mostra o nome do kernel, aqui Linux.'], ['systemctl get-default', 'Em uma máquina real, mostra o target de boot.']] },
+  { id: 'discos', env: 'base', conceptual: false,
+    title: 'Discos, sistemas de arquivos e montagem', title_en: 'Disks, filesystems and mounting',
+    sub: 'Particionar, formatar, conferir e preparar a montagem, sem tocar em disco real.', sub_en: 'Partition, format, check and prepare mounting, without touching a real disk.',
+    tags: ['104.1', '104.2', '104.3', '102.1'],
+    purpose: 'O servidor precisa de um lugar para os dados. O fluxo é criar a tabela de partições, criar o sistema de arquivos, conferir sua integridade e montá-lo, de forma persistente, pelo <code>/etc/fstab</code> usando UUID ou rótulo. Aqui tudo roda sobre arquivos de imagem, que se comportam como discos. A montagem em si exige privilégios que o contêiner não tem, então ela aparece só como linha de <code>fstab</code>.',
+    purpose_en: 'The server needs a place for its data. The flow is to create the partition table, create the filesystem, check its integrity and mount it persistently through <code>/etc/fstab</code> using a UUID or label. Everything here runs on image files, which behave like disks. The mount itself needs privileges the container does not have, so it appears only as an <code>fstab</code> line.',
+    flow: ['parted', 'mkfs.ext4', 'e2fsck', 'blkid', 'linha no fstab', 'mount'],
+    objectives: ['lpi-102-1-layout-disco', 'lpi-104-1-particoes-fs', 'lpi-104-2-integridade-fs', 'lpi-104-3-montagem'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (a mensagem sobre udevadm que o parted imprime no contêiner foi omitida)', text: '# truncate -s 64M disco.img\n# parted -s disco.img mklabel gpt mkpart dados ext4 1MiB 40MiB mkpart troca linux-swap 40MiB 100%\n# parted -s disco.img print\nDisk /tmp/disco.img: 67.1MB\nNumber  Start   End     Size    File system  Name   Flags\n 1      1049kB  41.9MB  40.9MB               dados\n 2      41.9MB  67.1MB  25.1MB               troca  swap' },
+      { lang: 'console', title: 'Executado em debian:12 como root', text: '# truncate -s 32M dados.img && mkfs.ext4 -q -L dados dados.img\n# blkid dados.img\ndados.img: LABEL="dados" BLOCK_SIZE="1024" TYPE="ext4"\n# tune2fs -l dados.img | grep "^Filesystem volume name"\nFilesystem volume name:   dados\n# e2fsck -fn dados.img | tail -1\ndados: 11/8192 files (0.0% non-contiguous), 6938/32768 blocks\n# truncate -s 16M troca.img && chmod 600 troca.img && mkswap -L troca troca.img\nLABEL=troca, UUID=f35a1a6c-417d-4930-969d-032ca54feddd' },
+      { lang: 'ini', title: '/etc/fstab (conceitual: o UUID vem do blkid da sua máquina)', text: 'LABEL=dados   /srv/dados   ext4   defaults,noatime   0   2\nLABEL=troca   none        swap   sw                 0   0' },
+    ],
+    pitfalls: ['O <code>e2fsck</code> só deve rodar em sistema de arquivos desmontado; <code>-n</code> garante que nada é alterado.', 'Um erro de digitação no <code>fstab</code> pode impedir o boot: teste com <code>mount -a</code> antes de reiniciar.', 'Nome de dispositivo como <code>/dev/sdb1</code> pode mudar entre boots; prefira UUID ou rótulo.'],
+    checks: [['blkid', 'Lista UUID, rótulo e tipo de cada sistema de arquivos.'], ['e2fsck -fn imagem', 'Confere a estrutura sem alterar nada.'], ['findmnt --verify', 'Em uma máquina real, valida as linhas do fstab.']] },
+  { id: 'pacotes', env: 'base', conceptual: false,
+    title: 'Pacotes e bibliotecas', title_en: 'Packages and libraries',
+    sub: 'Instalar, consultar e remover software nas duas famílias: Debian e Red Hat.', sub_en: 'Install, query and remove software in both families: Debian and Red Hat.',
+    tags: ['102.3', '102.4', '102.5'],
+    purpose: 'Todo software chega por pacote. No Debian, o <code>apt</code> resolve dependências e repositórios e o <code>dpkg</code> trabalha no nível do pacote. Na família Red Hat, o <code>dnf</code> faz o papel do apt e o <code>rpm</code> o do dpkg. Consultar a quem pertence um arquivo (<code>dpkg -S</code>, <code>rpm -qf</code>) é a pergunta mais comum.',
+    purpose_en: 'All software arrives as packages. On Debian, <code>apt</code> handles dependencies and repositories while <code>dpkg</code> works at package level. In the Red Hat family, <code>dnf</code> plays the role of apt and <code>rpm</code> that of dpkg. Asking which package owns a file (<code>dpkg -S</code>, <code>rpm -qf</code>) is the most common question.',
+    flow: ['atualizar índice', 'instalar', 'consultar', 'remover', 'conferir'],
+    objectives: ['lpi-102-3-bibliotecas', 'lpi-102-4-pacotes-debian', 'lpi-102-5-pacotes-rpm'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (Debian)', text: '# apt-get update\n# apt-get install -y tree\n# dpkg -s tree | grep -E "^(Package|Status|Version)"\nPackage: tree\nStatus: install ok installed\nVersion: 2.1.0-1\n# dpkg -S /usr/bin/tree\ntree: /usr/bin/tree\n# dpkg -L tree | head -4\n/.\n/usr\n/usr/bin\n/usr/bin/tree\n# apt-cache policy tree | head -3\ntree:\n  Installed: 2.1.0-1\n  Candidate: 2.1.0-1\n# apt-get purge -y tree\n# dpkg -l tree\ndpkg-query: no packages found matching tree' },
+      { lang: 'console', title: 'Executado em rockylinux:9 como root (família Red Hat)', text: '# rpm -qf /bin/bash\nbash-5.1.8-9.el9.x86_64\n# dnf -q -y install which\n# rpm -q which\nwhich-2.21-30.el9_6.x86_64\n# rpm -ql which | head -3\n/etc/profile.d/which2.csh\n/etc/profile.d/which2.sh\n/usr/bin/which\n# rpm -qf /usr/bin/which\nwhich-2.21-30.el9_6.x86_64\n# rpm -V which; echo rc=$?\nrc=0\n# rpm -e which\n# rpm -q which\npackage which is not installed' },
+    ],
+    pitfalls: ['Em um sistema Debian, o <code>dpkg -i</code> não resolve dependências; use o <code>apt</code>.', '<code>remove</code> mantém os arquivos de configuração; <code>purge</code> também os apaga.', '<code>rpm -V</code> sem saída significa que nada mudou em relação ao banco de dados do RPM.'],
+    checks: [['dpkg -S /usr/bin/tree', 'Mostra o pacote dono do arquivo (Debian).'], ['rpm -qf /usr/bin/which', 'Mostra o pacote dono do arquivo (Red Hat).'], ['ldd /bin/ls', 'Lista as bibliotecas compartilhadas de que o binário depende.']] },
+  { id: 'contas', env: 'base', conceptual: false,
+    title: 'Contas, dono e permissões', title_en: 'Accounts, ownership and permissions',
+    sub: 'Um usuário de serviço e um diretório que só ele (e o grupo) enxerga.', sub_en: 'A service user and a directory that only that user (and group) can see.',
+    tags: ['107.1', '104.5', 'permissões'],
+    purpose: 'O serviço não deve rodar como root. Crie uma conta própria, um grupo de trabalho e entregue a eles o diretório do serviço com permissões <code>750</code>: leitura, escrita e execução para o dono, leitura e execução para o grupo e nada para os outros. Contas que não devem entrar são bloqueadas e a validade da senha pode ser limitada com <code>chage</code>.',
+    purpose_en: 'The service must not run as root. Create its own account, a working group and hand them the service directory with <code>750</code> permissions: read, write and execute for the owner, read and execute for the group and nothing for others. Accounts that must not log in are locked and password aging can be limited with <code>chage</code>.',
+    flow: ['groupadd', 'useradd', 'mkdir', 'chown', 'chmod 750', 'testar acesso'],
+    objectives: ['lpi-107-1-usuarios-grupos', 'lpi-104-5-permissoes'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root', text: '# groupadd app\n# useradd -m -s /bin/bash -G app deploy\n# id deploy\nuid=1000(deploy) gid=1001(deploy) groups=1001(deploy),1000(app)\n# getent passwd deploy\ndeploy:x:1000:1001::/home/deploy:/bin/bash\n# getent group app\napp:x:1000:deploy\n# mkdir /srv/app && chown deploy:app /srv/app && chmod 750 /srv/app\n# ls -ld /srv/app\ndrwxr-x--- 2 deploy app 4096 Dec  8 03:55 /srv/app\n# su -s /bin/bash -c "touch /srv/app/ok && echo gravou" deploy\ngravou' },
+      { lang: 'console', title: 'Executado em debian:12 como root: quem não é do grupo fica de fora', text: '# useradd -m visitante\n# su -s /bin/bash -c "ls /srv/app" visitante\nls: cannot open directory \'/srv/app\': Permission denied\n# passwd -l visitante\n# passwd -S visitante | cut -d" " -f1,2\nvisitante L\n# chage -M 90 deploy; chage -l deploy | grep Maximum\nMaximum number of days between password change		: 90' },
+    ],
+    pitfalls: ['<code>chmod 750</code> sem <code>chown</code> deixa o diretório com o dono errado.', 'Sem a opção <code>-m</code>, o <code>useradd</code> não cria o diretório pessoal.', 'Sem <code>-a</code>, o <code>usermod -G</code> substitui os grupos suplementares em vez de acrescentar.'],
+    checks: [['id deploy', 'Confirma o UID, o GID e os grupos da conta.'], ['ls -ld /srv/app', 'Confirma o dono, o grupo e as permissões drwxr-x---.'], ['passwd -S visitante', 'L indica conta com a senha bloqueada.']] },
+  { id: 'rede-dns', env: 'servicos', conceptual: false,
+    title: 'Rede e resolução de nomes', title_en: 'Network and name resolution',
+    sub: 'Nome da máquina, endereços, portas abertas e a ordem de consulta de nomes.', sub_en: 'Host name, addresses, open ports and the name lookup order.',
+    tags: ['109.2', '109.3', '109.4', 'rede'],
+    purpose: 'O servidor precisa ter nome, endereço e rotas, e resolver nomes na ordem certa. O <code>/etc/nsswitch.conf</code> define a ordem (<code>files dns</code>: primeiro o <code>/etc/hosts</code>, depois o DNS). Para diagnóstico, <code>ip</code> mostra interfaces, <code>ss</code> mostra portas em escuta, <code>ping</code> testa alcance e <code>nc</code> testa a porta. A configuração persistente (NetworkManager, systemd-networkd ou netplan) depende da distribuição e é conceitual aqui.',
+    purpose_en: 'The server needs a name, an address and routes, and must resolve names in the right order. <code>/etc/nsswitch.conf</code> sets the order (<code>files dns</code>: first <code>/etc/hosts</code>, then DNS). For diagnosis, <code>ip</code> shows interfaces, <code>ss</code> shows listening ports, <code>ping</code> tests reachability and <code>nc</code> tests the port. Persistent configuration (NetworkManager, systemd-networkd or netplan) depends on the distribution and is conceptual here.',
+    flow: ['hostname', '/etc/hosts', 'nsswitch', 'ip e ss', 'ping e nc'],
+    objectives: ['lpi-109-1-protocolos-internet', 'lpi-109-2-rede-persistente', 'lpi-109-3-diagnostico-rede', 'lpi-109-4-dns-cliente'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (com iproute2, iputils-ping, netcat-openbsd e dnsutils instalados)', text: '# echo srv01 > /etc/hostname && cat /etc/hostname\nsrv01\n# echo "10.0.0.5 db.interno db" >> /etc/hosts\n# getent hosts db\n10.0.0.5        db.interno db\n# grep "^hosts:" /etc/nsswitch.conf\nhosts:          files dns\n# host db\nHost db not found: 3(NXDOMAIN)\n# ip -br addr show lo\nlo               UNKNOWN        127.0.0.1/8 ::1/128' },
+      { lang: 'console', title: 'Executado em debian:12 como root: abrir e testar uma porta', text: '# (nc -l -p 9000 >/dev/null &)\n# ss -tuln | grep 9000\ntcp   LISTEN 0      1            0.0.0.0:9000      0.0.0.0:*\n# nc -zv 127.0.0.1 9000\nConnection to 127.0.0.1 9000 port [tcp/*] succeeded!\n# nc -zv 127.0.0.1 9001\nnc: connect to 127.0.0.1 port 9001 (tcp) failed: Connection refused\n# ping -c 2 127.0.0.1 | tail -2 | head -1\n2 packets transmitted, 2 received, 0% packet loss, time 1039ms' },
+    ],
+    pitfalls: ['<code>host</code> e <code>dig</code> consultam só o DNS e não leem o <code>/etc/hosts</code>; <code>getent hosts</code> segue o <code>nsswitch.conf</code> e mostra o que as aplicações enxergam.', 'Mudar o IP com <code>ip addr</code> não persiste após o reboot: grave na configuração da rede da distribuição.', 'Dentro de um contêiner a rede é a do contêiner, não a do hospedeiro.'],
+    checks: [['getent hosts db', 'Mostra o que o resolvedor do sistema devolve, com /etc/hosts incluído.'], ['ss -tuln', 'Lista as portas TCP e UDP em escuta.'], ['ip -br addr', 'Resumo das interfaces e endereços.']] },
+  { id: 'servicos-logs', env: 'servicos', conceptual: false,
+    title: 'Serviços, logs e hora', title_en: 'Services, logs and time',
+    sub: 'Registrar eventos, rodar a rotação e conferir o fuso horário e o correio local.', sub_en: 'Record events, rotate logs and check the time zone and local mail.',
+    tags: ['101.3', '108.1', '108.2', '108.3'],
+    purpose: 'Um servidor sem logs não pode ser auditado. O <code>rsyslog</code> grava mensagens por facility e prioridade, o <code>logger</code> gera mensagens de teste e o <code>logrotate</code> impede que os arquivos cresçam sem fim. Em máquinas com systemd, o <code>journalctl</code> lê o diário e o <code>systemctl</code> controla as units, mas isso é conceitual no contêiner. A hora vem de <code>timedatectl</code> e de um serviço NTP como o chrony; o fuso aplica-se pela variável <code>TZ</code> ou pelo <code>/etc/localtime</code>. Os comandos <code>mailq</code> e <code>newaliases</code> são links para o <code>sendmail</code> do MTA instalado.',
+    purpose_en: 'A server without logs cannot be audited. <code>rsyslog</code> writes messages by facility and priority, <code>logger</code> generates test messages and <code>logrotate</code> keeps files from growing forever. On systemd machines, <code>journalctl</code> reads the journal and <code>systemctl</code> controls units, but that is conceptual in the container. Time comes from <code>timedatectl</code> and an NTP service such as chrony; the time zone applies through the <code>TZ</code> variable or <code>/etc/localtime</code>. <code>mailq</code> and <code>newaliases</code> are links to the installed MTA\'s <code>sendmail</code>.',
+    flow: ['rsyslog', 'logger', 'logrotate', 'hora e fuso', 'correio local'],
+    objectives: ['lpi-101-3-runlevels', 'lpi-108-1-data-hora', 'lpi-108-2-logs', 'lpi-108-3-mta'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (com rsyslog, logrotate e postfix instalados)', text: '# rsyslogd\n# logger -p local0.info -t portal "servidor no ar"\n# grep portal /var/log/syslog\nportal: servidor no ar\n# grep -E "^(auth|\\*\\.\\*)" /etc/rsyslog.conf\n*.*;auth,authpriv.none		-/var/log/syslog\nauth,authpriv.*			/var/log/auth.log\n# logrotate -d /etc/logrotate.conf 2>&1 | grep "^reading config file" | head -2\nreading config file /etc/logrotate.conf\nreading config file alternatives' },
+      { lang: 'console', title: 'Executado em debian:12 como root: fuso horário e links do MTA', text: '# TZ=America/Sao_Paulo date -d "2026-12-08 12:00 UTC" "+%F %H:%M %Z"\n2026-12-08 09:00 -03\n# TZ=UTC date -d "2026-12-08 12:00 UTC" "+%F %H:%M %Z"\n2026-12-08 12:00 UTC\n# ls -l /usr/bin/mailq /usr/bin/newaliases | awk \'{print $9,$10,$11}\'\n/usr/bin/mailq -> ../sbin/sendmail\n/usr/bin/newaliases -> ../sbin/sendmail' },
+      { lang: 'console', title: 'Exemplo típico em uma máquina com systemd (conceitual, não executado no contêiner)', text: '# systemctl status rsyslog\n# journalctl -u ssh --since "1 hour ago"\n# timedatectl status\n# chronyc tracking' },
+    ],
+    pitfalls: ['O <code>logrotate -d</code> só simula (<em>debug</em>); sem <code>-d</code> ele realmente roda a rotação.', 'Sem o serviço de log em execução, o <code>logger</code> não falha, mas a mensagem não vai a lugar nenhum.', 'Com <code>LC_ALL</code> definida, ela vence <code>LC_TIME</code> e <code>LANG</code>.'],
+    checks: [['logger -t teste "oi"; grep teste /var/log/syslog', 'Confirma que o log recebe e grava a mensagem.'], ['logrotate -d /etc/logrotate.conf', 'Simula a rotação e mostra o que seria feito.'], ['timedatectl', 'Em uma máquina real, mostra hora, fuso e sincronização.']] },
+  { id: 'agendamento', env: 'servicos', conceptual: false,
+    title: 'Agendamento de tarefas', title_en: 'Task scheduling',
+    sub: 'Cron para o que se repete, at para o que acontece uma vez, e controle de quem pode usar.', sub_en: 'Cron for what repeats, at for what happens once, and control over who may use them.',
+    tags: ['107.2', 'cron'],
+    purpose: 'Rotinas como backup e limpeza ficam no <code>cron</code>. Cada usuário tem sua crontab (<code>crontab -e</code>), e o sistema tem <code>/etc/crontab</code>, <code>/etc/cron.d/</code> e os diretórios <code>cron.daily</code> e semelhantes. Tarefas únicas usam o <code>at</code>. Os arquivos <code>cron.allow</code>/<code>cron.deny</code> e <code>at.allow</code>/<code>at.deny</code> controlam quem pode usar cada um.',
+    purpose_en: 'Routines such as backup and cleanup go in <code>cron</code>. Each user has a crontab (<code>crontab -e</code>), and the system has <code>/etc/crontab</code>, <code>/etc/cron.d/</code> and the <code>cron.daily</code> directories. One-off tasks use <code>at</code>. The <code>cron.allow</code>/<code>cron.deny</code> and <code>at.allow</code>/<code>at.deny</code> files control who may use each.',
+    flow: ['crontab', 'verificar a agenda', 'at', 'cron.deny'],
+    objectives: ['lpi-107-2-agendamento'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (com cron e at instalados)', text: '# cron\n# useradd -m rotina\n# echo "*/5 * * * * echo ok >> /tmp/rotina.log" | crontab -u rotina -\n# crontab -u rotina -l\n*/5 * * * * echo ok >> /tmp/rotina.log\n# ls /var/spool/cron/crontabs/\nrotina\n# ls -d /etc/cron.*\n/etc/cron.d\n/etc/cron.daily\n/etc/cron.hourly\n/etc/cron.monthly\n/etc/cron.weekly\n/etc/cron.yearly' },
+      { lang: 'console', title: 'Executado em debian:12 como root: tarefa única e bloqueio', text: '# atd\n# echo "touch /tmp/feito" | at now + 1 hour\n# atq | awk \'{print $1}\'\n1\n# atrm 1; atq | wc -l\n0\n# echo rotina >> /etc/cron.deny\n# su -s /bin/bash -c "crontab -l" rotina\nYou (rotina) are not allowed to use this program (crontab)' },
+    ],
+    pitfalls: ['O cron roda com um ambiente mínimo: use caminhos absolutos nos comandos.', 'Os cinco campos são minuto, hora, dia do mês, mês e dia da semana, nessa ordem.', 'Se existir <code>cron.allow</code>, só quem está nele pode usar o cron e o <code>cron.deny</code> é ignorado.'],
+    checks: [['crontab -l', 'Lista a crontab do usuário atual.'], ['atq', 'Lista as tarefas pendentes do at.'], ['ls /var/spool/cron/crontabs/', 'Mostra quais usuários têm crontab (Debian).']] },
+  { id: 'acesso-ssh', env: 'seguranca', conceptual: false,
+    title: 'Acesso remoto endurecido (SSH)', title_en: 'Hardened remote access (SSH)',
+    sub: 'Sem login de root e sem senha: só chave.', sub_en: 'No root login and no passwords: keys only.',
+    tags: ['110.3', '110.1', 'ssh'],
+    purpose: 'O SSH é a porta de entrada do servidor. Primeiro o usuário gera um par de chaves e a chave pública vai para o <code>~/.ssh/authorized_keys</code>, com permissões restritas. Depois, um arquivo em <code>/etc/ssh/sshd_config.d/</code> desliga o login direto do root e a autenticação por senha. Antes de recarregar o serviço, teste a sintaxe com <code>sshd -t</code> e mantenha uma sessão aberta.',
+    purpose_en: 'SSH is the front door of the server. First the user generates a key pair and the public key goes into <code>~/.ssh/authorized_keys</code>, with restricted permissions. Then a file in <code>/etc/ssh/sshd_config.d/</code> turns off direct root login and password authentication. Before reloading the service, test the syntax with <code>sshd -t</code> and keep a session open.',
+    flow: ['gerar chaves', 'authorized_keys', 'escrever a configuração', 'sshd -t', 'recarregar o serviço', 'testar de outra sessão'],
+    objectives: ['lpi-110-3-criptografia', 'lpi-110-1-seguranca-admin'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (com openssh-server e openssh-client instalados)', text: '# useradd -m -s /bin/bash deploy\n# su deploy -c "ssh-keygen -q -t ed25519 -N \'\' -f ~/.ssh/id_ed25519"\n# su deploy -c "cat ~/.ssh/id_ed25519.pub > ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys"\n# ls -l /home/deploy/.ssh | awk \'NR>1{print $1,$NF}\'\n-rw------- authorized_keys\n-rw------- id_ed25519\n-rw-r--r-- id_ed25519.pub\n# ls -ld /home/deploy/.ssh | awk \'{print $1}\'\ndrwx------' },
+      { lang: 'ini', title: '/etc/ssh/sshd_config.d/10-hardening.conf', text: 'PermitRootLogin no\nPasswordAuthentication no' },
+      { lang: 'console', title: 'Executado em debian:12 como root: validar e conferir a configuração efetiva', text: '# mkdir -p /run/sshd\n# sshd -t && echo "sintaxe ok"\nsintaxe ok\n# sshd -T | grep -E "^(permitrootlogin|passwordauthentication|pubkeyauthentication) "\npermitrootlogin no\npubkeyauthentication yes\npasswordauthentication no\n# ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub | awk \'{print $1,$NF}\'\n256 (ED25519)' },
+    ],
+    pitfalls: ['Desligar a senha antes de instalar a sua chave pública tranca você fora do servidor.', 'O <code>sshd -T</code> mostra a configuração efetiva, depois de todos os <code>Include</code>; confira nele, não só no arquivo.', 'Se o <code>~/.ssh</code> ou o <code>authorized_keys</code> tiverem permissões abertas demais, o sshd pode recusar a chave.'],
+    checks: [['sshd -t', 'Sai sem erro quando a sintaxe da configuração está correta.'], ['sshd -T | grep permitrootlogin', 'Mostra o valor efetivo, que deve ser no.'], ['ssh-keygen -l -f chave.pub', 'Mostra o tamanho e o tipo (impressão digital) da chave.']] },
+  { id: 'seguranca', env: 'seguranca', conceptual: false,
+    title: 'Hardening do host', title_en: 'Host hardening',
+    sub: 'Reduzir superfície: binários setuid, sudo mínimo, contas bloqueadas, portas e dados cifrados.', sub_en: 'Reduce attack surface: setuid binaries, minimal sudo, locked accounts, ports and encrypted data.',
+    tags: ['110.1', '110.2', '110.3', 'segurança'],
+    purpose: 'O fechamento do servidor é uma revisão do que está exposto. Liste os binários com bit setuid, dê ao <code>sudo</code> só o comando necessário (e valide o arquivo com <code>visudo -cf</code>), bloqueie contas que não entram, limite recursos com <code>ulimit</code>, confira as portas em escuta e proteja dados sensíveis com o GnuPG. O <code>/etc/nologin</code> impede logins de usuários comuns em manutenção.',
+    purpose_en: 'Closing the server is a review of what is exposed. List setuid binaries, give <code>sudo</code> only the needed command (and validate the file with <code>visudo -cf</code>), lock accounts that do not log in, limit resources with <code>ulimit</code>, check listening ports and protect sensitive data with GnuPG. <code>/etc/nologin</code> blocks logins by regular users during maintenance.',
+    flow: ['setuid', 'sudoers', 'contas', 'portas', 'cifrar dados'],
+    objectives: ['lpi-110-1-seguranca-admin', 'lpi-110-2-seguranca-host', 'lpi-110-3-criptografia'],
+    blocks: [
+      { lang: 'console', title: 'Executado em debian:12 como root (com sudo, gnupg e iproute2 instalados)', text: '# find /usr/bin /usr/sbin -xdev -type f -perm -4000 | sort\n/usr/bin/chfn\n/usr/bin/chsh\n/usr/bin/gpasswd\n/usr/bin/mount\n/usr/bin/newgrp\n/usr/bin/passwd\n/usr/bin/su\n/usr/bin/sudo\n/usr/bin/umount\n# echo "ana ALL=(ALL) NOPASSWD: /usr/bin/id" > /tmp/ana.sudo\n# visudo -cf /tmp/ana.sudo\n/tmp/ana.sudo: parsed OK\n# ulimit -n\n1024\n# echo "manutencao" > /etc/nologin; cat /etc/nologin; rm /etc/nologin\nmanutencao' },
+      { lang: 'console', title: 'Executado em debian:12 como root: cifrar e decifrar com GnuPG (senha simétrica)', text: '# echo "dado sigiloso" > seg.txt\n# gpg --batch --yes --passphrase senha --pinentry-mode loopback -c seg.txt\n# ls seg.txt*\nseg.txt\nseg.txt.gpg\n# gpg --batch --pinentry-mode loopback --passphrase senha -d seg.txt.gpg\ndado sigiloso' },
+    ],
+    pitfalls: ['Uma regra de sudo com <code>ALL</code> para tudo anula o objetivo do privilégio mínimo; limite ao comando necessário.', 'Passar a senha na linha de comando, como no exemplo, deixa-a visível em <code>ps</code> e no histórico: use só em testes.', 'O TCP wrappers (<code>hosts.allow</code>, <code>hosts.deny</code>) só vale para serviços que usam a <code>libwrap</code>.'],
+    checks: [['visudo -cf arquivo', 'Valida a sintaxe de um arquivo sudoers sem instalá-lo.'], ['find / -xdev -perm -4000 -type f', 'Lista binários com o bit setuid.'], ['ss -tuln', 'Lista o que está em escuta e pode ser exposto.']] },
+];

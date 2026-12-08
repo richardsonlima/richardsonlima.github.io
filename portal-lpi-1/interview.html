@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado LPIC-1, Vektia LPI-1</title>
+<script src="assets/theme-init.js?v=2"></script>
+<script src="assets/i18n.js?v=3"></script>
+<script src="assets/i18n-pt-en.js?v=3"></script>
+<script src="assets/i18n-catalog.js?v=3"></script>
+<script src="assets/i18n-glossary.js?v=3"></script>
+<script src="assets/i18n-interview.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portal.css?v=2">
+<style>
+  .iv-head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 900px) { .iv-head { grid-template-columns: 1fr; } }
+
+  /* Framework grid -- 10 dimensões */
+  .fw-grid-big {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .fw-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .fw-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(0,112,243,0.3); }
+  .fw-item .fw-n {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--accent1);
+    position: absolute;
+    top: 16px; right: 18px;
+    opacity: 0.15;
+  }
+  .fw-item .fw-q {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+  }
+  .fw-item .fw-a {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+  .fw-item .fw-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  /* FLASHCARD ------------------------------------------------ */
+  .flashcard-stage {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    margin-top: 24px;
+  }
+  .fc-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .fc-counter {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .fc-counter strong { color: var(--text); font-family: var(--font-sans); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; }
+  .fc-controls {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+
+  .flashcard {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    min-height: 360px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .flashcard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent1);
+  }
+  .flashcard.cyan::before   { background: var(--accent1); }
+  .flashcard.violet::before { background: var(--accent2); }
+  .flashcard.green::before  { background: var(--accent3); }
+  .flashcard.amber::before  { background: var(--accent4); }
+  .flashcard.red::before    { background: var(--accent5); }
+  .flashcard:hover { box-shadow: var(--shadow-md); }
+
+  .fc-algo {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .fc-q-num {
+    font-size: 10px;
+    color: var(--accent1);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .fc-question {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .fc-hint {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+  }
+  .fc-answer {
+    display: none;
+    background: linear-gradient(135deg, rgba(0,112,243,0.04), rgba(124,58,237,0.04));
+    border: 1px solid rgba(0,112,243,0.2);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-top: 12px;
+  }
+  .fc-answer.shown { display: block; animation: slideDown 0.25s ease both; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .fc-answer .lbl { font-size: 10px; letter-spacing: 2px; color: var(--accent1); text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+  .fc-answer .txt { font-size: 13.5px; color: var(--text); line-height: 1.7; }
+
+  .fc-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .fc-score {
+    display: flex; gap: 8px;
+  }
+  .fc-score .btn { padding: 8px 14px; font-size: 10.5px; }
+  .fc-score .miss { color: var(--accent5); border-color: rgba(220,38,38,0.3); }
+  .fc-score .miss:hover { background: var(--accent5); color: white; border-color: var(--accent5); }
+  .fc-score .hit  { color: var(--accent3); border-color: rgba(5,150,105,0.3); }
+  .fc-score .hit:hover  { background: var(--accent3); color: white; border-color: var(--accent3); }
+  .fc-nav { display: flex; gap: 6px; }
+
+  /* stats row */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .stat .lbl { font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+  .stat .val { font-family: var(--font-sans); font-weight: 800; font-size: 1.6rem; line-height: 1; letter-spacing: -0.5px; }
+  .stat.green .val { color: var(--accent3); }
+  .stat.red   .val { color: var(--accent5); }
+  .stat.cyan  .val { color: var(--accent1); }
+
+  /* quick recall */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .qr {
+    padding: 14px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: all 0.15s;
+  }
+  .qr:hover { border-color: rgba(0,112,243,0.3); background: rgba(0,112,243,0.02); }
+  .qr .qr-n {
+    min-width: 26px; height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg3);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent1);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .qr .qr-q { font-size: 12px; color: var(--text); line-height: 1.5; }
+
+  /* filter row */
+  .fc-filter-row {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .fc-filter-row .lbl { font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; }
+  .opt-list { display: grid; gap: 8px; margin: 18px 0 6px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; padding: 11px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 13.5px; line-height: 1.5; cursor: pointer; font-family: var(--font-sans); }
+  .opt:hover { border-color: var(--border-strong); }
+  .opt .mk { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; border: 1.5px solid var(--border-strong); border-radius: 50%; }
+  .opt.multi .mk { border-radius: 4px; }
+  .opt.sel { border-color: var(--accent1); }
+  .opt.sel .mk { background: var(--accent1); border-color: var(--accent1); }
+  .opt.right { border-color: var(--accent3); background: var(--accent3-soft); }
+  .opt.wrong { border-color: var(--accent5); }
+  .fill-input { width: 100%; margin-top: 16px; padding: 11px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-mono); font-size: 14px; outline: none; }
+  .fill-input:focus { border-color: var(--accent1); }
+  .verdict { margin-top: 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+  .verdict.ok { color: var(--accent3); }
+  .verdict.no { color: var(--accent5); }
+</style>
+</head>
+<body>
+
+<div id="mlp-topbar"></div>
+
+<main>
+
+  <!-- HEAD -->
+  <div class="iv-head fade-up">
+    <div>
+      <div class="eyebrow">Questões no estilo da prova · LPIC-1 v5.0</div>
+      <h1 class="page-title"><em>Simulado</em></h1>
+      <p class="page-sub">
+        Questões de múltipla escolha (uma ou várias respostas) e de completar, cada uma ligada a um objetivo oficial.
+        Responda, confira o gabarito e leia a explicação, que diz também por que as outras opções erram.
+      </p>
+    </div>
+    <div class="highlight-box">
+      <div class="hl-title">Como usar</div>
+      <p>
+        1. Filtre por exame, se quiser.<br>
+        2. Marque a resposta, ou digite o comando, e clique em Conferir.<br>
+        3. Leia a explicação e siga para a próxima. Quem errou volta à lição do objetivo.<br>
+        4. Atalho: <span class="kbd">Enter</span> confere e passa para a próxima.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" style="margin-top:24px">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Questões</h2>
+      <div class="section-line"></div>
+      <span class="section-aside" id="fc-deck-size">questões</span>
+    </div>
+
+    <div class="fc-filter-row">
+      <span class="lbl">Filtrar:</span>
+      <div class="pill-row" id="fc-filter"></div>
+      <button class="btn ghost" id="fc-shuffle">↻ Embaralhar</button>
+      <button class="btn ghost" id="fc-reset">Zerar estatísticas</button>
+    </div>
+
+    <div class="flashcard-stage">
+      <div class="fc-meta">
+        <div class="fc-counter">Questão <strong id="fc-idx">1</strong> / <span id="fc-total">0</span></div>
+        <div class="fc-controls">
+          <button class="btn ghost" id="fc-prev">← Anterior</button>
+          <button class="btn" id="fc-check">Conferir <span class="btn-arrow">✓</span></button>
+          <button class="btn primary" id="fc-next">Próxima <span class="btn-arrow">→</span></button>
+        </div>
+      </div>
+
+      <div class="flashcard cyan" id="fc-card">
+        <div class="fc-q-num" id="fc-q-num">Objetivo</div>
+        <div class="fc-algo" id="fc-algo"></div>
+        <div class="fc-question" id="fc-question">Carregando...</div>
+        <div id="fc-input"></div>
+        <div class="verdict" id="fc-verdict"></div>
+        <div class="fc-answer" id="fc-answer">
+          <div class="lbl">Gabarito e explicação</div>
+          <div class="txt" id="fc-answer-txt"></div>
+          <div style="margin-top:12px"><a class="btn ghost" id="fc-lesson" href="curriculum.html">Ver a lição do objetivo →</a></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat cyan">
+          <div class="lbl">Vistas</div>
+          <div class="val" id="st-seen">0</div>
+        </div>
+        <div class="stat green">
+          <div class="lbl">Acertos</div>
+          <div class="val" id="st-hit">0</div>
+        </div>
+        <div class="stat red">
+          <div class="lbl">Errados</div>
+          <div class="val" id="st-miss">0</div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Taxa de acerto</div>
+          <div class="val" id="st-rate">0%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="mlp-footer"></div>
+
+<script src="assets/lessons.js?v=2"></script>
+<script src="assets/portal.js?v=2"></script>
+<script src="assets/simulado-data.js?v=1"></script>
+<script>
+  MLPortal.mount('interview');
+
+  // ---------- SIMULADO ----------
+  const STATS_KEY = 'lpi1_portal_sim_stats_v1';
+  function loadStats() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { seen:0, hit:0, miss:0 }; } catch(_){ return { seen:0, hit:0, miss:0 }; } }
+  function saveStats(s) {
+    localStorage.setItem(STATS_KEY, JSON.stringify(s));
+    window.dispatchEvent(new CustomEvent('mlp:fcstats', { detail: s }));
+  }
+
+  const QUESTIONS = window.SIMULADO_QUESTIONS || [];
+  // objetivo -> lição (para o link do gabarito)
+  const LESSON_OF = {};
+  (window.LESSON_CATALOG || []).forEach(e => e.lessons.forEach(l => { LESSON_OF[l.idx] = l; }));
+
+  const FILTERS = [
+    { id: 'all',     label: 'Todas' },
+    { id: '101-500', label: 'Exame 101-500' },
+    { id: '102-500', label: 'Exame 102-500' },
+  ];
+  const COLOR = { '101-500': 'cyan', '102-500': 'violet' };
+
+  function buildDeck(f) { return QUESTIONS.filter(q => f === 'all' || q.exam === f); }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const norm = t => String(t).trim().replace(/\s+/g, ' ');
+
+  let filter = 'all';
+  let deck = buildDeck(filter);
+  let idx = 0;
+  let checked = false;
+  let chosen = new Set();
+  let stats = loadStats();
+
+  function renderFilters() {
+    const host = document.getElementById('fc-filter');
+    host.innerHTML = FILTERS.map(p =>
+      `<button class="pill ${filter === p.id ? 'active' : ''}" data-id="${p.id}">${p.label}</button>`
+    ).join('');
+    host.querySelectorAll('.pill').forEach(b => {
+      b.addEventListener('click', () => {
+        filter = b.dataset.id;
+        deck = shuffle(buildDeck(filter));
+        idx = 0;
+        renderFilters();
+        render();
+      });
+    });
+  }
+
+  function render() {
+    checked = false; chosen = new Set();
+    const card = document.getElementById('fc-card');
+    const c = deck[idx];
+    document.getElementById('fc-total').textContent = deck.length;
+    document.getElementById('fc-deck-size').textContent = deck.length + ' questões';
+    if (!c) {
+      card.className = 'flashcard cyan';
+      document.getElementById('fc-q-num').textContent = '';
+      document.getElementById('fc-algo').textContent = '';
+      document.getElementById('fc-question').textContent = 'Nenhuma questão neste filtro ainda.';
+      document.getElementById('fc-input').innerHTML = '';
+      document.getElementById('fc-verdict').textContent = '';
+      document.getElementById('fc-answer').classList.remove('shown');
+      document.getElementById('fc-idx').textContent = 0;
+      renderStats();
+      return;
+    }
+    card.className = 'flashcard ' + (COLOR[c.exam] || 'cyan');
+    const kind = c.type === 'fill' ? 'Completar' : c.type === 'multi' ? 'Várias respostas' : 'Uma resposta';
+    document.getElementById('fc-q-num').textContent = 'Objetivo ' + c.obj + ' · exame ' + c.exam;
+    document.getElementById('fc-algo').textContent = kind;
+    document.getElementById('fc-question').innerHTML = c.q;
+    const inp = document.getElementById('fc-input');
+    if (c.type === 'fill') {
+      inp.innerHTML = '<input class="fill-input" id="fill" autocomplete="off" spellcheck="false" placeholder="digite a resposta">';
+    } else {
+      inp.innerHTML = '<div class="opt-list">' + c.options.map((o, i) =>
+        `<button type="button" class="opt ${c.type === 'multi' ? 'multi' : ''}" data-i="${i}"><span class="mk"></span><span>${o}</span></button>`
+      ).join('') + '</div>';
+      inp.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+        if (checked) return;
+        const i = +b.dataset.i;
+        if (c.type === 'single') chosen = new Set([i]);
+        else if (chosen.has(i)) chosen.delete(i); else chosen.add(i);
+        inp.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', chosen.has(+x.dataset.i)));
+      }));
+    }
+    document.getElementById('fc-verdict').textContent = '';
+    document.getElementById('fc-verdict').className = 'verdict';
+    document.getElementById('fc-answer').classList.remove('shown');
+    document.getElementById('fc-answer-txt').innerHTML = c.explain || '';
+    const les = LESSON_OF[c.obj];
+    const a = document.getElementById('fc-lesson');
+    a.href = les ? 'lesson.html?id=' + les.id : 'curriculum.html';
+    document.getElementById('fc-idx').textContent = idx + 1;
+    renderStats();
+  }
+
+  function renderStats() {
+    document.getElementById('st-seen').textContent = stats.seen;
+    document.getElementById('st-hit').textContent = stats.hit;
+    document.getElementById('st-miss').textContent = stats.miss;
+    const total = stats.hit + stats.miss;
+    document.getElementById('st-rate').textContent = total ? Math.round(100*stats.hit/total) + '%' : '0%';
+  }
+
+  function isRight(c) {
+    if (c.type === 'fill') {
+      const v = norm((document.getElementById('fill') || {}).value || '');
+      const ok = [].concat(c.answer).map(norm);
+      return ok.includes(v);
+    }
+    const want = new Set([].concat(c.answer));
+    return want.size === chosen.size && [...want].every(i => chosen.has(i));
+  }
+
+  function check() {
+    const c = deck[idx];
+    if (!c || checked) return;
+    checked = true;
+    const ok = isRight(c);
+    stats.seen++;
+    if (ok) stats.hit++; else stats.miss++;
+    saveStats(stats);
+    if (c.type !== 'fill') {
+      const want = new Set([].concat(c.answer));
+      document.querySelectorAll('#fc-input .opt').forEach(b => {
+        const i = +b.dataset.i;
+        if (want.has(i)) b.classList.add('right');
+        else if (chosen.has(i)) b.classList.add('wrong');
+      });
+    }
+    const v = document.getElementById('fc-verdict');
+    v.className = 'verdict ' + (ok ? 'ok' : 'no');
+    v.textContent = ok ? '✓ Correto' : (c.type === 'fill' ? '✗ Errado. Resposta esperada: ' + [].concat(c.answer)[0] : '✗ Errado');
+    document.getElementById('fc-answer').classList.add('shown');
+    renderStats();
+  }
+
+  function next(dir = 1) {
+    if (!deck.length) return;
+    idx = (idx + dir + deck.length) % deck.length;
+    render();
+  }
+
+  document.getElementById('fc-check').addEventListener('click', check);
+  document.getElementById('fc-next').addEventListener('click', () => next(1));
+  document.getElementById('fc-prev').addEventListener('click', () => next(-1));
+  document.getElementById('fc-shuffle').addEventListener('click', () => { shuffle(deck); idx = 0; render(); });
+  document.getElementById('fc-reset').addEventListener('click', () => {
+    if (confirm('Zerar as estatísticas do simulado?')) { stats = { seen:0, hit:0, miss:0 }; saveStats(stats); renderStats(); }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (e.target.tagName === 'BUTTON' && e.target.id !== 'fc-check') return;
+    e.preventDefault();
+    if (!checked) check(); else next(1);
+  });
+
+  shuffle(deck);
+  renderFilters();
+  render();
+</script>
+</body>
+</html>

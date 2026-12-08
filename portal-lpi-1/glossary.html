@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossário de Linux, Vektia LPI-1</title>
+<script src="assets/theme-init.js?v=2"></script>
+<script src="assets/i18n.js?v=3"></script>
+<script src="assets/i18n-pt-en.js?v=3"></script>
+<script src="assets/i18n-catalog.js?v=3"></script>
+<script src="assets/i18n-glossary.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portal.css?v=2">
+<style>
+  .glos-head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 900px) { .glos-head { grid-template-columns: 1fr; } }
+
+  /* alphabet rail */
+  .alpha-rail {
+    position: sticky;
+    top: 80px;
+    z-index: 50;
+    background: rgba(248,249,251,0.94);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 24px 0 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+  }
+  .alpha-rail a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    transition: all 0.15s;
+    min-width: 24px;
+    text-align: center;
+  }
+  .alpha-rail a:hover { background: var(--accent1); color: white; }
+  .alpha-rail a.disabled { opacity: 0.25; pointer-events: none; }
+
+  .letter-block { margin-bottom: 40px; }
+  .letter-head {
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .letter-mark {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--accent1);
+  }
+  .letter-count { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+
+  .term-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 12px;
+  }
+  .term {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .term::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--border);
+  }
+  .term.cyan::before   { background: var(--accent1); }
+  .term.violet::before { background: var(--accent2); }
+  .term.green::before  { background: var(--accent3); }
+  .term.amber::before  { background: var(--accent4); }
+  .term.red::before    { background: var(--accent5); }
+
+  .term-name {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+  }
+  .term-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .term-def {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+  .term-also {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* search */
+  .search-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    margin-top: 24px;
+  }
+  .search-input:focus { border-color: var(--accent1); }
+
+  .no-hits {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div id="mlp-topbar"></div>
+
+<main>
+
+  <div class="glos-head fade-up">
+    <div>
+      <div class="eyebrow">Índice · <span id="term-count">0</span> termos</div>
+      <h1 class="page-title"><em>Glossário</em> de Linux</h1>
+      <p class="page-sub">
+        Comandos, arquivos e conceitos que aparecem nos objetivos do LPIC-1, cada um definido em poucas linhas.
+        Uma dica que funciona: releia o glossário do tópico que você estuda na semana. Custa pouco tempo e fixa o vocabulário.
+      </p>
+    </div>
+    <input class="search-input" id="search" placeholder="Buscar termo: 'PATH', 'inode', 'umask'..." />
+  </div>
+
+  <div class="alpha-rail" id="alpha-rail"></div>
+
+  <div id="host"></div>
+
+  <div class="no-hits" id="empty" style="display:none">Nenhum termo encontrado.</div>
+
+</main>
+
+<div id="mlp-footer"></div>
+
+<script src="assets/lessons.js?v=2"></script>
+<script src="assets/portal.js?v=2"></script>
+<script src="assets/glossary-data.js?v=1"></script>
+<script>
+  MLPortal.mount('glossary');
+
+  const COLORS = {
+    cyan: 'cyan', violet: 'violet', green: 'green', amber: 'amber', red: 'red',
+  };
+
+  // os termos vêm de assets/glossary-data.js (ver o formato no cabeçalho do arquivo)
+  const TERMS = window.GLOSSARY_TERMS || [];
+  const ALPHA = ['#','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+
+  function groupByLetter(terms) {
+    const map = {};
+    terms.forEach(t => {
+      const c = t.name.charAt(0).toUpperCase();
+      const k = /[A-Z]/.test(c) ? c : '#';
+      (map[k] = map[k] || []).push(t);
+    });
+    Object.values(map).forEach(arr => arr.sort((a,b) => a.name.localeCompare(b.name)));
+    return map;
+  }
+
+  function render(filter = '') {
+    const host = document.getElementById('host');
+    const f = filter.trim().toLowerCase();
+    const visible = TERMS.filter(t => !f || (t.name + ' ' + t.def + ' ' + t.tag).toLowerCase().includes(f));
+    const grouped = groupByLetter(visible);
+
+    // alpha rail
+    const rail = document.getElementById('alpha-rail');
+    rail.innerHTML = ALPHA.map(L => {
+      const has = !!grouped[L];
+      return `<a href="${has ? '#L-' + L : '#'}" class="${has ? '' : 'disabled'}">${L}</a>`;
+    }).join('');
+
+    host.innerHTML = ALPHA.filter(L => grouped[L]).map(L => `
+      <section class="letter-block" id="L-${L}">
+        <div class="letter-head">
+          <span class="letter-mark">${L}</span>
+          <span class="letter-count">${grouped[L].length} ${grouped[L].length === 1 ? 'termo' : 'termos'}</span>
+        </div>
+        <div class="term-grid">
+          ${grouped[L].map(t => `
+            <div class="term ${COLORS[t.cat] || ''}">
+              <div class="term-name">${t.name}</div>
+              <div class="term-tag">${t.tag}</div>
+              <div class="term-def">${t.def}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `).join('');
+
+    document.getElementById('term-count').textContent = TERMS.length;
+    document.getElementById('empty').style.display = visible.length === 0 ? 'block' : 'none';
+  }
+
+  document.getElementById('search').addEventListener('input', e => render(e.target.value));
+  render();
+</script>
+</body>
+</html>

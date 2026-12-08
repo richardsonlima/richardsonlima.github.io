@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilha de Estudo, Vektia LPI-1</title>
+<script src="assets/theme-init.js?v=2"></script>
+<script src="assets/i18n.js?v=3"></script>
+<script src="assets/i18n-pt-en.js?v=3"></script>
+<script src="assets/i18n-catalog.js?v=3"></script>
+<script src="assets/i18n-glossary.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portal.css?v=2">
+<style>
+  /* TRILHA, vertical com timeline */
+  .trail-head {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .trail-head { grid-template-columns: 1fr; } }
+
+  .legend {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .legend strong { color: var(--text); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .legend-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .legend-row .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .legend-row .dot.todo { background: var(--bg3); border: 1px solid var(--border); }
+  .legend-row .dot.done { background: var(--accent3); }
+
+  .etapa {
+    position: relative;
+    margin-top: 56px;
+    padding-left: 0;
+  }
+  .etapa-bar {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .etapa-num {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 4rem;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--accent1);
+  }
+  .etapa.s2 .etapa-num { color: var(--accent2); }
+  .etapa.s3 .etapa-num { color: var(--accent3); }
+  .etapa.s4 .etapa-num { color: var(--accent4); }
+  .etapa.s5 .etapa-num { color: var(--accent5); }
+  .etapa.s6 .etapa-num { color: var(--text); }
+
+  .etapa-meta .lbl {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .etapa-meta .ttl {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .etapa-meta .sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    max-width: 540px;
+  }
+
+  .etapa-progress {
+    text-align: right;
+    min-width: 160px;
+  }
+  .etapa-progress .pct {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .etapa-progress .of {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .lessons-list {
+    display: grid;
+    gap: 10px;
+  }
+  .lesson-row {
+    display: grid;
+    grid-template-columns: 30px 64px 1fr auto auto auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .lesson-row:hover { border-color: rgba(0,112,243,0.4); background: rgba(0,112,243,0.02); transform: translateX(2px); }
+  .lesson-row.done { background: rgba(5,150,105,0.04); border-color: rgba(5,150,105,0.25); }
+  .lesson-row.done .ll-title { color: var(--text-muted); }
+  .lesson-row.done .ll-checkbox { background: var(--accent3); border-color: var(--accent3); color: white; }
+  .lesson-row.done .ll-checkbox::after { content: '✓'; }
+  .lesson-row.done .ll-checkbox .num { display: none; }
+
+  .ll-checkbox {
+    width: 28px; height: 28px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 5px;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent3);
+    cursor: pointer;
+  }
+  .ll-checkbox:hover { border-color: var(--accent3); }
+  .ll-checkbox .num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent1);
+  }
+  .ll-subprog {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+    min-width: 56px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ll-subprog.partial { color: var(--accent1); border-color: color-mix(in srgb, var(--accent1) 30%, var(--border)); background: var(--accent1-soft); }
+  .ll-subprog.complete { color: var(--accent3); border-color: color-mix(in srgb, var(--accent3) 30%, var(--border)); background: var(--accent3-soft); }
+  .ll-arrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-faint);
+    transition: color 0.15s, transform 0.15s;
+  }
+  .lesson-row:hover .ll-arrow { color: var(--accent1); transform: translateX(3px); }
+
+  .ll-weight {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .ll-idx {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .ll-body .ll-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+  .ll-body .ll-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .ll-meta {
+    display: flex; gap: 6px; align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .ll-time {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+  }
+
+  /* Top summary */
+  .summary-card {
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 32px;
+  }
+  @media (max-width: 700px) { .summary-card { grid-template-columns: repeat(2, 1fr); } }
+
+  .summary-cell {
+    padding: 0 18px;
+    border-right: 1px solid var(--border);
+  }
+  .summary-cell:last-child { border-right: none; }
+  .summary-cell:first-child { padding-left: 0; }
+  @media (max-width: 700px) { .summary-cell { border-right: none; padding: 12px 0; } }
+
+  .summary-cell .lbl {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .summary-cell .val {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .summary-cell .sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div id="mlp-topbar"></div>
+
+<main>
+
+  <!-- HEAD -->
+  <div class="trail-head fade-up">
+    <div>
+      <div class="eyebrow">Ordem ideal de estudo</div>
+      <h1 class="page-title">Trilha em <em>10 tópicos</em></h1>
+      <p class="page-sub">
+        São 42 lições, uma para cada objetivo oficial do LPIC-1 v5.0, na ordem dos tópicos 101 a 110. Os tópicos 101 a 104 caem no exame 101-500 e os tópicos 105 a 110 caem no 102-500. O peso de cada objetivo (pontos na prova) aparece ao lado do título.
+        Vá marcando o que já domina conforme avança; o progresso fica salvo no seu navegador.
+      </p>
+    </div>
+    <div class="legend">
+      <strong>// Como ler</strong><br>
+      Cada bloco é um tópico oficial da LPI. A ordem segue a da LPI, mas dá para estudar pelo peso: comece pelos objetivos de peso 4 e 5.<br>
+      <div class="legend-row"><div class="dot todo"></div> Pendente, clique para concluir</div>
+      <div class="legend-row"><div class="dot done"></div> Concluído, clique para reverter</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-card fade-up d1">
+    <div class="summary-cell">
+      <div class="lbl">Concluído</div>
+      <div class="val" id="tot-done">0<span style="font-size:1rem;color:var(--text-muted)">/42</span></div>
+      <div class="sub">Lições marcadas</div>
+    </div>
+    <div class="summary-cell">
+      <div class="lbl">Progresso</div>
+      <div class="val" id="tot-pct">0%</div>
+      <div class="sub" style="margin-top:8px"><div class="progress-bar"><div class="progress-fill" id="tot-fill"></div></div></div>
+    </div>
+    <div class="summary-cell">
+      <div class="lbl">Tópico atual</div>
+      <div class="val" id="tot-stage" style="font-size:1.4rem">Tópico 101</div>
+      <div class="sub" id="tot-stage-name">Arquitetura de Sistema</div>
+    </div>
+    <div class="summary-cell">
+      <div class="lbl">Próximo passo</div>
+      <div class="val" id="tot-next" style="font-size:1.1rem;color:var(--accent1)">Identificar e editar configurações de hardware</div>
+      <div class="sub">Objetivo 101.1</div>
+    </div>
+  </div>
+
+  <!-- ETAPAS -->
+  <div id="trail-host"></div>
+
+  <!-- WHY ORDER MATTERS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Por que esta ordem?</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cards-grid cols-3">
+      <div class="card cyan">
+        <div class="card-label">Princípio 01</div>
+        <div class="card-title">Comece pelo que pesa</div>
+        <div class="card-desc">A prova dá pontos por objetivo. Os de peso 4 e 5 (linha de comando, arquivos, processos, usuários, rede) rendem mais por hora de estudo, e o resto se apoia neles.</div>
+      </div>
+      <div class="card violet">
+        <div class="card-label">Princípio 02</div>
+        <div class="card-title">Pratique no terminal</div>
+        <div class="card-desc">A prova pergunta o que o comando faz e o que ele imprime. Rode cada exemplo em uma máquina virtual ou em um contêiner descartável, nunca só leia.</div>
+      </div>
+      <div class="card green">
+        <div class="card-label">Princípio 03</div>
+        <div class="card-title">Dois exames, 60 pontos cada</div>
+        <div class="card-desc">O 101-500 cobre os tópicos 101 a 104 e o 102-500 cobre 105 a 110. Dá para fazê-los em qualquer ordem, mas a certificação só sai com os dois.</div>
+      </div>
+      <div class="card amber">
+        <div class="card-label">Princípio 04</div>
+        <div class="card-title">Fonte oficial primeiro</div>
+        <div class="card-desc">Os objetivos da LPI definem o que pode cair. Quando um material divergir deles, vale o texto oficial; o resto é apoio.</div>
+      </div>
+      <div class="card red">
+        <div class="card-label">Princípio 05</div>
+        <div class="card-title">Distribuições mudam, a prova não</div>
+        <div class="card-desc">Há perguntas de Debian e de RPM (Red Hat, SUSE). Saiba os dois mundos: dpkg e apt de um lado, rpm e yum do outro.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Princípio 06</div>
+        <div class="card-title">Revise com o simulado</div>
+        <div class="card-desc">Depois de cada tópico, resolva as questões do simulado e volte aos erros. Errar aqui custa nada; na prova custa ponto.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="mlp-footer"></div>
+
+<script src="assets/lessons.js?v=2"></script>
+<script src="assets/content.js?v=2"></script>
+<script src="assets/content-2.js?v=2"></script>
+<script src="assets/content-3.js?v=2"></script>
+<script src="assets/content-4.js?v=2"></script>
+<script src="assets/content-5.js?v=2"></script>
+<script src="assets/content-6.js?v=1"></script>
+<script src="assets/portal.js?v=2"></script>
+<script>
+  MLPortal.mount('curriculum');
+
+  const ETAPAS = window.LESSON_CATALOG || [];
+
+    function getSubProgress(lessonId) {
+    const content = (window.LESSON_CONTENT || {})[lessonId];
+    if (!content || !content.sections) return null;
+    const ids = content.sections.map(s => s.id);
+    return MLPortal.lessonProgress(lessonId, ids);
+  }
+
+  function renderTrail() {
+    const host = document.getElementById('trail-host');
+    host.innerHTML = ETAPAS.map((etapa, i) => {
+      const done = etapa.lessons.filter(l => MLPortal.isDone(l.id)).length;
+      const pct = Math.round(100 * done / etapa.lessons.length);
+      const rows = etapa.lessons.map(l => {
+        const lessonDone = MLPortal.isDone(l.id);
+        const sub = getSubProgress(l.id);
+        let subBadge = '';
+        if (sub && sub.total > 0) {
+          if (sub.pct === 100) subBadge = `<span class="ll-subprog complete">✓ ${sub.total} seções</span>`;
+          else if (sub.done > 0) subBadge = `<span class="ll-subprog partial">${sub.done}/${sub.total} seções</span>`;
+          else subBadge = `<span class="ll-subprog">${sub.total} seções</span>`;
+        } else if ((window.LESSON_CONTENT || {})[l.id]) {
+          subBadge = `<span class="ll-subprog">Estudar →</span>`;
+        } else {
+          subBadge = `<span class="ll-subprog" style="opacity:0.6">em breve</span>`;
+        }
+        const hasContent = !!(window.LESSON_CONTENT || {})[l.id];
+        return `
+          <a class="lesson-row ${lessonDone ? 'done' : ''}" data-lesson-id="${l.id}" href="${hasContent ? 'lesson.html?id=' + l.id : '#'}">
+            <button class="ll-checkbox" data-toggle-lesson="${l.id}" aria-label="Marcar lição"></button>
+            <div class="ll-idx">${l.idx}</div>
+            <div class="ll-body">
+              <div class="ll-title">${l.title}</div>
+              <div class="ll-desc">${l.desc}</div>
+            </div>
+            ${subBadge}
+            <span class="ll-weight" title="Peso oficial na prova">peso ${l.weight}</span>
+            <div class="ll-meta">
+              <span class="ll-time">${l.time}</span>
+            </div>
+            <div class="ll-arrow">→</div>
+          </a>
+        `;
+      }).join('');
+      return `
+        <section class="etapa s${((etapa.n - 1) % 5) + 1}" id="${etapa.slug}">
+          <div class="etapa-bar">
+            <div class="etapa-num" style="font-size:2.2rem">${etapa.topic}</div>
+            <div class="etapa-meta">
+              <div class="lbl">Tópico ${etapa.topic} · Prova ${etapa.exam}</div>
+              <div class="ttl">${etapa.title}</div>
+              <div class="sub">${etapa.sub}</div>
+            </div>
+            <div class="etapa-progress">
+              <div class="pct" data-pct-for="${etapa.slug}">${pct}%</div>
+              <div class="of">${done} / ${etapa.lessons.length} lições</div>
+              <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" data-bar-for="${etapa.slug}" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+          <div class="lessons-list">${rows}</div>
+        </section>
+      `;
+    }).join('');
+
+    // bind checkbox clicks (toggle lesson done, stop nav)
+    host.querySelectorAll('[data-toggle-lesson]').forEach(btn => {
+      btn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const id = btn.dataset.toggleLesson;
+        MLPortal.toggle(id);
+        // refresh just that row + stats
+        const row = btn.closest('.lesson-row');
+        if (row) row.classList.toggle('done', MLPortal.isDone(id));
+        refreshStats();
+      });
+    });
+  }
+
+  function refreshStats() {
+    let done = 0, total = 0, currentStage = 101, currentStageName = '', nextLesson = null;
+    ETAPAS.forEach((e, i) => {
+      const ld = e.lessons.filter(l => MLPortal.isDone(l.id)).length;
+      const pct = Math.round(100 * ld / e.lessons.length);
+      done += ld; total += e.lessons.length;
+      const pctEl = document.querySelector(`[data-pct-for="${e.slug}"]`);
+      const barEl = document.querySelector(`[data-bar-for="${e.slug}"]`);
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+      if (pct < 100 && !nextLesson) {
+        currentStage = e.topic;
+        currentStageName = e.title;
+        nextLesson = e.lessons.find(l => !MLPortal.isDone(l.id));
+      }
+    });
+    if (!nextLesson) { nextLesson = { title: 'Tudo concluído <svg class="vi" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" ><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1"/></g></svg>' }; currentStageName = 'Pronto para os exames'; currentStage = 110; }
+    document.getElementById('tot-done').innerHTML = `${done}<span style="font-size:1rem;color:var(--text-muted)">/${total}</span>`;
+    const pct = total ? Math.round(100*done/total) : 0;
+    document.getElementById('tot-pct').textContent = pct + '%';
+    document.getElementById('tot-fill').style.width = pct + '%';
+    document.getElementById('tot-stage').textContent = 'Tópico ' + currentStage;
+    document.getElementById('tot-stage-name').textContent = currentStageName;
+    document.getElementById('tot-next').textContent = nextLesson.title;
+  }
+
+  renderTrail();
+  refreshStats();
+  window.addEventListener('mlp:progress', () => { renderTrail(); refreshStats(); });
+  window.addEventListener('mlp:subprogress', () => { renderTrail(); refreshStats(); });
+</script>
+</body>
+</html>
