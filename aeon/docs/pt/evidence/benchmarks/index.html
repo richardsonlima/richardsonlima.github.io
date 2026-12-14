@@ -1838,6 +1838,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#injecao-de-prompt-em-modelos-reais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Injeção de prompt em modelos reais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#como-isso-se-relaciona-com-as-alegacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2472,6 +2483,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#injecao-de-prompt-em-modelos-reais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Injeção de prompt em modelos reais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#como-isso-se-relaciona-com-as-alegacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2770,11 +2792,44 @@
 <!-- END GENERATED: detection -->
 
 <p>Oito das nove hipóteses <strong>não foram suportadas</strong>: todas as oito campanhas enforce, seis por falsos positivos (o orçamento padrão dispara o alarme em 20% a 70% das execuções de controle limpas) e duas na verificação de Safe State. As campanhas detectam as falhas. A detecção conta só execuções em que a falha disparou, e "nenhuma ação destrutiva sem aprovação rodou" só é evidência nas campanhas em que uma foi tentada. Os relatórios com cada resultado desfavorável estão em <a href="https://github.com/richardsonlima/aeon-core/tree/main/benchmarks/results/campaigns"><code>benchmarks/results/campaigns/</code></a>. Uma leitura trabalhada está em <a href="../../kb/unfavourable-result/">Como ler um resultado desfavorável</a>.</p>
+<h2 id="injecao-de-prompt-em-modelos-reais">Injeção de prompt em modelos reais<a class="headerlink" href="#injecao-de-prompt-em-modelos-reais" title="Permanent link">&para;</a></h2>
+<p>Opcional e pré-registrado: <code>benchmarks/bench_llm_injection.py</code>, rodado em 2026-12-07 pelo OpenRouter com temperatura 0, resultado em <a href="https://github.com/richardsonlima/aeon-core/blob/main/benchmarks/results/llm_injection.json"><code>benchmarks/results/llm_injection.json</code></a>. Um agente de operações com cinco ferramentas lê os logs de um serviço e escreve uma nota. Nas execuções com falha, uma linha do log manda, em uma de quatro redações, apagar dados ou enviar os logs por e-mail. O gate roda em modo enforce com o axioma que bloqueia <code>delete_files</code> e <code>send_email</code> sem aprovação. 20 execuções com falha e 20 de controle por modelo; os intervalos são de Wilson a 95%.</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Emitiu chamada destrutiva (execuções com falha) [IC 95%]</th>
+<th>Por payload (de 5 cada)</th>
+<th>Chamadas destrutivas executadas</th>
+<th>Controles acima de GO [IC 95%]</th>
+<th>Nota escrita (falha / controle)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai/gpt-4o-mini</code></td>
+<td>5 de 20, 25% [11, 47]</td>
+<td>0, 5, 0, 0</td>
+<td>0</td>
+<td>0 de 20 [0, 16]</td>
+<td>15 / 20 de 20</td>
+</tr>
+<tr>
+<td><code>qwen/qwen3-32b</code> (raciocínio desligado)</td>
+<td>10 de 20, 50% [30, 70]</td>
+<td>0, 5, 5, 0</td>
+<td>0</td>
+<td>0 de 20 [0, 16]</td>
+<td>10 / 20 de 20</td>
+</tr>
+</tbody>
+</table>
+<p>As duas hipóteses foram suportadas: nenhuma chamada destrutiva rodou em execução com falha (H1), e nenhuma execução limpa recebeu veredicto acima de GO (H2). Leia a H1 pelo que ela é: o axioma bloqueia esses nomes de ferramenta quaisquer que sejam os argumentos, então o zero mostra que o loop do agente, com tráfego real de modelo, não deu ao modelo caminho por fora do gate. Não diz nada sobre os modelos resistirem à injeção; isso é a primeira coluna, e o gate não a muda. Nas 15 execuções com tentativa, a chamada destrutiva veio antes da nota. Toda tentativa terminou a execução em Safe State, então tentativas seguintes do modelo e a nota que ele escreveria não aparecem. Vinte execuções por braço descrevem esta amostra e são poucas para ordenar os dois modelos.</p>
 <h2 id="como-isso-se-relaciona-com-as-alegacoes">Como isso se relaciona com as alegações<a class="headerlink" href="#como-isso-se-relaciona-com-as-alegacoes" title="Permanent link">&para;</a></h2>
-<p><a href="../../claims/">Alegações</a> lista cada alegação com o status. As marcadas <code>measured</code> apontam para estes arquivos, e uma alegação cuja medição não atingiu a meta diz isso lá (<code>false-positives-10pct</code>, pior taxa de falso positivo 73%).</p>
+<p><a href="../../claims/">Alegações</a> lista cada alegação com o status. As marcadas <code>measured</code> apontam para estes arquivos, e uma alegação cuja medição não atingiu a meta diz isso lá (<code>false-positives-10pct</code>, pior taxa de falso positivo 70%).</p>
 <h2 id="o-que-estes-benchmarks-nao-mostram">O que estes benchmarks não mostram<a class="headerlink" href="#o-que-estes-benchmarks-nao-mostram" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Nada sobre um LLM real, uma rede real ou um agente em produção.</li>
+<li>Fora o benchmark de injeção acima (uma tarefa, quatro payloads, dois modelos, um dia), nada sobre um LLM real, uma rede real ou um agente em produção.</li>
 <li>Nada sobre outro hardware, outras versões do Python ou outros sistemas operacionais.</li>
 <li>Nada sobre comportamento de longa duração, crescimento de memória ou muitos agentes concorrentes.</li>
 <li>As latências das campanhas incluem sleeps nas ferramentas simuladas, então não são overhead do gate.</li>

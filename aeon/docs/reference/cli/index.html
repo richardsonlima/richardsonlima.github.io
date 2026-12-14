@@ -1474,6 +1474,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon-audit-keygen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon audit keygen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-audit-anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon audit anchor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon-audit-tail" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2849,6 +2871,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon-audit-keygen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon audit keygen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-audit-anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon audit anchor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon-audit-tail" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3307,6 +3351,8 @@
 <h3 id="aeon-audit-verify"><code>aeon audit verify</code><a class="headerlink" href="#aeon-audit-verify" title="Permanent link">&para;</a></h3>
 <p>recompute the hash chain</p>
 <div class="highlight"><pre><span></span><code>usage: aeon audit verify [-h] [--json] [--file FILE] [--expect-head EXPECT_HEAD]
+                         [--key-file KEY_FILE] [--unkeyed-prefix SEQ] [--require-mac]
+                         [--anchors ANCHORS]
 </code></pre></div>
 <table>
 <thead>
@@ -3331,6 +3377,92 @@
 <td><code>--expect-head</code></td>
 <td></td>
 <td>fail unless the chain ends at this hash</td>
+</tr>
+<tr>
+<td><code>--key-file</code></td>
+<td></td>
+<td>audit key file; repeat for rotated keys (default: [aeon.audit] key_file)</td>
+</tr>
+<tr>
+<td><code>--unkeyed-prefix</code></td>
+<td></td>
+<td>records before this seq were written without a key</td>
+</tr>
+<tr>
+<td><code>--require-mac</code></td>
+<td></td>
+<td>fail if MACs cannot be checked (for CI)</td>
+</tr>
+<tr>
+<td><code>--anchors</code></td>
+<td></td>
+<td>file of anchors (one JSON per line) to check against</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-audit-keygen"><code>aeon audit keygen</code><a class="headerlink" href="#aeon-audit-keygen" title="Permanent link">&para;</a></h3>
+<p>create a new audit key file</p>
+<div class="highlight"><pre><span></span><code>usage: aeon audit keygen [-h] [--json] --out OUT
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td></td>
+<td>where to write the key (never overwritten)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-audit-anchor"><code>aeon audit anchor</code><a class="headerlink" href="#aeon-audit-anchor" title="Permanent link">&para;</a></h3>
+<p>print a checkpoint to keep outside the log (JSON)</p>
+<div class="highlight"><pre><span></span><code>usage: aeon audit anchor [-h] [--json] [--file FILE] [--key-file KEY_FILE] [--unkeyed-prefix SEQ]
+                         [-o OUTPUT]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--file</code></td>
+<td></td>
+<td>audit log (default: from config)</td>
+</tr>
+<tr>
+<td><code>--key-file</code></td>
+<td></td>
+<td>key to verify with; repeat for rotated keys, the last one signs the anchor</td>
+</tr>
+<tr>
+<td><code>--unkeyed-prefix</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td></td>
+<td>also append the anchor to this file</td>
 </tr>
 </tbody>
 </table>

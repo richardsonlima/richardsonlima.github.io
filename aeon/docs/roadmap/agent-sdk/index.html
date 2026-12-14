@@ -2891,9 +2891,14 @@
 <td><code>Team</code> members are tools of the coordinator</td>
 </tr>
 <tr>
-<td>Audit log v2: agent, originator, delegation chain, boundary type, keyed MAC per record, exportable checkpoints</td>
+<td>Audit log v2: keyed MAC per record, key rotation, exportable checkpoints (anchors)</td>
+<td><strong>next</strong> (0.8.0)</td>
+<td>in <code>main</code>: <code>aeon audit keygen</code>, <code>anchor</code>, <code>verify --key-file/--anchors</code>; old logs stay verifiable</td>
+</tr>
+<tr>
+<td>Audit log v2: agent, originator, delegation chain, boundary type</td>
 <td><strong>planned</strong> (0.8.0)</td>
-<td>old logs stay verifiable; schema confirmed before code</td>
+<td>schema confirmed before code</td>
 </tr>
 <tr>
 <td><code>aeon audit</code> command that rebuilds a delegation chain from an event</td>

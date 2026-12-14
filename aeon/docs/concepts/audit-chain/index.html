@@ -774,6 +774,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sealing-records-with-a-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealing records with a key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-with-a-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying with a key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-detects-and-what-it-does-not" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2459,6 +2492,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sealing-records-with-a-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealing records with a key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-with-a-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying with a key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-detects-and-what-it-does-not" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2518,13 +2584,51 @@
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-27T13:41:14.962Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decision"</span><span class="p">,</span><span class="w"> </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">},</span><span class="w"> </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;hash of record 5&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">}</span>
 </code></pre></div>
 <p><code>hash</code> is the sha256 of the canonical JSON (sorted keys, no whitespace) of <code>seq</code>, <code>ts</code>, <code>type</code>, <code>data</code> and <code>prev</code>. <code>prev</code> is the previous record's hash, and <code>0</code> repeated 64 times for the first. Record types include <code>decision</code>, <code>result</code>, <code>mode</code>, <code>kill_switch</code>, <code>safe_state</code>, <code>audit.gap</code> and <code>audit.backend_error</code>.</p>
+<p>A log with a key (see below) writes version 2 records. They add three fields that stay outside the hash, so the hash formula and the chain do not change:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"v"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f9c0a7d1e2b4c58"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mac"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;hmac-sha256&gt;"</span><span class="p">}</span>
+</code></pre></div>
+<p><code>mac</code> is an HMAC-SHA256, under the audit key, of a fixed label, <code>kid</code> and <code>hash</code>. Because <code>hash</code> covers <code>prev</code>, the MAC of one record also covers every record before it. A log without a key or an anchor writes the same records as before, with no <code>v</code>. A log that already has version 2 records stays version 2 when it is reopened without its key.</p>
 <p>By default only a digest of the arguments (<code>args_sha256</code>) and the argument names are recorded. Set <code>include_args = true</code> to record raw arguments, and think about what that puts on disk.</p>
 <h2 id="verifying">Verifying<a class="headerlink" href="#verifying" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w">                       </span><span class="c1"># exits 1 and names the first broken link</span>
 aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--file<span class="w"> </span>path.jsonl
 aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--expect-head<span class="w"> </span>&lt;hash&gt;<span class="w">  </span><span class="c1"># also detects removal from the end</span>
 </code></pre></div>
+<p>Keyed logs and anchors add flags; see <a href="#verifying-with-a-key">Verifying with a key</a>.</p>
 <p>Verification recomputes every hash and checks <code>seq</code> and <code>prev</code>. It stops at the first broken link and reports the line and the sequence number. On the committed run it verified about 159,000 records per second (47,921 records) (one machine, see <a href="../../evidence/benchmarks/">Benchmarks</a>).</p>
+<h2 id="sealing-records-with-a-key">Sealing records with a key<a class="headerlink" href="#sealing-records-with-a-key" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Unreleased: in <code>main</code>, not on PyPI yet.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>keygen<span class="w"> </span>--out<span class="w"> </span>/etc/aeon/audit.key<span class="w">   </span><span class="c1"># 32 random bytes as hex, mode 0600, never overwritten</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">[aeon.audit]</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span>
+<span class="n">key_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/etc/aeon/audit.key"</span><span class="w">   </span><span class="c1"># or AEON_AUDIT_KEY_FILE</span>
+<span class="n">require_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1"># refuse to start without the key</span>
+</code></pre></div>
+<p>In code: <code>AuditLog(path, key=load_key(path_to_key))</code>. With a key:</p>
+<ul>
+<li>every record carries <code>v</code>, <code>kid</code> and <code>mac</code>. A new log starts with an <code>audit.open</code> record that names it (<code>log_id</code>);</li>
+<li><code>AuditLog.rotate_key(new_key)</code> writes an <code>audit.key_rotated</code> record sealed with the old key and naming the new one. Every later record uses the new key, and the verifier accepts only the new key from that point;</li>
+<li>if a log that was sealed with a key is reopened without one, the log writes an <code>audit.key_missing</code> record and logs an error. Strict verification fails at that record, so the period without the key shows up.</li>
+</ul>
+<p>The MAC is computed on the writer thread, off the decision path.</p>
+<h2 id="anchors">Anchors<a class="headerlink" href="#anchors" title="Permanent link">&para;</a></h2>
+<p>An anchor is a checkpoint <code>{log_id, seq, head, ts}</code>, with <code>kid</code> and <code>mac</code> when a key is given. Keep it where the log's writer cannot reach it: another system, write-once storage, a repository, paper.</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>anchor<span class="w"> </span>-o<span class="w"> </span>anchors.jsonl<span class="w">              </span><span class="c1"># verify the chain, print a checkpoint, append it to a file</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>anchor<span class="w"> </span>--key-file<span class="w"> </span>old.key<span class="w"> </span>--key-file<span class="w"> </span>new.key<span class="w">   </span><span class="c1"># rotated log: the last key signs the anchor</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--anchors<span class="w"> </span>anchors.jsonl<span class="w">       </span><span class="c1"># each anchor for this log must match the chain</span>
+</code></pre></div>
+<p>In code, <code>AuditLog(path, anchor=callback, anchor_every=1000)</code> hands a checkpoint to <code>callback</code> every 1,000 records and on <code>close</code>. The callback runs on a thread of its own and only after the records were stored. If it raises, or falls behind by 64 checkpoints, an <code>audit.anchor_error</code> record with the exception type (not its message, which can carry a URL or a token) is written and the log carries on. "Stored" means handed to the backend: without <code>fsync=True</code>, a power loss can leave an anchor ahead of the file, and verify then reports truncation. With <code>anchor_every=0</code>, the default, the only checkpoint is the one on <code>close</code>. Without anchors, truncation is detected only with <code>--expect-head</code>; with anchors, up to <code>anchor_every</code> records at the end can be lost without notice.</p>
+<h2 id="verifying-with-a-key">Verifying with a key<a class="headerlink" href="#verifying-with-a-key" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--key-file<span class="w"> </span>/etc/aeon/audit.key<span class="w">            </span><span class="c1"># default: [aeon.audit] key_file</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--key-file<span class="w"> </span>old.key<span class="w"> </span>--key-file<span class="w"> </span>new.key<span class="w">     </span><span class="c1"># keys before and after a rotation</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--key-file<span class="w"> </span>k<span class="w"> </span>--unkeyed-prefix<span class="w"> </span><span class="m">1200</span><span class="w">        </span><span class="c1"># the key was turned on at seq 1200</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--require-mac<span class="w">                             </span><span class="c1"># for CI: fail if MACs cannot be checked</span>
+</code></pre></div>
+<p>With a key, every record must carry a valid MAC from the active key. Records before <code>--unkeyed-prefix SEQ</code> may have none, and the record at <code>SEQ</code> must carry one, so a log cut back to its unkeyed part fails. A version 1 record after a version 2 record fails with or without a key. Without a key, the chain is still checked, and the report says how many MACs were not checked. <code>aeon doctor</code> reports whether a key is configured and whether it loads.</p>
+<p>The 0.7 verifier still reads version 2 logs (it ignores the new fields), and this one reads version 1 logs.</p>
 <h2 id="what-it-detects-and-what-it-does-not">What it detects, and what it does not<a class="headerlink" href="#what-it-detects-and-what-it-does-not" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2552,15 +2656,23 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 </tr>
 <tr>
 <td>records removed from the <strong>end</strong></td>
-<td>only with <code>--expect-head</code> and a head hash you stored elsewhere</td>
+<td>with an anchor that covers them, or with <code>--expect-head</code> and a head hash you stored elsewhere</td>
 </tr>
 <tr>
-<td>the whole chain rebuilt by someone with write access</td>
-<td>no</td>
+<td>the whole chain rebuilt by someone with write access to the file</td>
+<td>with the key (MAC mismatch or unknown key), or with an anchor (head mismatch)</td>
+</tr>
+<tr>
+<td>MACs stripped, or records downgraded to version 1</td>
+<td>yes with the key; a downgrade after a version 2 record also without it</td>
+</tr>
+<tr>
+<td>the whole chain rebuilt by someone who holds the key</td>
+<td>only with an anchor kept out of their reach</td>
 </tr>
 </tbody>
 </table>
-<p>There is no signing and no external anchor yet. They are on the roadmap, and not built. Until then, copy the head hash somewhere the writer cannot reach if the log matters. Details in <a href="../../known-limits/">Known limits</a>.</p>
+<p>The key protects against someone who has the file but not the key: the disk, a log collector, a backup. In library mode the agent and the gate share a process, so code running in that process can read the key. To keep the key from the agent, run the gate in its own process (the runtime) and give the key only to it. Details in <a href="../../known-limits/">Known limits</a>.</p>
 <h2 id="written-off-the-decision-path">Written off the decision path<a class="headerlink" href="#written-off-the-decision-path" title="Permanent link">&para;</a></h2>
 <p><code>emit</code> puts the event on a bounded queue (10,000 by default) and returns. One writer thread seals and appends in batches. Consequences:</p>
 <ul>

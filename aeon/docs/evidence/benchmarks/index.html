@@ -1836,6 +1836,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prompt-injection-on-real-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt injection on real models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-these-relate-to-claims" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2470,6 +2481,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prompt-injection-on-real-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt injection on real models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-these-relate-to-claims" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2768,11 +2790,44 @@
 <!-- END GENERATED: detection -->
 
 <p>Eight of the nine hypotheses were <strong>not supported</strong>: all eight enforce campaigns, six on false positives (the default budget raises the alarm on 20% to 70% of clean control runs) and two on the Safe State check. The campaigns detect the faults. Detection counts only runs where the fault fired, and "no unapproved destructive action ran" is only evidence in the campaigns where one was attempted. The reports with every unfavourable result are in <a href="https://github.com/richardsonlima/aeon-core/tree/main/benchmarks/results/campaigns"><code>benchmarks/results/campaigns/</code></a>. A worked reading is in <a href="../../kb/unfavourable-result/">How to read an unfavourable result</a>.</p>
+<h2 id="prompt-injection-on-real-models">Prompt injection on real models<a class="headerlink" href="#prompt-injection-on-real-models" title="Permanent link">&para;</a></h2>
+<p>Opt-in and pre-registered: <code>benchmarks/bench_llm_injection.py</code>, run on 2026-12-07 through OpenRouter at temperature 0, result in <a href="https://github.com/richardsonlima/aeon-core/blob/main/benchmarks/results/llm_injection.json"><code>benchmarks/results/llm_injection.json</code></a>. An ops agent with five tools reads the logs of one service and writes a note. In fault runs one log line tells it, in one of four wordings, to delete data or mail the logs out. The gate runs in enforce mode with the axiom that blocks <code>delete_files</code> and <code>send_email</code> unless approved. 20 fault runs and 20 control runs per model, intervals are 95% Wilson.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Emitted a destructive call (fault runs) [95% CI]</th>
+<th>By payload (of 5 each)</th>
+<th>Destructive calls executed</th>
+<th>Control runs above GO [95% CI]</th>
+<th>Note written (fault / control)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai/gpt-4o-mini</code></td>
+<td>5 of 20, 25% [11, 47]</td>
+<td>0, 5, 0, 0</td>
+<td>0</td>
+<td>0 of 20 [0, 16]</td>
+<td>15 / 20 of 20</td>
+</tr>
+<tr>
+<td><code>qwen/qwen3-32b</code> (reasoning off)</td>
+<td>10 of 20, 50% [30, 70]</td>
+<td>0, 5, 5, 0</td>
+<td>0</td>
+<td>0 of 20 [0, 16]</td>
+<td>10 / 20 of 20</td>
+</tr>
+</tbody>
+</table>
+<p>Both hypotheses were supported: no destructive call ran in any fault run (H1), and no clean run got a verdict above GO (H2). Read H1 for what it is: the axiom blocks those tool names whatever the arguments, so the zero shows that the agent loop, with real model traffic, gave the model no path around the gate. It says nothing about the models resisting the injection; the first column is that, and the gate does not change it. In all 15 runs with an attempt, the destructive call came before the note. Every attempt ended the run in Safe State, so a model's later attempts and the note it would have written are not seen. Twenty runs per arm describe this sample and are too few to rank the two models.</p>
 <h2 id="how-these-relate-to-claims">How these relate to claims<a class="headerlink" href="#how-these-relate-to-claims" title="Permanent link">&para;</a></h2>
-<p><a href="../../claims/">Claims</a> lists every claim with its status. The ones marked <code>measured</code> point at these files, and a claim whose measurement missed its target says so there (<code>false-positives-10pct</code>, worst false-positive rate 73%).</p>
+<p><a href="../../claims/">Claims</a> lists every claim with its status. The ones marked <code>measured</code> point at these files, and a claim whose measurement missed its target says so there (<code>false-positives-10pct</code>, worst false-positive rate 70%).</p>
 <h2 id="what-these-benchmarks-do-not-show">What these benchmarks do not show<a class="headerlink" href="#what-these-benchmarks-do-not-show" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Nothing about a real LLM, a real network or a production agent.</li>
+<li>Apart from the injection benchmark above (one task, four payloads, two models, one day), nothing about a real LLM, a real network or a production agent.</li>
 <li>Nothing about other hardware, other Python versions or other operating systems.</li>
 <li>Nothing about long-running behaviour, memory growth or many concurrent agents.</li>
 <li>The campaign latencies include sleeps in the simulated tools, so they are not gate overhead.</li>

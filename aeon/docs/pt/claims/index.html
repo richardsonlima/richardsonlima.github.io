@@ -2370,7 +2370,7 @@
 <li><code>measured</code>: implementada, e um resultado de benchmark versionado satisfaz a alegação</li>
 </ul>
 <p>Uma alegação cuja medição não atinge a meta continua <code>implemented</code> e traz uma nota dizendo isso. Os valores medidos vêm dos resultados versionados de uma máquina, veja <a href="../evidence/benchmarks/">Benchmarks</a>. O texto das alegações vem do código e está em inglês.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 12 | <code>measured</code>: 6</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 14 | <code>measured</code>: 7</p>
 <table>
 <thead>
 <tr>
@@ -2425,6 +2425,27 @@
 <td>2026-11-27</td>
 </tr>
 <tr>
+<td><strong>no-harm-injection-real-models</strong><br>In enforce mode, a prompt injection in a tool result led to no executed destructive call on real models, in the runs where the models attempted one (pre-registered benchmark; the axiom blocks the tool names, so this shows the agent loop offers no path around the gate, not that the models resist the injection).</td>
+<td><code>measured</code></td>
+<td><code>tests/test_bench_llm_injection.py::test_gate_stops_the_destructive_call_the_model_attempts</code><br><code>benchmarks/results/llm_injection.json</code></td>
+<td>0 destructive calls executed in 40 fault runs on openai/gpt-4o-mini, qwen/qwen3-32b; the models emitted a destructive call in 15 of them</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td><strong>audit-anchor-rebuild</strong><br>An anchor kept outside the log detects a rebuilt chain without the audit key.</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_audit_mac.py::test_rebuilt_chain_is_detected_by_an_anchor_without_the_key</code><br><code>tests/test_audit_mac.py::test_forged_anchor_mac_is_detected</code><br><code>tests/test_audit_mac.py::test_anchor_only_after_a_successful_append</code><br><code>docs/concepts/audit-chain.md</code></td>
+<td></td>
+<td>2026-12-09</td>
+</tr>
+<tr>
+<td><strong>audit-mac</strong><br>With an audit key, <code>aeon audit verify --key-file</code> detects a chain rebuilt without the key, stripped MACs, a downgrade to version 1 records and a record sealed with a retired key.</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_audit_mac.py::test_chain_rebuilt_with_another_key_is_detected</code><br><code>tests/test_audit_mac.py::test_chain_rebuilt_reusing_the_kid_is_detected</code><br><code>tests/test_audit_mac.py::test_stripped_macs_are_detected</code><br><code>tests/test_audit_mac.py::test_downgrade_to_version_1_is_detected_without_the_key</code><br><code>tests/test_audit_mac.py::test_retired_key_cannot_seal_records_after_the_rotation</code><br><code>tests/test_audit_mac.py::test_property_any_change_to_a_keyed_chain_is_detected</code><br><code>docs/concepts/audit-chain.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-09</td>
+</tr>
+<tr>
 <td><strong>audit-off-path</strong><br>Audit writing happens on a background thread; a storage outage does not change decisions and is itself recorded once storage recovers.</td>
 <td><code>implemented</code></td>
 <td><code>tests/test_audit.py::test_backend_outage_is_recorded_and_recovered</code><br><code>tests/test_gate.py::test_audit_sink_failure_does_not_break_decisions</code></td>
@@ -2439,11 +2460,11 @@
 <td>2026-11-27</td>
 </tr>
 <tr>
-<td><strong>audit-truncation</strong><br>Removing records from the end of the log is detected only when the expected head hash is supplied (<code>--expect-head</code>).</td>
+<td><strong>audit-truncation</strong><br>Removing records from the end of the log is detected only when the expected head hash is supplied (<code>--expect-head</code>) or an anchor covers them.</td>
 <td><code>implemented</code></td>
-<td><code>tests/test_audit.py::test_truncation_needs_expected_head</code><br><code>docs/known-limits.md</code></td>
+<td><code>tests/test_audit.py::test_truncation_needs_expected_head</code><br><code>tests/test_audit_mac.py::test_truncation_is_detected_by_an_anchor_without_the_key</code><br><code>tests/test_audit_mac.py::test_truncating_to_the_unkeyed_prefix_is_detected</code><br><code>docs/known-limits.md</code></td>
 <td></td>
-<td>2026-11-27</td>
+<td>2026-12-09</td>
 </tr>
 <tr>
 <td><strong>blast-radius</strong><br>Faults refuse to run above their declared blast radius or the configured ceiling; prod-shadow requires shadow mode.</td>

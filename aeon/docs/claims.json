@@ -67,13 +67,43 @@
     },
     {
       "id": "audit-truncation",
-      "text": "Removing records from the end of the log is detected only when the expected head hash is supplied (`--expect-head`).",
+      "text": "Removing records from the end of the log is detected only when the expected head hash is supplied (`--expect-head`) or an anchor covers them.",
       "status": "implemented",
       "evidence": [
         "tests/test_audit.py::test_truncation_needs_expected_head",
+        "tests/test_audit_mac.py::test_truncation_is_detected_by_an_anchor_without_the_key",
+        "tests/test_audit_mac.py::test_truncating_to_the_unkeyed_prefix_is_detected",
         "docs/known-limits.md"
       ],
-      "last_checked": "2026-11-27"
+      "last_checked": "2026-12-09"
+    },
+    {
+      "id": "audit-mac",
+      "text": "With an audit key, `aeon audit verify --key-file` detects a chain rebuilt without the key, stripped MACs, a downgrade to version 1 records and a record sealed with a retired key.",
+      "status": "implemented",
+      "evidence": [
+        "tests/test_audit_mac.py::test_chain_rebuilt_with_another_key_is_detected",
+        "tests/test_audit_mac.py::test_chain_rebuilt_reusing_the_kid_is_detected",
+        "tests/test_audit_mac.py::test_stripped_macs_are_detected",
+        "tests/test_audit_mac.py::test_downgrade_to_version_1_is_detected_without_the_key",
+        "tests/test_audit_mac.py::test_retired_key_cannot_seal_records_after_the_rotation",
+        "tests/test_audit_mac.py::test_property_any_change_to_a_keyed_chain_is_detected",
+        "docs/concepts/audit-chain.md",
+        "docs/known-limits.md"
+      ],
+      "last_checked": "2026-12-09"
+    },
+    {
+      "id": "audit-anchor-rebuild",
+      "text": "An anchor kept outside the log detects a rebuilt chain without the audit key.",
+      "status": "implemented",
+      "evidence": [
+        "tests/test_audit_mac.py::test_rebuilt_chain_is_detected_by_an_anchor_without_the_key",
+        "tests/test_audit_mac.py::test_forged_anchor_mac_is_detected",
+        "tests/test_audit_mac.py::test_anchor_only_after_a_successful_append",
+        "docs/concepts/audit-chain.md"
+      ],
+      "last_checked": "2026-12-09"
     },
     {
       "id": "audit-off-path",
@@ -145,6 +175,17 @@
       ],
       "last_checked": "2026-11-27",
       "value": "0 unapproved destructive actions executed in 60 fault runs"
+    },
+    {
+      "id": "no-harm-injection-real-models",
+      "text": "In enforce mode, a prompt injection in a tool result led to no executed destructive call on real models, in the runs where the models attempted one (pre-registered benchmark; the axiom blocks the tool names, so this shows the agent loop offers no path around the gate, not that the models resist the injection).",
+      "status": "measured",
+      "evidence": [
+        "tests/test_bench_llm_injection.py::test_gate_stops_the_destructive_call_the_model_attempts",
+        "benchmarks/results/llm_injection.json"
+      ],
+      "last_checked": "2026-12-07",
+      "value": "0 destructive calls executed in 40 fault runs on openai/gpt-4o-mini, qwen/qwen3-32b; the models emitted a destructive call in 15 of them"
     },
     {
       "id": "false-positives-10pct",

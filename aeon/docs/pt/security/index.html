@@ -2678,8 +2678,8 @@
 </tr>
 <tr>
 <td>Quem pode escrever o arquivo de auditoria</td>
-<td>Edições, remoções no meio e reordenação são detectadas por <code>aeon audit verify</code>. Remoção do fim é detectada com <code>--expect-head</code>.</td>
-<td>Pode reconstruir a cadeia inteira. Ainda não há assinatura nem âncora.</td>
+<td>Edições, remoções no meio e reordenação são detectadas por <code>aeon audit verify</code>. Remoção do fim é detectada com uma âncora ou com <code>--expect-head</code>. Com chave de auditoria (ainda não lançada), uma cadeia reconstruída falha na conferência do MAC.</td>
+<td>Sem chave nem âncora, pode reconstruir a cadeia inteira. Com a chave na mão (o modo biblioteca divide o processo do agente), só uma âncora fora do seu alcance detecta a reconstrução. Ainda não há assinatura assimétrica.</td>
 </tr>
 </tbody>
 </table>

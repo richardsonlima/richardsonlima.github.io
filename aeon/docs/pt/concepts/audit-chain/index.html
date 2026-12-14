@@ -776,6 +776,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#selando-registros-com-uma-chave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selando registros com uma chave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ancoras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Âncoras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verificando-com-chave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificando com chave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#o-que-detecta-e-o-que-nao-detecta" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2461,6 +2494,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#selando-registros-com-uma-chave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selando registros com uma chave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ancoras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Âncoras
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verificando-com-chave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificando com chave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#o-que-detecta-e-o-que-nao-detecta" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2520,13 +2586,51 @@
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-27T13:41:14.962Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decision"</span><span class="p">,</span><span class="w"> </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">},</span><span class="w"> </span><span class="nt">"prev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;hash do registro 5&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">}</span>
 </code></pre></div>
 <p><code>hash</code> é o sha256 do JSON canônico (chaves ordenadas, sem espaços) de <code>seq</code>, <code>ts</code>, <code>type</code>, <code>data</code> e <code>prev</code>. <code>prev</code> é o hash do registro anterior, e <code>0</code> repetido 64 vezes para o primeiro. Os tipos incluem <code>decision</code>, <code>result</code>, <code>mode</code>, <code>kill_switch</code>, <code>safe_state</code>, <code>audit.gap</code> e <code>audit.backend_error</code>.</p>
+<p>Um log com chave (veja abaixo) grava registros da versão 2. Eles acrescentam três campos que ficam fora do hash, então a fórmula do hash e a cadeia não mudam:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"v"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f9c0a7d1e2b4c58"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mac"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;hmac-sha256&gt;"</span><span class="p">}</span>
+</code></pre></div>
+<p><code>mac</code> é um HMAC-SHA256, com a chave de auditoria, de um rótulo fixo, do <code>kid</code> e do <code>hash</code>. Como o <code>hash</code> cobre o <code>prev</code>, o MAC de um registro também cobre todos os anteriores. Um log sem chave e sem âncora grava os mesmos registros de antes, sem <code>v</code>. Um log que já tem registros da versão 2 continua na versão 2 quando é reaberto sem a chave.</p>
 <p>Por padrão só um digest dos argumentos (<code>args_sha256</code>) e os nomes dos argumentos são gravados. Use <code>include_args = true</code> para gravar os argumentos brutos, pensando no que isso coloca em disco.</p>
 <h2 id="verificando">Verificando<a class="headerlink" href="#verificando" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w">                       </span><span class="c1"># sai com 1 e aponta o primeiro elo quebrado</span>
 aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--file<span class="w"> </span>caminho.jsonl
 aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--expect-head<span class="w"> </span>&lt;hash&gt;<span class="w">  </span><span class="c1"># também detecta remoção no fim</span>
 </code></pre></div>
+<p>Logs com chave e âncoras acrescentam opções; veja <a href="#verificando-com-chave">Verificando com chave</a>.</p>
 <p>A verificação recalcula todos os hashes e confere <code>seq</code> e <code>prev</code>. Ela para no primeiro elo quebrado e informa a linha e o número de sequência. Na execução versionada verificou cerca de 159 mil registros por segundo (47.921 registros) (uma máquina, veja <a href="../../evidence/benchmarks/">Benchmarks</a>).</p>
+<h2 id="selando-registros-com-uma-chave">Selando registros com uma chave<a class="headerlink" href="#selando-registros-com-uma-chave" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Ainda não lançado: está na <code>main</code>, não no PyPI.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>keygen<span class="w"> </span>--out<span class="w"> </span>/etc/aeon/audit.key<span class="w">   </span><span class="c1"># 32 bytes aleatórios em hex, modo 0600, nunca sobrescreve</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">[aeon.audit]</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span>
+<span class="n">key_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/etc/aeon/audit.key"</span><span class="w">   </span><span class="c1"># ou AEON_AUDIT_KEY_FILE</span>
+<span class="n">require_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1"># recusa iniciar sem a chave</span>
+</code></pre></div>
+<p>No código: <code>AuditLog(caminho, key=load_key(caminho_da_chave))</code>. Com chave:</p>
+<ul>
+<li>todo registro leva <code>v</code>, <code>kid</code> e <code>mac</code>. Um log novo começa com um registro <code>audit.open</code> que dá nome a ele (<code>log_id</code>);</li>
+<li><code>AuditLog.rotate_key(nova_chave)</code> grava um registro <code>audit.key_rotated</code> selado com a chave antiga e que nomeia a nova. Todo registro seguinte usa a chave nova, e o verificador só aceita a nova a partir dali;</li>
+<li>se um log selado com chave é reaberto sem ela, o log grava um registro <code>audit.key_missing</code> e registra um erro. A verificação estrita falha nesse registro, então o período sem chave aparece.</li>
+</ul>
+<p>O MAC é calculado na thread de escrita, fora do caminho de decisão.</p>
+<h2 id="ancoras">Âncoras<a class="headerlink" href="#ancoras" title="Permanent link">&para;</a></h2>
+<p>Uma âncora é um ponto de controle <code>{log_id, seq, head, ts}</code>, com <code>kid</code> e <code>mac</code> quando há chave. Guarde-a onde quem escreve o log não alcance: outro sistema, armazenamento que só aceita escrita uma vez, um repositório, papel.</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>anchor<span class="w"> </span>-o<span class="w"> </span>anchors.jsonl<span class="w">              </span><span class="c1"># verifica a cadeia, imprime um ponto de controle e o acrescenta ao arquivo</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>anchor<span class="w"> </span>--key-file<span class="w"> </span>antiga.key<span class="w"> </span>--key-file<span class="w"> </span>nova.key<span class="w">   </span><span class="c1"># log com rotação: a última chave assina a âncora</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--anchors<span class="w"> </span>anchors.jsonl<span class="w">       </span><span class="c1"># cada âncora deste log precisa bater com a cadeia</span>
+</code></pre></div>
+<p>No código, <code>AuditLog(caminho, anchor=callback, anchor_every=1000)</code> entrega um ponto de controle ao <code>callback</code> a cada 1.000 registros e no <code>close</code>. O callback roda numa thread própria e só depois que os registros foram gravados. Se ele levantar exceção, ou ficar 64 pontos atrasado, um registro <code>audit.anchor_error</code> com o tipo da exceção (não a mensagem, que pode trazer uma URL ou um token) é gravado e o log segue. "Gravados" quer dizer entregues ao backend: sem <code>fsync=True</code>, uma queda de energia pode deixar uma âncora à frente do arquivo, e o verify então acusa truncamento. Com <code>anchor_every=0</code>, o padrão, o único ponto de controle é o do <code>close</code>. Sem âncoras, o truncamento só é detectado com <code>--expect-head</code>; com âncoras, até <code>anchor_every</code> registros do fim podem sumir sem aviso.</p>
+<h2 id="verificando-com-chave">Verificando com chave<a class="headerlink" href="#verificando-com-chave" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--key-file<span class="w"> </span>/etc/aeon/audit.key<span class="w">            </span><span class="c1"># padrão: [aeon.audit] key_file</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--key-file<span class="w"> </span>antiga.key<span class="w"> </span>--key-file<span class="w"> </span>nova.key<span class="w"> </span><span class="c1"># chaves de antes e depois de uma rotação</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--key-file<span class="w"> </span>k<span class="w"> </span>--unkeyed-prefix<span class="w"> </span><span class="m">1200</span><span class="w">        </span><span class="c1"># a chave foi ligada no seq 1200</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--require-mac<span class="w">                             </span><span class="c1"># para CI: falha se os MACs não puderem ser conferidos</span>
+</code></pre></div>
+<p>Com chave, todo registro precisa ter um MAC válido da chave ativa. Registros antes de <code>--unkeyed-prefix SEQ</code> podem não ter, e o registro em <code>SEQ</code> precisa ter, então um log cortado de volta à parte sem chave falha. Um registro da versão 1 depois de um da versão 2 falha, com ou sem chave. Sem chave, a cadeia continua sendo conferida, e o relatório diz quantos MACs não foram conferidos. O <code>aeon doctor</code> informa se há chave configurada e se ela carrega.</p>
+<p>O verificador da 0.7 continua lendo logs da versão 2 (ele ignora os campos novos), e este lê logs da versão 1.</p>
 <h2 id="o-que-detecta-e-o-que-nao-detecta">O que detecta e o que não detecta<a class="headerlink" href="#o-que-detecta-e-o-que-nao-detecta" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2554,15 +2658,23 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 </tr>
 <tr>
 <td>registros removidos do <strong>fim</strong></td>
-<td>só com <code>--expect-head</code> e um hash de cabeça guardado em outro lugar</td>
+<td>com uma âncora que os cubra, ou com <code>--expect-head</code> e um hash de cabeça guardado em outro lugar</td>
 </tr>
 <tr>
-<td>a cadeia inteira reconstruída por quem tem acesso de escrita</td>
-<td>não</td>
+<td>a cadeia inteira reconstruída por quem tem acesso de escrita ao arquivo</td>
+<td>com a chave (MAC não confere ou chave desconhecida), ou com uma âncora (cabeça não confere)</td>
+</tr>
+<tr>
+<td>MACs removidos, ou registros rebaixados para a versão 1</td>
+<td>sim com a chave; um rebaixamento depois de um registro da versão 2 também sem ela</td>
+</tr>
+<tr>
+<td>a cadeia inteira reconstruída por quem tem a chave</td>
+<td>só com uma âncora fora do alcance dessa pessoa</td>
 </tr>
 </tbody>
 </table>
-<p>Ainda não há assinatura nem âncora externa. Estão no roteiro, e não foram construídas. Até lá, copie o hash de cabeça para um lugar que quem escreve não alcance, se o log importar. Detalhes em <a href="../../known-limits/">Limites conhecidos</a>.</p>
+<p>A chave protege contra quem tem o arquivo mas não a chave: o disco, um coletor de logs, um backup. No modo biblioteca o agente e o gate dividem o processo, então código rodando nesse processo consegue ler a chave. Para manter a chave longe do agente, rode o gate num processo próprio (o runtime) e entregue a chave só a ele. Detalhes em <a href="../../known-limits/">Limites conhecidos</a>.</p>
 <h2 id="escrita-fora-do-caminho-de-decisao">Escrita fora do caminho de decisão<a class="headerlink" href="#escrita-fora-do-caminho-de-decisao" title="Permanent link">&para;</a></h2>
 <p><code>emit</code> coloca o evento numa fila limitada (10.000 por padrão) e retorna. Uma thread de escrita sela e grava em lotes. Consequências:</p>
 <ul>
