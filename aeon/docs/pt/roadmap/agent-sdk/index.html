@@ -2927,13 +2927,13 @@
 </tr>
 <tr>
 <td>Log de auditoria v2: agente, originador, cadeia de delegação, tipo de fronteira</td>
-<td><strong>planejado</strong> (0.8.0)</td>
-<td>esquema confirmado antes do código</td>
+<td><strong>próximo</strong> (0.8.0), na main</td>
+<td>fatia 2 do log v2: <code>boundary</code>, <code>originator</code>, <code>parent_decision_id</code>, <code>chain_id</code>, <code>chain</code>, <code>depth</code>, <code>scope_sha256</code> em todo registro de decisão, <code>delegation.start</code> e <code>delegation.end</code> do <code>Team</code>; <code>remote</code> fica nulo até MCP e A2A serem registrados; <a href="../../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a></td>
 </tr>
 <tr>
 <td>Comando <code>aeon audit</code> que reconstrói a cadeia de delegação a partir de um evento</td>
-<td><strong>planejado</strong> (0.8.0)</td>
-<td></td>
+<td><strong>próximo</strong> (0.8.0), na main</td>
+<td><code>aeon audit chain &lt;decision_id&gt;</code></td>
 </tr>
 <tr>
 <td>Escopo delegado que só mantém ou estreita, BLOCK fora dele</td>

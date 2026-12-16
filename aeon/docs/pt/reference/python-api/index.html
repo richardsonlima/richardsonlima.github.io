@@ -1633,6 +1633,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#aeon.axioms.Decision.chain_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        chain_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.axioms.Decision.to_record" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1660,6 +1671,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.axioms.Hop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.axioms.Level" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1678,6 +1700,45 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.Origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Origin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.Origin.parent_decision_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parent_decision_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.Origin.truncated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        truncated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1763,6 +1824,17 @@
     <span class="md-ellipsis">
       
         set_default_gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.propagate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        propagate
       
     </span>
   </a>
@@ -2728,6 +2800,17 @@
     <span class="md-ellipsis">
       
         verify_records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trace
       
     </span>
   </a>
@@ -5536,6 +5619,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#aeon.axioms.Decision.chain_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        chain_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.axioms.Decision.to_record" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5563,6 +5657,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.axioms.Hop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.axioms.Level" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5581,6 +5686,45 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.Origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Origin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.Origin.parent_decision_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parent_decision_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.Origin.truncated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        truncated
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5666,6 +5810,17 @@
     <span class="md-ellipsis">
       
         set_default_gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.propagate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        propagate
       
     </span>
   </a>
@@ -6631,6 +6786,17 @@
     <span class="md-ellipsis">
       
         verify_records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trace
       
     </span>
   </a>
@@ -8314,6 +8480,9 @@ enforce mode the action does not run; in shadow mode it runs and the error is lo
     <div class="doc doc-contents ">
 
         <p>Decide whether <code>action</code> may run. Never raises.</p>
+<p>An action without an <code>origin</code> gets one from the action running in the current
+context, so the decision records where it comes from (<code>Decision.action</code> is the
+action with its origin).</p>
 
 
     </div>
@@ -8382,12 +8551,15 @@ code outside the gate cannot write a record that reads as a verdict.</p>
     <span class="n">error</span><span class="p">:</span> <span class="ne">BaseException</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">cost</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">decision_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Record the outcome of an action that ran. Feeds the baseline and the audit log.</p>
+<p><code>decision_id</code> names the decision that allowed the action, so the result record
+joins it by id as well as by <code>action_id</code>.</p>
 
 
     </div>
@@ -8880,7 +9052,9 @@ same tools and carry the same limits.</p>
 
         <p>One action an agent is about to take: a tool name plus its arguments.</p>
 <p><code>approved</code> is set by a human or an approval hook. <code>context</code> carries anything an
-axiom may need (the user's request, the step number, the environment).</p>
+axiom may need (the user's request, the step number, the environment). <code>boundary</code>
+names the trust boundary the action crosses (<code>local</code>, <code>mcp</code>, <code>subagent</code> or
+<code>a2a</code>). <code>origin</code> is filled in by the gate when left <code>None</code>.</p>
 
 
 
@@ -9079,6 +9253,30 @@ applied (false in shadow mode). <code>allowed</code> says whether the action may
 
 
 
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="aeon.axioms.Decision.chain_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">chain_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#aeon.axioms.Decision.chain_id" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">chain_id</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The decision id at the root of this action's delegation chain.</p>
+
+    </div>
+
+</div>
+
 
 
 
@@ -9090,12 +9288,20 @@ applied (false in shadow mode). <code>allowed</code> says whether the action may
 
 
 <a href="#aeon.axioms.Decision.to_record" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_record</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">include_args</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_record</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">include_args</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">include_origin</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">include_principal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>The audit form. Arguments are digested unless <code>include_args</code> is set.</p>
+<p><code>include_origin</code> adds the delegation fields the audit log records (boundary,
+originator, principal, parent decision, chain id, chain, depth, scope digest).
+The principal is a sha256 digest unless <code>include_principal</code> is set.</p>
 
 
     </div>
@@ -9130,6 +9336,56 @@ applied (false in shadow mode). <code>allowed</code> says whether the action may
 
 
         <p>One axiom's objection, as recorded in a decision.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="aeon.axioms.Hop" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Hop</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aeon.axioms.Hop" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One step of a delegation chain: the decision that let <code>agent</code> call <code>tool</code>.</p>
 
 
 
@@ -9247,6 +9503,209 @@ the action and moves the agent to its Safe State.</p>
 
 
 
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="aeon.axioms.Origin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Origin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aeon.axioms.Origin" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Where an action comes from: the root agent and the decisions that led to it.</p>
+<p>The gate fills it in when an action arrives without one, from the action that is
+running in the current context (see :func:<code>aeon.axioms.enforce</code>).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>originator</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The agent at the root of the chain.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>chain</code>
+            </td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Hop
+
+
+  
+      dataclass
+   (aeon.axioms._types.Hop)" href="#aeon.axioms.Hop">Hop</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The hops from the originator to the agent that called this one, oldest
+first. At most the last 16 are kept; <code>depth</code> counts them all.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>chain_id</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The decision id at the root of the chain. <code>None</code> for a root action:
+its own decision id is the chain id.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>principal</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who asked for the run (a user or a session), if the caller says so.
+Recorded as a sha256 digest unless the gate sets <code>include_principal</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>depth</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How many hops lead to this action. Defaults to <code>len(chain)</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="aeon.axioms.Origin.parent_decision_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">parent_decision_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#aeon.axioms.Origin.parent_decision_id" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">parent_decision_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The decision that opened this level, or <code>None</code> at the root.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="aeon.axioms.Origin.truncated" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">truncated</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#aeon.axioms.Origin.truncated" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">truncated</span><span class="p">:</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Whether older hops were dropped from <code>chain</code>.</p>
+
+    </div>
+
+</div>
 
 
 
@@ -9554,6 +10013,30 @@ tool names. The function is registered and returned unchanged, so it stays testa
     <div class="doc doc-contents ">
 
         <p>Replace the process-wide gate (<code>None</code> rebuilds it from config on next use).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.axioms.propagate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">propagate</span>
+
+
+<a href="#aeon.axioms.propagate" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">propagate</span><span class="p">(</span><span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">R</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">R</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Carry the current delegation chain and scopes into <code>fn</code> wherever it runs.</p>
+<p>Use it when a tool hands work to a thread the context does not reach:
+<code>pool.submit(propagate(work))</code>, <code>loop.run_in_executor(None, propagate(work))</code> or
+<code>threading.Thread(target=propagate(work))</code>. Each call runs in a fresh copy of the
+context captured here, so calls can run at the same time.</p>
 
 
     </div>
@@ -12292,6 +12775,138 @@ check fails.</p>
             </td>
             <td>
                   <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.audit.trace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">trace</span>
+
+
+<a href="#aeon.audit.trace" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">trace</span><span class="p">(</span>
+    <span class="n">records</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">ref</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The path from the root of the chain to the decision <code>ref</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>records</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Audit records, in log order (as :func:<code>aeon.audit.read</code> yields them).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ref</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A decision id, or an action id (its last decision is used).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>None</code> if no decision matches <code>ref</code>. Otherwise a dict with <code>chain_id</code>,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>steps</code> (root first; a step not found in the records has <code>in_log</code> false and</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>only <code>decision_id</code>, <code>agent</code> and <code>tool</code>), <code>missing</code> (decision ids not</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>found) and <code>complete</code>. A record written before the chain fields existed is</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>treated as a root.</p>
+              </div>
             </td>
           </tr>
       </tbody>

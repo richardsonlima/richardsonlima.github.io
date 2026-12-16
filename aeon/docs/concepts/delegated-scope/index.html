@@ -740,6 +740,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-the-audit-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the audit log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2509,6 +2520,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-the-audit-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the audit log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2612,6 +2634,8 @@
     <span class="n">member</span><span class="o">.</span><span class="n">continue_run</span><span class="p">(</span><span class="n">paused_run</span><span class="p">)</span>
 </code></pre></div>
 <p>Without the block the resumed call is limited only by the member's own gate. The scope ignores approval, so an approved call outside the scope is still blocked.</p>
+<h2 id="in-the-audit-log">In the audit log<a class="headerlink" href="#in-the-audit-log" title="Permanent link">&para;</a></h2>
+<p>A delegation shows up in the log. Decisions a member takes inside a scope are recorded with <code>boundary: "subagent"</code> and a <code>scope_sha256</code> digest of the open scopes, and a <code>Team</code> writes <code>delegation.start</code> and <code>delegation.end</code> records around each member run. Each decision names its parent, so <code>aeon audit chain</code> rebuilds the path from a member's call back to the coordinator's decision. See <a href="../audit-chain/#delegation-chain">Delegation chain</a>.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <p>The scope lives in the process and in the context that opened it. <a href="../../known-limits/">Known limits</a> lists what it does not cover: calls that cross HTTP or MCP, threads a tool starts itself, a <code>SHADOW</code> gate that only records, the Safe State a BLOCK causes, and how a <code>Workflow</code> step sees it.</p>
 

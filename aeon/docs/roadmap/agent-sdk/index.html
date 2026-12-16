@@ -2925,13 +2925,13 @@
 </tr>
 <tr>
 <td>Audit log v2: agent, originator, delegation chain, boundary type</td>
-<td><strong>planned</strong> (0.8.0)</td>
-<td>schema confirmed before code</td>
+<td><strong>next</strong> (0.8.0), in main</td>
+<td>slice 2 of log v2: <code>boundary</code>, <code>originator</code>, <code>parent_decision_id</code>, <code>chain_id</code>, <code>chain</code>, <code>depth</code>, <code>scope_sha256</code> in every decision record, <code>delegation.start</code> and <code>delegation.end</code> from <code>Team</code>; <code>remote</code> stays null until MCP and A2A are recorded; <a href="../../concepts/audit-chain/#delegation-chain">Audit chain</a></td>
 </tr>
 <tr>
 <td><code>aeon audit</code> command that rebuilds a delegation chain from an event</td>
-<td><strong>planned</strong> (0.8.0)</td>
-<td></td>
+<td><strong>next</strong> (0.8.0), in main</td>
+<td><code>aeon audit chain &lt;decision_id&gt;</code></td>
 </tr>
 <tr>
 <td>Delegated scope that can only keep or narrow, BLOCK outside it</td>

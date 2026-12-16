@@ -791,6 +791,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delegation-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegation chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifying" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2509,6 +2520,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#delegation-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegation chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifying" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2617,6 +2639,91 @@
 </code></pre></div>
 <p><code>mac</code> is an HMAC-SHA256, under the audit key, of a fixed label, <code>kid</code> and <code>hash</code>. Because <code>hash</code> covers <code>prev</code>, the MAC of one record also covers every record before it. A log without a key or an anchor writes the same records as before, with no <code>v</code>. A log that already has version 2 records stays version 2 when it is reopened without its key.</p>
 <p>By default only a digest of the arguments (<code>args_sha256</code>) and the argument names are recorded. Set <code>include_args = true</code> to record raw arguments, and think about what that puts on disk.</p>
+<h2 id="delegation-chain">Delegation chain<a class="headerlink" href="#delegation-chain" title="Permanent link">&para;</a></h2>
+<p>Every <code>decision</code> record also says where the action came from. The fields are written by the gate, not by the agent:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boundary</code></td>
+<td><code>local</code>, <code>mcp</code>, <code>subagent</code> or <code>a2a</code>. An action decided inside a <a href="../delegated-scope/">delegated scope</a> and not marked otherwise is recorded as <code>subagent</code>. Today the code sets <code>local</code> and <code>subagent</code>; <code>mcp</code> and <code>a2a</code> are accepted values that nothing sets yet.</td>
+</tr>
+<tr>
+<td><code>originator</code></td>
+<td>The agent at the root of the chain.</td>
+</tr>
+<tr>
+<td><code>principal</code></td>
+<td>Who asked for the run, if the caller set <code>Origin(principal=...)</code>. Recorded as <code>sha256:&lt;digest&gt;</code> unless the gate was built with <code>Gate(include_principal=True)</code>; <code>null</code> when none was set.</td>
+</tr>
+<tr>
+<td><code>parent_decision_id</code></td>
+<td>The decision that opened this level, <code>null</code> at the root.</td>
+</tr>
+<tr>
+<td><code>chain_id</code></td>
+<td>The decision id at the root of the chain. A root decision carries its own id.</td>
+</tr>
+<tr>
+<td><code>chain</code></td>
+<td>The hops from the root, oldest first, each <code>{agent, decision_id, tool}</code>. At most 16 are kept.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>How many hops lead here, counting the ones dropped from <code>chain</code>.</td>
+</tr>
+<tr>
+<td><code>truncated</code></td>
+<td><code>true</code> only when hops were dropped from <code>chain</code>.</td>
+</tr>
+<tr>
+<td><code>scope_sha256</code></td>
+<td>Digest of the delegated scopes open at the decision, <code>null</code> outside one.</td>
+</tr>
+<tr>
+<td><code>remote</code></td>
+<td>Always <code>null</code>. Reserved for MCP and A2A.</td>
+</tr>
+</tbody>
+</table>
+<p>The chain is built from the context: while a tool runs after an allowed decision (through <code>enforce</code>, a <code>ToolBox</code> or an agent loop), any action decided inside it, by any gate, points to that decision. Two gates that decide the same agent and tool in a row add no hop. A blocked action never becomes a parent, because its tool does not run.</p>
+<p>A <code>result</code> record carries the <code>decision_id</code> it belongs to. A <code>Team</code> also writes <code>delegation.start</code> and <code>delegation.end</code> records through its gate, with <code>agent</code>, <code>by</code>, <code>parent_decision_id</code> and <code>chain_id</code>; the end record adds <code>status</code>, which is <code>error</code> when the member raised.</p>
+<p>A fragment of a decision two levels down (a coordinator <code>boss</code> delegated to <code>m</code>, which called <code>file_it</code>, which called <code>stamp</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clerk"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stamp"</span><span class="p">,</span><span class="w"> </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GO"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subagent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"originator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boss"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"parent_decision_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b01250beca8a4f91bc8c10654babc69f"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"chain_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e9525a0d870f41f1975e69510c6127af"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"chain"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boss"</span><span class="p">,</span><span class="w"> </span><span class="nt">"decision_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e9525a0d870f41f1975e69510c6127af"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"delegate_to_m"</span><span class="p">},</span>
+<span class="w">           </span><span class="p">{</span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"m"</span><span class="p">,</span><span class="w"> </span><span class="nt">"decision_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b01250beca8a4f91bc8c10654babc69f"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file_it"</span><span class="p">}],</span>
+<span class="w"> </span><span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"scope_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"844e7620..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"remote"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+</code></pre></div>
+<p>Rebuild the path from any decision to its root with <code>aeon audit chain</code>, which takes a decision id or an action id:</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>chain<span class="w"> </span>e0309241d5d24fd1a252262699a245c2<span class="w"> </span>--file<span class="w"> </span>audit.jsonl<span class="w">   </span><span class="c1"># add --json for scripts</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>chain e9525a0d870f41f1975e69510c6127af (3 step(s), complete)
+       0 GO    boss/delegate_to_m  allowed [local]  e9525a0d870f41f1975e69510c6127af
+       2 GO      m/file_it  allowed [subagent]  b01250beca8a4f91bc8c10654babc69f
+       3 GO        clerk/stamp  allowed [subagent]  e0309241d5d24fd1a252262699a245c2
+</code></pre></div>
+<p>If a link is not in the log (another file, a gap), the command falls back to the hops the record carries and says so. Here the <code>file_it</code> record was removed:</p>
+<div class="highlight"><pre><span></span><code>chain e9525a0d870f41f1975e69510c6127af (3 step(s), incomplete)
+       0 GO    boss/delegate_to_m  allowed [local]  e9525a0d870f41f1975e69510c6127af
+       - ?       m/file_it  not in this log  b01250beca8a4f91bc8c10654babc69f
+       3 GO        clerk/stamp  allowed [subagent]  e0309241d5d24fd1a252262699a245c2
+warning: decision b01250beca8a4f91bc8c10654babc69f is not in this log
+</code></pre></div>
+<p>In Python, <code>aeon.audit.trace(records, ref)</code> returns the same path as a dict (<code>None</code> if no decision matches). Records written before these fields existed are read as roots.</p>
+<p>The chain follows the context. A thread, an executor pool or a framework that does not copy the context records the action as a root. Wrap the callable with <code>aeon.axioms.propagate</code> to carry the chain and the scopes over:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.axioms</span><span class="w"> </span><span class="kn">import</span> <span class="n">propagate</span>
+
+<span class="n">pool</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">propagate</span><span class="p">(</span><span class="n">work</span><span class="p">))</span>
+<span class="n">loop</span><span class="o">.</span><span class="n">run_in_executor</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">propagate</span><span class="p">(</span><span class="n">work</span><span class="p">))</span>
+</code></pre></div>
+<p>The chain and parent ids are written by the process that decides, so they are as trustworthy as the rest of the record. See <a href="../../known-limits/">Known limits</a> 32 to 36 for what they do not cover.</p>
 <h2 id="verifying">Verifying<a class="headerlink" href="#verifying" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w">                       </span><span class="c1"># exits 1 and names the first broken link</span>
 aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--file<span class="w"> </span>path.jsonl

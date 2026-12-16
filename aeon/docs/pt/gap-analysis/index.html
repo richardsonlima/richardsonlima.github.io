@@ -2816,13 +2816,13 @@
 <tr>
 <td>Identidade e cadeia de delegação no log</td>
 <td>Em parte: cada decisão registra <code>agent</code>, <code>verdict</code>, os achados com o <code>axiom</code> e o hash <code>prev</code> do registro</td>
-<td>Sem originador, sem cadeia de delegação, sem tipo de fronteira, sem versão de esquema</td>
+<td>Sem originador, sem cadeia de delegação, sem tipo de fronteira, sem versão de esquema. <em>Atualização 2026-12-16: os campos de delegação estão no Unreleased (<code>main</code>), veja <a href="../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a>; a versão de esquema não.</em></td>
 <td>0.8.0</td>
 </tr>
 <tr>
 <td>Reconstruir uma cadeia de delegação pela CLI</td>
 <td>Nenhum</td>
-<td><code>aeon audit</code> tem apenas <code>verify</code>, <code>tail</code> e <code>export</code></td>
+<td><code>aeon audit</code> tem apenas <code>verify</code>, <code>tail</code> e <code>export</code>. <em>Atualização 2026-12-16: <code>aeon audit chain</code> está no Unreleased (<code>main</code>).</em></td>
 <td>0.8.0</td>
 </tr>
 <tr>
@@ -2873,7 +2873,7 @@
 <p><code>src/aeon/agents/team.py</code> transforma cada membro em uma ferramenta do coordenador, então uma delegação é uma chamada de ferramenta que o gate do coordenador decide e o log de auditoria registra. Um axioma pode negar uma delegação, e o kill-switch para o time.</p>
 <p>O que falta:</p>
 <ul>
-<li><strong>Vínculo.</strong> Quando um membro roda, as chamadas de ferramenta dele são decididas como ações do nome de agente do membro. Nada nesses registros diz que aconteceram dentro de uma delegação, nem qual decisão do coordenador a iniciou.</li>
+<li><strong>Vínculo.</strong> Quando um membro roda, as chamadas de ferramenta dele são decididas como ações do nome de agente do membro. Nada nesses registros diz que aconteceram dentro de uma delegação, nem qual decisão do coordenador a iniciou. <em>Atualização 2026-12-16: isso agora é registrado no Unreleased (<code>main</code>); veja <a href="../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a>.</em></li>
 <li><strong>Escopo.</strong> Não há objeto que diga o que um membro pode fazer, e portanto nenhuma regra de que uma delegação só pode manter ou estreitar esse escopo. O teste de aceitação: um membro que tenta uma ação fora do escopo delegado recebe BLOCK, mesmo que a baseline dele classifique a ação como normal.</li>
 <li><strong>Profundidade.</strong> Um membro pode ter uma ferramenta que roda outro time. Não há contagem de profundidade nem limite.</li>
 </ul>

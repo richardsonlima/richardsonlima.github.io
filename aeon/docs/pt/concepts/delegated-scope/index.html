@@ -742,6 +742,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#no-log-de-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No log de auditoria
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limites" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2511,6 +2522,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#no-log-de-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No log de auditoria
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limites" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2614,6 +2636,8 @@
     <span class="n">member</span><span class="o">.</span><span class="n">continue_run</span><span class="p">(</span><span class="n">paused_run</span><span class="p">)</span>
 </code></pre></div>
 <p>Sem o bloco, a chamada retomada é limitada só pelo gate do próprio membro. O escopo ignora aprovação, então uma chamada aprovada fora do escopo continua bloqueada.</p>
+<h2 id="no-log-de-auditoria">No log de auditoria<a class="headerlink" href="#no-log-de-auditoria" title="Permanent link">&para;</a></h2>
+<p>Uma delegação aparece no log. As decisões de um membro dentro de um escopo são registradas com <code>boundary: "subagent"</code> e um digest <code>scope_sha256</code> dos escopos abertos, e um <code>Team</code> grava registros <code>delegation.start</code> e <code>delegation.end</code> em volta de cada execução de membro. Cada decisão nomeia o pai, então <code>aeon audit chain</code> reconstrói o caminho da chamada de um membro até a decisão do coordenador. Veja <a href="../audit-chain/#cadeia-de-delegacao">Cadeia de delegação</a>.</p>
 <h2 id="limites">Limites<a class="headerlink" href="#limites" title="Permanent link">&para;</a></h2>
 <p>O escopo vive no processo e no contexto que o abriu. Os <a href="../../known-limits/">limites conhecidos</a> listam o que ele não cobre: chamadas que atravessam HTTP ou MCP, threads que uma ferramenta cria, um gate em <code>SHADOW</code> que só registra, o Safe State que um BLOCK causa e como um passo de <code>Workflow</code> o enxerga.</p>
 
