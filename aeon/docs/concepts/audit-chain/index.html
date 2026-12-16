@@ -2651,7 +2651,7 @@
 <tbody>
 <tr>
 <td><code>boundary</code></td>
-<td><code>local</code>, <code>mcp</code>, <code>subagent</code> or <code>a2a</code>. An action decided inside a <a href="../delegated-scope/">delegated scope</a> and not marked otherwise is recorded as <code>subagent</code>. Today the code sets <code>local</code> and <code>subagent</code>; <code>mcp</code> and <code>a2a</code> are accepted values that nothing sets yet.</td>
+<td><code>local</code>, <code>mcp</code>, <code>subagent</code> or <code>a2a</code>. An action decided inside a <a href="../delegated-scope/">delegated scope</a> and not marked otherwise is recorded as <code>subagent</code>. The code sets <code>local</code> and <code>subagent</code>; <code>mcp</code> and <code>a2a</code> come only from a remote caller that declares them.</td>
 </tr>
 <tr>
 <td><code>originator</code></td>
@@ -2686,12 +2686,17 @@
 <td>Digest of the delegated scopes open at the decision, <code>null</code> outside one.</td>
 </tr>
 <tr>
+<td><code>chain_declared</code></td>
+<td><code>true</code> only when a remote caller sent the chain (see below). It is not checked.</td>
+</tr>
+<tr>
 <td><code>remote</code></td>
 <td>Always <code>null</code>. Reserved for MCP and A2A.</td>
 </tr>
 </tbody>
 </table>
 <p>The chain is built from the context: while a tool runs after an allowed decision (through <code>enforce</code>, a <code>ToolBox</code> or an agent loop), any action decided inside it, by any gate, points to that decision. Two gates that decide the same agent and tool in a row add no hop. A blocked action never becomes a parent, because its tool does not run.</p>
+<p>A remote caller can declare a chain of its own: <code>POST /v1/actions/evaluate</code> and the MCP tool <code>aeon_check_action</code> take <code>boundary</code> and <code>origin</code> (see <a href="../../guides/runtime/#declare-a-delegation-chain">Runtime</a>). The record then carries those values and <code>chain_declared: true</code>, and so do the actions decided later in the same process under that decision. The gate records the chain as sent and never checks it: the caller can lie, and an unchecked <code>decision_id</code> can point at a decision that never happened.</p>
 <p>A <code>result</code> record carries the <code>decision_id</code> it belongs to. A <code>Team</code> also writes <code>delegation.start</code> and <code>delegation.end</code> records through its gate, with <code>agent</code>, <code>by</code>, <code>parent_decision_id</code> and <code>chain_id</code>; the end record adds <code>status</code>, which is <code>error</code> when the member raised.</p>
 <p>A fragment of a decision two levels down (a coordinator <code>boss</code> delegated to <code>m</code>, which called <code>file_it</code>, which called <code>stamp</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clerk"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stamp"</span><span class="p">,</span><span class="w"> </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GO"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subagent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"originator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boss"</span><span class="p">,</span>
@@ -2741,6 +2746,7 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span>
 <span class="n">key_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/etc/aeon/audit.key"</span><span class="w">   </span><span class="c1"># or AEON_AUDIT_KEY_FILE</span>
 <span class="n">require_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1"># refuse to start without the key</span>
+<span class="n">protect_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1"># block tool calls that name the key file</span>
 </code></pre></div>
 <p>In code: <code>AuditLog(path, key=load_key(path_to_key))</code>. With a key:</p>
 <ul>
@@ -2749,6 +2755,8 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <li>if a log that was sealed with a key is reopened without one, the log writes an <code>audit.key_missing</code> record and logs an error. Strict verification fails at that record, so the period without the key shows up.</li>
 </ul>
 <p>The MAC is computed on the writer thread, off the decision path.</p>
+<p>To keep a tool call from naming the key file, add <code>protect_key = true</code> to <code>[aeon.audit]</code> (default <code>false</code>, needs <code>key_file</code>; without it the config is rejected). The gate built from the config then gets the rule <code>protect_audit_key</code> (<code>protect_paths</code>, level <code>BLOCK</code>), which blocks any action whose string arguments resolve to the key file or contain its name, such as <code>cat .aeon/audit.key</code> in a shell command. Approval does not lift it, and it works even when the audit log is off. It is syntactic: a tool that builds the path itself, or a command that spells the name another way, is not caught, and code in the agent's process can still read the file (<a href="../../known-limits/">known limit 37</a>).</p>
+<p><code>aeon doctor</code> warns when the key file can be read by group or others (POSIX) and suggests <code>chmod 600 &lt;path&gt;</code>. If <code>aeon audit keygen</code> cannot write the key, it removes the file, so no empty key is left behind.</p>
 <h2 id="anchors">Anchors<a class="headerlink" href="#anchors" title="Permanent link">&para;</a></h2>
 <p>An anchor is a checkpoint <code>{log_id, seq, head, ts}</code>, with <code>kid</code> and <code>mac</code> when a key is given. Keep it where the log's writer cannot reach it: another system, write-once storage, a repository, paper.</p>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>anchor<span class="w"> </span>-o<span class="w"> </span>anchors.jsonl<span class="w">              </span><span class="c1"># verify the chain, print a checkpoint, append it to a file</span>

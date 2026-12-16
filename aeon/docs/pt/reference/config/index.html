@@ -2558,6 +2558,9 @@
 <span class="k">[aeon.audit]</span>
 <span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span><span class="w">       </span><span class="c1"># ou "sqlite:.aeon/audit.db", "memory" ou "off"</span>
 <span class="n">fsync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                    </span><span class="c1"># true torna cada lote durável antes de a escrita continuar</span>
+<span class="c1"># key_file = "/etc/aeon/audit.key"   # sela os registros com uma chave HMAC (AEON_AUDIT_KEY_FILE)</span>
+<span class="c1"># require_key = true             # recusa iniciar sem a chave</span>
+<span class="c1"># protect_key = true             # bloqueia chamadas de ferramenta que citam o arquivo da chave; exige key_file</span>
 
 <span class="k">[aeon.budget]</span><span class="w">                    </span><span class="c1"># toda chave de Budget, veja abaixo</span>
 <span class="n">baseline_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span>

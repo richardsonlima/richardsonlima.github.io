@@ -2653,7 +2653,7 @@
 <tbody>
 <tr>
 <td><code>boundary</code></td>
-<td><code>local</code>, <code>mcp</code>, <code>subagent</code> ou <code>a2a</code>. Uma ação decidida dentro de um <a href="../delegated-scope/">escopo delegado</a> e não marcada de outra forma é registrada como <code>subagent</code>. Hoje o código usa <code>local</code> e <code>subagent</code>; <code>mcp</code> e <code>a2a</code> são valores aceitos que nada define ainda.</td>
+<td><code>local</code>, <code>mcp</code>, <code>subagent</code> ou <code>a2a</code>. Uma ação decidida dentro de um <a href="../delegated-scope/">escopo delegado</a> e não marcada de outra forma é registrada como <code>subagent</code>. O código usa <code>local</code> e <code>subagent</code>; <code>mcp</code> e <code>a2a</code> só vêm de quem chama de fora e os declara.</td>
 </tr>
 <tr>
 <td><code>originator</code></td>
@@ -2688,12 +2688,17 @@
 <td>Digest dos escopos delegados abertos na decisão, <code>null</code> fora de um.</td>
 </tr>
 <tr>
+<td><code>chain_declared</code></td>
+<td><code>true</code> só quando quem chama de fora enviou a cadeia (veja abaixo). Ela não é conferida.</td>
+</tr>
+<tr>
 <td><code>remote</code></td>
 <td>Sempre <code>null</code>. Reservado para MCP e A2A.</td>
 </tr>
 </tbody>
 </table>
 <p>A cadeia vem do contexto: enquanto uma ferramenta roda depois de uma decisão permitida (por <code>enforce</code>, um <code>ToolBox</code> ou o loop do agente), toda ação decidida dentro dela, por qualquer gate, aponta para essa decisão. Dois gates que decidem o mesmo agente e a mesma ferramenta em sequência não somam um salto. Uma ação bloqueada nunca vira pai, porque a ferramenta dela não roda.</p>
+<p>Quem chama de fora pode declarar uma cadeia própria: <code>POST /v1/actions/evaluate</code> e a ferramenta MCP <code>aeon_check_action</code> aceitam <code>boundary</code> e <code>origin</code> (veja <a href="../../guides/runtime/#declarar-uma-cadeia-de-delegacao">Runtime</a>). O registro então leva esses valores e <code>chain_declared: true</code>, e também as ações decididas depois, no mesmo processo, sob essa decisão. O gate registra a cadeia como foi enviada e nunca a confere: quem chama pode mentir, e um <code>decision_id</code> não conferido pode apontar para uma decisão que nunca existiu.</p>
 <p>Um registro <code>result</code> leva o <code>decision_id</code> a que pertence. Um <code>Team</code> também grava registros <code>delegation.start</code> e <code>delegation.end</code> pelo seu gate, com <code>agent</code>, <code>by</code>, <code>parent_decision_id</code> e <code>chain_id</code>; o de fim soma <code>status</code>, que é <code>error</code> quando o membro levantou uma exceção.</p>
 <p>Um trecho de uma decisão dois níveis abaixo (um coordenador <code>boss</code> delegou a <code>m</code>, que chamou <code>file_it</code>, que chamou <code>stamp</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clerk"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stamp"</span><span class="p">,</span><span class="w"> </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GO"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subagent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"originator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boss"</span><span class="p">,</span>
@@ -2743,6 +2748,7 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span>
 <span class="n">key_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/etc/aeon/audit.key"</span><span class="w">   </span><span class="c1"># ou AEON_AUDIT_KEY_FILE</span>
 <span class="n">require_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1"># recusa iniciar sem a chave</span>
+<span class="n">protect_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                 </span><span class="c1"># bloqueia chamadas de ferramenta que citam o arquivo da chave</span>
 </code></pre></div>
 <p>No código: <code>AuditLog(caminho, key=load_key(caminho_da_chave))</code>. Com chave:</p>
 <ul>
@@ -2751,6 +2757,8 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <li>se um log selado com chave é reaberto sem ela, o log grava um registro <code>audit.key_missing</code> e registra um erro. A verificação estrita falha nesse registro, então o período sem chave aparece.</li>
 </ul>
 <p>O MAC é calculado na thread de escrita, fora do caminho de decisão.</p>
+<p>Para impedir que uma chamada de ferramenta cite o arquivo da chave, acrescente <code>protect_key = true</code> em <code>[aeon.audit]</code> (padrão <code>false</code>, exige <code>key_file</code>; sem ele a configuração é rejeitada). O gate montado a partir da configuração ganha então a regra <code>protect_audit_key</code> (<code>protect_paths</code>, nível <code>BLOCK</code>), que bloqueia toda ação cujos argumentos de texto resolvem para o arquivo da chave ou contêm o nome dele, como <code>cat .aeon/audit.key</code> num comando de shell. A aprovação não a levanta, e ela funciona mesmo com o log de auditoria desligado. É sintática: uma ferramenta que monta o caminho por conta própria, ou um comando que escreve o nome de outro jeito, não é pega, e código no processo do agente ainda pode ler o arquivo (<a href="../../known-limits/">limite conhecido 37</a>).</p>
+<p>O <code>aeon doctor</code> avisa quando o arquivo da chave pode ser lido pelo grupo ou por outros usuários (POSIX) e sugere <code>chmod 600 &lt;caminho&gt;</code>. Se o <code>aeon audit keygen</code> não consegue gravar a chave, ele remove o arquivo, então nenhuma chave vazia fica para trás.</p>
 <h2 id="ancoras">Âncoras<a class="headerlink" href="#ancoras" title="Permanent link">&para;</a></h2>
 <p>Uma âncora é um ponto de controle <code>{log_id, seq, head, ts}</code>, com <code>kid</code> e <code>mac</code> quando há chave. Guarde-a onde quem escreve o log não alcance: outro sistema, armazenamento que só aceita escrita uma vez, um repositório, papel.</p>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>anchor<span class="w"> </span>-o<span class="w"> </span>anchors.jsonl<span class="w">              </span><span class="c1"># verifica a cadeia, imprime um ponto de controle e o acrescenta ao arquivo</span>

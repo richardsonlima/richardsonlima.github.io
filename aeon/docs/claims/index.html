@@ -2396,7 +2396,7 @@
 <li><code>measured</code>: implemented, and a committed benchmark result satisfies the claim</li>
 </ul>
 <p>A claim whose measurement misses its target stays <code>implemented</code> and carries a note saying so. Measured values come from the committed results of one machine, see <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 14 | <code>measured</code>: 7</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 19 | <code>measured</code>: 7</p>
 <table>
 <thead>
 <tr>
@@ -2465,6 +2465,20 @@
 <td>2026-12-09</td>
 </tr>
 <tr>
+<td><strong>audit-delegation-chain</strong><br>Every decision record names the decision that led to it and its root; <code>aeon audit chain</code> rebuilds the path from any decision to its root, and reports links that are not in the log.</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_delegation_chain.py::test_two_levels_of_delegation_trace_back_to_the_root</code><br><code>tests/test_delegation_chain.py::test_a_team_records_the_chain_and_the_delegation_events</code><br><code>tests/test_delegation_chain.py::test_trace_falls_back_to_the_hops_when_a_link_is_missing</code><br><code>tests/test_delegation_chain.py::test_threads_lose_the_chain_unless_propagated</code><br><code>docs/concepts/audit-chain.md</code></td>
+<td></td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td><strong>audit-key-protected-from-tools</strong><br>With <code>protect_key = true</code>, a tool call whose arguments name the audit key file is blocked, approved or not.</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_declared_chain.py::test_protect_key_in_config_guards_the_key_file</code><br><code>tests/test_declared_chain.py::test_protect_paths_blocks_any_argument_that_names_the_file</code><br><code>docs/concepts/audit-chain.md</code></td>
+<td></td>
+<td>2026-12-16</td>
+</tr>
+<tr>
 <td><strong>audit-mac</strong><br>With an audit key, <code>aeon audit verify --key-file</code> detects a chain rebuilt without the key, stripped MACs, a downgrade to version 1 records and a record sealed with a retired key.</td>
 <td><code>implemented</code></td>
 <td><code>tests/test_audit_mac.py::test_chain_rebuilt_with_another_key_is_detected</code><br><code>tests/test_audit_mac.py::test_chain_rebuilt_reusing_the_kid_is_detected</code><br><code>tests/test_audit_mac.py::test_stripped_macs_are_detected</code><br><code>tests/test_audit_mac.py::test_downgrade_to_version_1_is_detected_without_the_key</code><br><code>tests/test_audit_mac.py::test_retired_key_cannot_seal_records_after_the_rotation</code><br><code>tests/test_audit_mac.py::test_property_any_change_to_a_keyed_chain_is_detected</code><br><code>docs/concepts/audit-chain.md</code><br><code>docs/known-limits.md</code></td>
@@ -2498,6 +2512,20 @@
 <td><code>tests/test_chaos.py::test_blast_radius_rules</code><br><code>tests/test_cli.py::test_chaos_run_guards</code></td>
 <td></td>
 <td>2026-11-27</td>
+</tr>
+<tr>
+<td><strong>delegated-scope-narrows</strong><br>A delegated scope can only keep or narrow what its delegator may do: narrowing is the intersection, an action is allowed only when every level of the stack allows it, a deny at any level blocks whatever the approval, and going past max_depth or max_calls is a BLOCK (property tests and a stack state machine, 60 generated cases each).</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_delegated_scope.py::test_p1_narrow_is_the_intersection</code><br><code>tests/test_delegated_scope.py::test_p2_narrow_never_widens</code><br><code>tests/test_delegated_scope.py::test_p3_a_level_never_lowers_the_verdict</code><br><code>tests/test_delegated_scope.py::test_allowed_in_enforce_implies_allowed_without_the_extra_level</code><br><code>tests/test_delegated_scope.py::test_p4_a_deny_at_any_level_blocks_whatever_the_approval</code><br><code>tests/test_delegated_scope.py::test_p5_beyond_max_depth_everything_is_blocked</code><br><code>tests/test_delegated_scope.py::test_p6_decisions_never_exceed_max_calls_at_any_level</code><br><code>tests/test_delegated_scope.py::test_p7_is_within_is_a_partial_order</code><br><code>tests/test_delegated_scope.py::test_stack_state_machine_agrees_with_the_model</code><br><code>docs/concepts/delegated-scope.md</code></td>
+<td></td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td><strong>delegated-scope-reaches-members</strong><br>A team member with its own enforcing gate is blocked outside the scope given to it, with the axiom name scope and the tool not run, while the team's own gate is in shadow (sync and async); approving a delegation does not approve what the member does.</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_team_workflow.py::test_scope_blocks_a_member_with_its_own_enforcing_gate_under_a_shadow_team</code><br><code>tests/test_team_workflow.py::test_approving_a_delegation_does_not_approve_what_the_member_does</code><br><code>tests/test_team_workflow.py::test_a_team_without_a_scope_records_exactly_what_it_did_before</code><br><code>docs/concepts/delegated-scope.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-14</td>
 </tr>
 <tr>
 <td><strong>fail-closed</strong><br>If an axiom or the gate itself raises, the action is blocked in enforce mode and allowed but logged in shadow mode.</td>
@@ -2554,6 +2582,13 @@
 <td><code>tests/test_gate.py::test_new_gate_defaults_to_shadow</code><br><code>tests/test_gate.py::test_shadow_never_enforces</code><br><code>tests/test_cli.py::test_init_is_shadow_and_does_not_overwrite</code></td>
 <td></td>
 <td>2026-11-27</td>
+</tr>
+<tr>
+<td><strong>team-kill-switch-reaches-members</strong><br>The kill-switch of a team's gate stops the tool calls of its members, whatever gate the members use.</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_team_workflow.py::test_team_kill_switch_reaches_members_whatever_gate_they_use</code><br><code>tests/test_team_workflow.py::test_the_team_kill_switch_stops_a_member_whose_own_gate_is_in_shadow</code></td>
+<td></td>
+<td>2026-12-14</td>
 </tr>
 <tr>
 <td><strong>audit-signing</strong><br>Roadmap: signed audit records and an external anchor for the chain head. Not implemented.</td>

@@ -1255,6 +1255,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#declarar-uma-cadeia-de-delegacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declarar uma cadeia de delegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2500,6 +2511,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#declarar-uma-cadeia-de-delegacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declarar uma cadeia de delegação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2582,6 +2604,18 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"agent"</span><span class="p">:</span><span class="s2">"demo"</span><span class="p">,</span><span class="nt">"tool"</span><span class="p">:</span><span class="s2">"delete_file"</span><span class="p">,</span><span class="nt">"verdict"</span><span class="p">:</span><span class="s2">"BLOCK"</span><span class="p">,</span><span class="nt">"mode"</span><span class="p">:</span><span class="s2">"shadow"</span><span class="p">,</span><span class="nt">"allowed"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"enforced"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"safe_state"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"findings"</span><span class="p">:[{</span><span class="nt">"axiom"</span><span class="p">:</span><span class="s2">"no_destructive_tool_call"</span><span class="p">,</span><span class="nt">"level"</span><span class="p">:</span><span class="s2">"BLOCK"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"Destructive tools need explicit approval."</span><span class="p">}],</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}</span>
 </code></pre></div>
 <p>Em shadow o veredito é <code>BLOCK</code> e <code>allowed</code> continua <code>true</code>. Seu agente roda a ferramenta e depois informa como foi com <code>POST /v1/actions/result</code>, para a baseline ver. Em enforce o seu cliente precisa respeitar <code>allowed: false</code>. A lista completa está na <a href="../../reference/http-api/">referência da API HTTP</a>.</p>
+<h2 id="declarar-uma-cadeia-de-delegacao">Declarar uma cadeia de delegação<a class="headerlink" href="#declarar-uma-cadeia-de-delegacao" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Ainda não lançado: está na <code>main</code>, não no PyPI.</p>
+</blockquote>
+<p>Se quem chama é um subagente, ele pode dizer quem o enviou. <code>POST /v1/actions/evaluate</code> aceita mais dois campos opcionais: <code>boundary</code> (<code>local</code>, <code>mcp</code>, <code>subagent</code> ou <code>a2a</code>; padrão <code>local</code>) e <code>origin</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"send_email"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mailer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subagent"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"origin"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"originator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"planner"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"chain"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"planner"</span><span class="p">,</span><span class="w"> </span><span class="nt">"decision_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e9525a0d870f41f1975e69510c6127af"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"delegate_to_mailer"</span><span class="p">}],</span>
+<span class="w">            </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user-42"</span><span class="p">}}</span>
+</code></pre></div>
+<p><code>origin</code> é um objeto com <code>originator</code>, <code>chain</code> (uma lista de <code>{agent, decision_id, tool}</code>, no máximo 16 saltos), <code>chain_id</code>, <code>principal</code> e <code>depth</code>. Toda chave é opcional e toda string tem de 1 a 256 caracteres. Qualquer outra coisa, inclusive uma chave desconhecida ou um <code>boundary</code> desconhecido, recebe 422. Um <code>decision_id</code> de uma resposta anterior do evaluate serve como salto: liga as chamadas de um subagente à decisão que o iniciou.</p>
+<p>O registro da decisão no log de auditoria leva esses valores e <code>chain_declared: true</code>. O gate registra a cadeia como foi enviada e nunca a confere, então quem chama pode mentir; veja o <a href="../../known-limits/">limite conhecido 33</a>. A resposta mantém o formato. Quem chama sem <code>origin</code> é registrado como raiz. A ferramenta MCP <code>aeon_check_action</code> aceita os mesmos dois campos.</p>
 <h2 id="mcp">MCP<a class="headerlink" href="#mcp" title="Permanent link">&para;</a></h2>
 <p><code>aeon runtime mcp</code> serve o gate por MCP em stdio, com as ferramentas <code>aeon_check_action</code>, <code>aeon_status</code>, <code>aeon_audit_verify</code> e <code>aeon_run_campaign</code> (<a href="../../reference/mcp/">referência</a>). <code>aeon docs mcp</code> serve esta documentação a um agente de código.</p>
 <h2 id="painel-de-controle-ui">Painel de controle (UI)<a class="headerlink" href="#painel-de-controle-ui" title="Permanent link">&para;</a></h2>

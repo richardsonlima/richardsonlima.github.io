@@ -2512,8 +2512,8 @@
 <tbody>
 <tr>
 <td><code>aeon_check_action</code></td>
-<td><code>tool</code> (required), <code>args</code> (object), <code>agent</code>, <code>approved</code></td>
-<td>Asks the gate whether the action may run. Returns the decision record. <strong>The action is not executed.</strong></td>
+<td><code>tool</code> (required), <code>args</code> (object), <code>agent</code>, <code>approved</code>, <code>boundary</code> (<code>local</code>, <code>mcp</code>, <code>subagent</code> or <code>a2a</code>), <code>origin</code> (object)</td>
+<td>Asks the gate whether the action may run. Returns the decision record. <strong>The action is not executed.</strong> <code>boundary</code> and <code>origin</code> declare a delegation chain; it is recorded with <code>chain_declared: true</code> and never verified (see <a href="../../guides/runtime/#declare-a-delegation-chain">Runtime</a>).</td>
 </tr>
 <tr>
 <td><code>aeon_status</code></td>

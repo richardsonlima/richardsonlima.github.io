@@ -2556,6 +2556,9 @@
 <span class="k">[aeon.audit]</span>
 <span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span><span class="w">       </span><span class="c1"># or "sqlite:.aeon/audit.db", "memory", or "off"</span>
 <span class="n">fsync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                    </span><span class="c1"># true makes each batch durable before the writer continues</span>
+<span class="c1"># key_file = "/etc/aeon/audit.key"   # seals records with an HMAC key (AEON_AUDIT_KEY_FILE)</span>
+<span class="c1"># require_key = true             # refuse to start without the key</span>
+<span class="c1"># protect_key = true             # block tool calls that name the key file; needs key_file</span>
 
 <span class="k">[aeon.budget]</span><span class="w">                    </span><span class="c1"># every key of Budget, see below</span>
 <span class="n">baseline_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span>

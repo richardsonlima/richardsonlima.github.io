@@ -2586,6 +2586,7 @@
     <span class="n">allow_tools</span><span class="p">,</span>
     <span class="n">deny_arg_pattern</span><span class="p">,</span>
     <span class="n">deny_tools</span><span class="p">,</span>
+    <span class="n">protect_paths</span><span class="p">,</span>
     <span class="n">rate_limit</span><span class="p">,</span>
     <span class="n">require_approval</span><span class="p">,</span>
 <span class="p">)</span>
@@ -2594,9 +2595,11 @@
 <span class="n">only_these</span> <span class="o">=</span> <span class="n">allow_tools</span><span class="p">([</span><span class="s2">"read_file"</span><span class="p">,</span> <span class="s2">"search_docs"</span><span class="p">])</span>  <span class="c1"># BLOCK para qualquer outra ferramenta</span>
 <span class="n">no_secrets</span> <span class="o">=</span> <span class="n">deny_arg_pattern</span><span class="p">(</span><span class="sa">r</span><span class="s2">"AKIA[0-9A-Z]</span><span class="si">{16}</span><span class="s2">"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"BLOCK"</span><span class="p">)</span>  <span class="c1"># regex sobre args de texto</span>
 <span class="n">deploys</span> <span class="o">=</span> <span class="n">require_approval</span><span class="p">([</span><span class="s2">"deploy"</span><span class="p">])</span>  <span class="c1"># LIMIT sem aprovação</span>
+<span class="n">keep_out</span> <span class="o">=</span> <span class="n">protect_paths</span><span class="p">([</span><span class="s2">".aeon/audit.key"</span><span class="p">])</span>  <span class="c1"># BLOCK, a aprovação não levanta</span>
 <span class="n">slow_down</span> <span class="o">=</span> <span class="n">rate_limit</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="s2">"send_email"</span><span class="p">])</span>  <span class="c1"># LIMIT após 30 chamadas em 60 s</span>
 </code></pre></div>
 <p><code>rate_limit</code> usa tempo de relógio e conta decisões, então uma chamada negada também conta. É inadequado para um agente simulado rápido: as campanhas o deixam de fora de propósito.</p>
+<p><code>protect_paths</code> (ainda não lançada: está na <code>main</code>, não no PyPI) bloqueia toda ação cujos argumentos (strings, caminhos e bytes, também dentro de listas e mapeamentos, chaves incluídas, até quatro níveis) contêm o nome de um arquivo listado em qualquer caixa, ou são um caminho que resolve para o arquivo, seguindo links. Nomes com menos de 6 caracteres só casam como caminho. <code>cat .aeon/audit.key</code> num comando de shell casa. Uma ação com mais de 1024 strings para checar é bloqueada. A aprovação não a levanta. É sintática: uma ferramenta que monta o caminho por conta própria, ou um comando que escreve o nome de outro jeito, não é pega. <code>[aeon.audit] protect_key = true</code> a adiciona para a chave de auditoria.</p>
 <h2 id="carregar-de-um-arquivo">Carregar de um arquivo<a class="headerlink" href="#carregar-de-um-arquivo" title="Permanent link">&para;</a></h2>
 <p>Aponte <code>axioms = ["aeon_axioms.py"]</code> no <code>aeon.toml</code> para o arquivo. Confira antes de confiar:</p>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>axioms<span class="w"> </span>list<span class="w"> </span>aeon_axioms.py
