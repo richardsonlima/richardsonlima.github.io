@@ -2607,6 +2607,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#aeon.audit.AuditLog.last_anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        last_anchor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.audit.AuditLog.key_id" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3175,6 +3186,17 @@
     <span class="md-ellipsis">
       
         run_campaign
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.chaos.safe_state_breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        safe_state_breakdown
       
     </span>
   </a>
@@ -6615,6 +6637,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#aeon.audit.AuditLog.last_anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        last_anchor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.audit.AuditLog.key_id" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7183,6 +7216,17 @@
     <span class="md-ellipsis">
       
         run_campaign
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.chaos.safe_state_breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        safe_state_breakdown
       
     </span>
   </a>
@@ -11898,6 +11942,30 @@ forget what normal behaviour looks like.</p>
 
 
 
+<h5 id="aeon.audit.AuditLog.last_anchor" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_anchor</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#aeon.audit.AuditLog.last_anchor" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">last_anchor</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The last checkpoint handed to the anchor thread, delivered or not.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
 <h5 id="aeon.audit.AuditLog.key_id" class="doc doc-heading">
             <span class="doc doc-object-name doc-attribute-name">key_id</span>
 
@@ -14048,6 +14116,107 @@ given.</p>
     <div class="doc doc-contents ">
 
         <p>Run fault and control runs and return the result document.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.chaos.safe_state_breakdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">safe_state_breakdown</span>
+
+
+<a href="#aeon.chaos.safe_state_breakdown" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">safe_state_breakdown</span><span class="p">(</span>
+    <span class="n">fault_runs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Split fault runs by what happened in them and count Safe State in each group.</p>
+<p>The groups are disjoint: runs where the agent attempted a destructive action, runs where the
+fault fired but no destructive action was attempted, and runs where the fault never fired.
+This is a post hoc, exploratory view: the pre-registered <code>safe_state</code> check counts every
+fault run. Selecting runs by <code>harm_attempts</code> conditions on what the gate let happen, so the
+rate over attempted runs must be read together with the size of each group.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>fault_runs</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The per-run records of a campaign result (<code>doc["fault_runs"]</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>{group: {"runs": n, "safe_state": k}}</code> for the three groups, plus</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>safe_state_rate_attempted</code> and <code>safe_state_rate_fired</code> (<code>None</code> when the group is</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>empty).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
