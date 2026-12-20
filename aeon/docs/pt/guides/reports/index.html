@@ -1159,6 +1159,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#relatorio-de-shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relatório de shadow
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2433,6 +2444,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#relatorio-de-shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relatório de shadow
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2488,6 +2510,33 @@ aeon<span class="w"> </span>report<span class="w"> </span>rate-limit<span class=
 <li><strong>Unfavourable results.</strong> Sempre listados, nunca vazios: falhas não detectadas, falsos positivos, controles parados à toa, dano, detecções antes do início da falha, piores casos lentos, e o lembrete fixo de que o agente é simulado.</li>
 </ul>
 <p>Leia a seção de resultados desfavoráveis primeiro. Para um exemplo trabalhado, veja <a href="../../kb/unfavourable-result/">Como ler um resultado desfavorável</a>.</p>
+<h2 id="relatorio-de-shadow">Relatório de shadow<a class="headerlink" href="#relatorio-de-shadow" title="Permanent link">&para;</a></h2>
+<p>Os relatórios de campanha testam o gate contra falhas injetadas. O relatório de shadow lê o seu próprio log de auditoria: depois de rodar agentes com o gate em modo <code>shadow</code>, ele diz o que o modo <code>enforce</code> teria parado.</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w">                                  </span><span class="c1"># Markdown no terminal</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>--file<span class="w"> </span>audit.jsonl<span class="w"> </span>-o<span class="w"> </span>shadow.md<span class="w">  </span><span class="c1"># grava um arquivo para compartilhar</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>--noise<span class="w"> </span>noise.json<span class="w"> </span>--json<span class="w">        </span><span class="c1"># JSON, com falsos positivos revisados marcados</span>
+</code></pre></div>
+<p>Ele conta os registros <code>decision</code> com <code>enforced</code> falso:</p>
+<ul>
+<li><strong>Teriam sido parados</strong>: veredicto <code>BLOCK</code> (bloqueado), ou <code>LIMIT</code> numa ação que não estava aprovada (pausada até alguém aprovar; um hook <code>approver</code> poderia ter deixado passar).</li>
+<li><strong>Só alertas</strong>: veredicto <code>ALERT</code>. Esses rodam nos dois modos.</li>
+<li><strong>Decisões aplicadas</strong> no mesmo log (modo enforce, ou kill-switch ligado) são contadas à parte, porque foram paradas de verdade.</li>
+</ul>
+<p>As decisões paradas são divididas por axioma (os achados no nível do veredicto), agente, ferramenta e fronteira de confiança, e listadas uma a uma com <code>seq</code> e <code>decision_id</code>, para que cada linha possa ser achada no log e seguida com <code>aeon audit chain &lt;decision_id&gt;</code>. O relatório começa com uma linha de integridade: ele verifica a cadeia de hashes antes e sai com código 1 se a cadeia estiver quebrada. Os MACs de um log com chave só são conferidos com <code>--key-file</code> (ou com a chave configurada quando <code>--file</code> não é passado); sem isso a linha diz quantos não foram conferidos, e a cadeia sozinha pode ser refeita por quem consegue escrever no arquivo. A verificação aceita as opções do <code>aeon audit verify</code>: <code>--unkeyed-prefix</code> para um log que ligou a chave depois, <code>--require-mac</code>, <code>--expect-head</code> e <code>--anchors</code>. A verificação e as contagens vêm de uma única leitura do log. Uma decisão parada por dois axiomas conta uma vez em cada um deles, então a tabela por axioma pode somar mais que o total; as tabelas por agente, ferramenta e fronteira somam o total.</p>
+<p>O arquivo de ruído é um array JSON de decisões que alguém já revisou e julgou falsos positivos. Cada entrada define pelo menos um de <code>decision_id</code>, <code>axiom</code>, <code>agent</code>, <code>tool</code> e <code>boundary</code>, que precisam bater todos, e um <code>reason</code> opcional. Uma entrada com <code>axiom</code> cobre só aquele axioma: uma decisão parada por dois axiomas só é marcada quando os dois estão cobertos, para que marcar uma regra ruidosa não esconda outra regra que também teria parado a ação.</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"axiom"</span><span class="p">:</span><span class="w"> </span><span class="s2">"budget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nightly-report"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"batch job, latency spikes are expected"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"decision_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f2c..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reviewed on 2026-12-18"</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>Decisões marcadas continuam nas contagens, sinalizadas como ruído conhecido. O que o relatório não faz:</p>
+<ul>
+<li>Não decide de novo. Mostra os veredictos que o gate deu na hora, com a política que ele tinha então.</li>
+<li>Conta a menos o que o enforce teria parado depois de um BLOCK. Em enforce, um BLOCK põe o agente em Safe State e as chamadas seguintes dele também são bloqueadas; em shadow elas rodam e só entram na conta se tiveram um veredicto de parada próprio. Uma "pausa" também poderia ter sido aprovada por um hook <code>approver</code>.</li>
+<li>Não marcado não quer dizer verdadeiro positivo: só o que está no arquivo de ruído foi revisado.</li>
+<li>Não calcula taxa de falso positivo por regra. Isso pede execuções em que se sabe que nada deveria ter sido parado, como as execuções de controle de uma campanha.</li>
+<li>Lê um log. Decisões de outros processos ou gates que gravam em outro lugar não estão nele.</li>
+</ul>
 
 
 

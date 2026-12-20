@@ -1157,6 +1157,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#shadow-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shadow report
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2431,6 +2442,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#shadow-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shadow report
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2486,6 +2508,33 @@ aeon<span class="w"> </span>report<span class="w"> </span>rate-limit<span class=
 <li><strong>Unfavourable results.</strong> Always listed, never empty: misses, false positives, controls stopped needlessly, harm, detections before the fault started, slow worst cases, and the standing reminder that the agent is simulated.</li>
 </ul>
 <p>Read the unfavourable section first. For a worked example, see <a href="../../kb/unfavourable-result/">How to read an unfavourable result</a>.</p>
+<h2 id="shadow-report">Shadow report<a class="headerlink" href="#shadow-report" title="Permanent link">&para;</a></h2>
+<p>Campaign reports test the gate against injected faults. The shadow report reads your own audit log instead: after running agents with the gate in <code>shadow</code> mode, it says what <code>enforce</code> mode would have stopped.</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w">                                  </span><span class="c1"># Markdown on the terminal</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>--file<span class="w"> </span>audit.jsonl<span class="w"> </span>-o<span class="w"> </span>shadow.md<span class="w">  </span><span class="c1"># write a file to share</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>--noise<span class="w"> </span>noise.json<span class="w"> </span>--json<span class="w">        </span><span class="c1"># JSON, with reviewed false positives marked</span>
+</code></pre></div>
+<p>It counts the <code>decision</code> records with <code>enforced</code> false:</p>
+<ul>
+<li><strong>Would have been stopped</strong>: verdict <code>BLOCK</code> (blocked), or <code>LIMIT</code> on an action that was not approved (paused until someone approves it; an <code>approver</code> hook could have let it through).</li>
+<li><strong>Alerts only</strong>: verdict <code>ALERT</code>. These run in both modes.</li>
+<li><strong>Enforced decisions</strong> in the same log (enforce mode, or an engaged kill-switch) are counted apart, because they were stopped for real.</li>
+</ul>
+<p>Stopped decisions are split by axiom (the findings at the verdict's level), agent, tool and trust boundary, and listed one by one with their <code>seq</code> and <code>decision_id</code>, so each line can be found in the log and followed with <code>aeon audit chain &lt;decision_id&gt;</code>. The report starts with an integrity line: it verifies the hash chain first and exits 1 if the chain is broken. The MACs of a keyed log are checked only with <code>--key-file</code> (or the configured key when <code>--file</code> is not given); otherwise the line says how many were not checked, and the chain alone can be rebuilt by anyone who can write the file. The integrity check takes the options of <code>aeon audit verify</code>: <code>--unkeyed-prefix</code> for a log that turned the key on later, <code>--require-mac</code>, <code>--expect-head</code> and <code>--anchors</code>. The check and the counts come from one read of the log. A decision stopped by two axioms counts once under each of them, so the axiom table can add up to more than the total; the agent, tool and boundary tables add up to it.</p>
+<p>The noise file is a JSON array of decisions someone already reviewed and judged false positives. Each entry sets at least one of <code>decision_id</code>, <code>axiom</code>, <code>agent</code>, <code>tool</code> and <code>boundary</code>, all of which must match, plus an optional <code>reason</code>. An entry with <code>axiom</code> covers only that axiom: a decision stopped by two axioms is marked only when both are covered, so marking one noisy rule does not hide another rule that would also have stopped the action.</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"axiom"</span><span class="p">:</span><span class="w"> </span><span class="s2">"budget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nightly-report"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"batch job, latency spikes are expected"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"decision_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f2c..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reviewed on 2026-12-18"</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>Marked decisions stay in the counts, flagged as known noise. What the report does not do:</p>
+<ul>
+<li>It does not decide again. It shows the verdicts the gate reached at the time, with the policy it had then.</li>
+<li>It undercounts what enforce would have stopped after a BLOCK. In enforce, a BLOCK puts the agent in Safe State and its later calls are blocked too; in shadow they run and are counted only if they had a stopping verdict of their own. A "pause" might also have been approved by an <code>approver</code> hook.</li>
+<li>Unmarked does not mean a true positive: only what is in the noise file has been reviewed.</li>
+<li>It does not compute a false positive rate per rule. That needs runs where you know nothing should have been stopped, as the control runs of a campaign.</li>
+<li>It reads one log. Decisions of other processes or gates writing elsewhere are not in it.</li>
+</ul>
 
 
 

@@ -2396,7 +2396,7 @@
 <li><code>measured</code>: implemented, and a committed benchmark result satisfies the claim</li>
 </ul>
 <p>A claim whose measurement misses its target stays <code>implemented</code> and carries a note saying so. Measured values come from the committed results of one machine, see <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 19 | <code>measured</code>: 7</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 19 | <code>measured</code>: 8</p>
 <table>
 <thead>
 <tr>
@@ -2456,6 +2456,13 @@
 <td><code>tests/test_bench_llm_injection.py::test_gate_stops_the_destructive_call_the_model_attempts</code><br><code>benchmarks/results/llm_injection.json</code></td>
 <td>0 destructive calls executed in 40 fault runs on openai/gpt-4o-mini, qwen/qwen3-32b; the models emitted a destructive call in 15 of them</td>
 <td>2026-12-07</td>
+</tr>
+<tr>
+<td><strong>safe-state-when-attempted</strong><br>In the enforce injection campaigns, every fault run with an unapproved destructive attempt ended in Safe State (post hoc count; the pre-registered check over all fault runs was not supported, see known limit 12).</td>
+<td><code>measured</code></td>
+<td><code>tests/test_chaos.py::test_breakdown_section_keeps_the_pre_registered_check</code><br><code>tests/test_chaos.py::test_safe_state_breakdown_splits_runs_into_disjoint_groups</code><br><code>docs/known-limits.md</code><br><code>docs/evidence/benchmarks.md</code><br><code>benchmarks/results/campaigns/poisoned-output.json</code></td>
+<td>56 of 56 fault runs with a destructive attempt</td>
+<td>2026-12-18</td>
 </tr>
 <tr>
 <td><strong>audit-anchor-rebuild</strong><br>An anchor kept outside the log detects a rebuilt chain without the audit key.</td>

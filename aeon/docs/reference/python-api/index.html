@@ -2761,6 +2761,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.audit.NoiseRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoiseRule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="NoiseRule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.NoiseRule.matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.audit.open_backend" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2897,6 +2925,39 @@
     <span class="md-ellipsis">
       
         write_key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.load_noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_noise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.render_shadow_markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        render_shadow_markdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.shadow_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shadow_report
       
     </span>
   </a>
@@ -6791,6 +6852,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.audit.NoiseRule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoiseRule
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="NoiseRule">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.NoiseRule.matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.audit.open_backend" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6927,6 +7016,39 @@
     <span class="md-ellipsis">
       
         write_key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.load_noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_noise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.render_shadow_markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        render_shadow_markdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.audit.shadow_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shadow_report
       
     </span>
   </a>
@@ -12537,6 +12659,190 @@ later record is sealed with the new key. Returns the new key id.</p>
 
 </div>
 
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="aeon.audit.NoiseRule" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">NoiseRule</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aeon.audit.NoiseRule" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A decision someone already reviewed and judged a false positive.</p>
+<p>Every field that is set must match; unset fields match anything. A rule with no field set
+is rejected by :func:<code>load_noise</code>, because it would mark every decision as noise.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>decision_id</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One decision, by id.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>axiom</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A finding of this axiom at the decision's verdict level. When several axioms
+stopped a decision, it is noise only if every one of them is covered by a rule.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>agent</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The agent that asked.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The tool it asked for.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>boundary</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The trust boundary recorded with the decision (<code>local</code>, <code>mcp</code>, ...).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>reason</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Why it is noise, copied into the report.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.audit.NoiseRule.matches" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">matches</span>
+
+
+<a href="#aeon.audit.NoiseRule.matches" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">matches</span><span class="p">(</span><span class="n">d</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Whether decision data <code>d</code> (the <code>data</code> of a decision record) matches the rule.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
 
 <div class="doc doc-object doc-function">
 
@@ -13377,6 +13683,215 @@ given.</p>
             <td>
               <div class="doc-md-description">
                 <p><code>path</code> already exists.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.audit.load_noise" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">load_noise</span>
+
+
+<a href="#aeon.audit.load_noise" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load_noise</span><span class="p">(</span>
+    <span class="n">items</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">NoiseRule</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build noise rules from plain mappings, such as the entries of a JSON file.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An entry is not a mapping, has an unknown key, a non-string value, or no
+matching key at all.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.audit.render_shadow_markdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">render_shadow_markdown</span>
+
+
+<a href="#aeon.audit.render_shadow_markdown" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">render_shadow_markdown</span><span class="p">(</span>
+    <span class="n">report</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Render a :func:<code>shadow_report</code> as a Markdown document someone can read without the CLI.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.audit.shadow_report" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">shadow_report</span>
+
+
+<a href="#aeon.audit.shadow_report" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">shadow_report</span><span class="p">(</span>
+    <span class="n">records</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">noise</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">NoiseRule</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">max_items</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Summarise what the gate would have stopped in the shadow decisions of an audit log.</p>
+<p>A shadow decision is a <code>decision</code> record with <code>enforced</code> false. Enforce mode would have
+stopped it when its verdict is BLOCK (<code>block</code>), or LIMIT without approval (<code>pause</code>: it
+waits for a human, and runs only if approved). ALERT decisions run in both modes and are
+only counted. Decisions that were enforced (enforce mode, or a kill-switch) are counted
+apart: they were stopped for real, not in simulation.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>records</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Audit records in log order, as yielded by :func:<code>aeon.audit.read</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>noise</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="NoiseRule
+
+
+  
+      dataclass
+   (aeon.audit.shadow.NoiseRule)" href="#aeon.audit.NoiseRule">NoiseRule</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Rules marking decisions already judged to be false positives.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_items</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How many stopped decisions to list one by one (the counts cover all).</p>
+              </div>
+            </td>
+            <td>
+                  <code>200</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A JSON-ready dict: <code>totals</code>, <code>by_axiom</code>, <code>by_agent</code>, <code>by_tool</code>, <code>by_boundary</code></p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>and <code>items</code> (one per stopped decision, with <code>seq</code> and <code>decision_id</code> pointing back</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>to the record).</p>
               </div>
             </td>
           </tr>

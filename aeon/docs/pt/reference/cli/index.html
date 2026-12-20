@@ -1548,6 +1548,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon-audit-shadow-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon audit shadow-report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon-audit-export" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2956,6 +2967,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon-audit-shadow-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon audit shadow-report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon-audit-export" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3580,6 +3602,73 @@
 <td><code>--type</code></td>
 <td></td>
 <td>only records of this type (decision, result, ...)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-audit-shadow-report"><code>aeon audit shadow-report</code><a class="headerlink" href="#aeon-audit-shadow-report" title="Permanent link">&para;</a></h3>
+<p>what enforce mode would have stopped, from the shadow decisions in the log</p>
+<div class="highlight"><pre><span></span><code>usage: aeon audit shadow-report [-h] [--json] [--file FILE] [--noise NOISE] [--key-file KEY_FILE]
+                                [--unkeyed-prefix SEQ] [--require-mac] [--expect-head EXPECT_HEAD]
+                                [--anchors ANCHORS] [--max-items MAX_ITEMS] [-o OUTPUT]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--file</code></td>
+<td></td>
+<td>audit log (default: from config)</td>
+</tr>
+<tr>
+<td><code>--noise</code></td>
+<td></td>
+<td>JSON file of decisions already judged false positives (see docs)</td>
+</tr>
+<tr>
+<td><code>--key-file</code></td>
+<td></td>
+<td>audit key file for the integrity check; repeatable</td>
+</tr>
+<tr>
+<td><code>--unkeyed-prefix</code></td>
+<td></td>
+<td>records before this seq were written without a key</td>
+</tr>
+<tr>
+<td><code>--require-mac</code></td>
+<td></td>
+<td>fail if MACs cannot be checked (for CI)</td>
+</tr>
+<tr>
+<td><code>--expect-head</code></td>
+<td></td>
+<td>fail unless the chain ends at this hash</td>
+</tr>
+<tr>
+<td><code>--anchors</code></td>
+<td></td>
+<td>file of anchors (one JSON per line) to check against</td>
+</tr>
+<tr>
+<td><code>--max-items</code></td>
+<td><code>200</code></td>
+<td>stopped decisions to list one by one</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td></td>
+<td>write the report (Markdown, or JSON with --json)</td>
 </tr>
 </tbody>
 </table>
