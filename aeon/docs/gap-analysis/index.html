@@ -2814,13 +2814,13 @@
 <tr>
 <td>Identity and delegation chain in the log</td>
 <td>Partly: each decision records <code>agent</code>, <code>verdict</code>, findings with the <code>axiom</code>, and the record's <code>prev</code> hash</td>
-<td>No originator, no delegation chain, no boundary type, no schema version. <em>Update 2026-12-16: the delegation fields are in Unreleased (<code>main</code>), see <a href="../concepts/audit-chain/#delegation-chain">Audit chain</a>; the schema version is not.</em></td>
+<td>No originator, no delegation chain, no boundary type, no schema version. <em>Update 2026-12-16: the delegation fields shipped in 0.8.0, see <a href="../concepts/audit-chain/#delegation-chain">Audit chain</a>; the schema version is not.</em></td>
 <td>0.8.0</td>
 </tr>
 <tr>
 <td>Reconstruct a delegation chain from the CLI</td>
 <td>None</td>
-<td><code>aeon audit</code> has <code>verify</code>, <code>tail</code> and <code>export</code> only. <em>Update 2026-12-16: <code>aeon audit chain</code> is in Unreleased (<code>main</code>).</em></td>
+<td><code>aeon audit</code> has <code>verify</code>, <code>tail</code> and <code>export</code> only. <em>Update 2026-12-16: <code>aeon audit chain</code> shipped in 0.8.0.</em></td>
 <td>0.8.0</td>
 </tr>
 <tr>
@@ -2871,7 +2871,7 @@
 <p><code>src/aeon/agents/team.py</code> turns each member into a tool of the coordinator, so a delegation is a tool call that the coordinator's gate decides and the audit log records. An axiom can deny a delegation, and the kill-switch stops the team.</p>
 <p>Missing:</p>
 <ul>
-<li><strong>Linking.</strong> When a member runs, its own tool calls are decided as actions of the member's agent name. Nothing in those records says they happened inside a delegation, or which coordinator decision started it. <em>Update 2026-12-16: this is now recorded in Unreleased (<code>main</code>); see <a href="../concepts/audit-chain/#delegation-chain">Audit chain</a>.</em></li>
+<li><strong>Linking.</strong> When a member runs, its own tool calls are decided as actions of the member's agent name. Nothing in those records says they happened inside a delegation, or which coordinator decision started it. <em>Update 2026-12-16: this is recorded since 0.8.0; see <a href="../concepts/audit-chain/#delegation-chain">Audit chain</a>.</em></li>
 <li><strong>Scope.</strong> There is no object that says what a member may do, and so no rule that a delegation can only keep or narrow it. The acceptance test: a member that attempts an action outside its delegated scope gets BLOCK, even when its own baseline would rate the action normal.</li>
 <li><strong>Depth.</strong> A member can hold a tool that runs another team. There is no depth count and no limit.</li>
 </ul>
@@ -2926,7 +2926,7 @@
 <h2 id="6-where-the-plan-and-the-code-disagree">6. Where the plan and the code disagree<a class="headerlink" href="#6-where-the-plan-and-the-code-disagree" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>"The caller's envelope applies to the whole chain."</strong> In the code the envelope is part of <code>Budget</code> and is checked per agent name over observed outcomes (p99 latency, error rate, cost, tokens), not over action arguments. There is no caller and callee relation to inherit along. Before G2 we need to define what "the caller's limits" means: the scope of allowed tools and argument rules, a shared budget for the chain, or both.</li>
-<li><strong>"The kill-switch stops the whole team"</strong> (docstring of <code>Team</code>) holds only when the coordinator and the members share one gate, which happens when none of them is given a gate and all use the process default gate. <code>Team</code> does not pass its gate to its members: with <code>Team(..., gate=g)</code>, <code>g</code> decides the delegation calls, and a member without a gate of its own checks the process default gate. Engaging <code>g</code>'s kill-switch then blocks new delegations but not the tool calls of a member already running. <em>Update (unreleased, 0.8.0): the kill-switch of the team's gate now also stops the tool calls of its members, whatever gate they use; see <a href="../concepts/delegated-scope/">Delegated scope</a>.</em></li>
+<li><strong>"The kill-switch stops the whole team"</strong> (docstring of <code>Team</code>) holds only when the coordinator and the members share one gate, which happens when none of them is given a gate and all use the process default gate. <code>Team</code> does not pass its gate to its members: with <code>Team(..., gate=g)</code>, <code>g</code> decides the delegation calls, and a member without a gate of its own checks the process default gate. Engaging <code>g</code>'s kill-switch then blocks new delegations but not the tool calls of a member already running. <em>Update (0.8.0): the kill-switch of the team's gate now also stops the tool calls of its members, whatever gate they use; see <a href="../concepts/delegated-scope/">Delegated scope</a>.</em></li>
 <li><strong>"MCP support"</strong> today means the gate is exposed <em>as</em> an MCP server for advisory checks. It does not gate tools that an agent calls on other MCP servers.</li>
 <li><strong>Arguments are digested by default</strong> (<code>include_args=False</code>). A delegation chain that records scope as data must decide what is stored in clear and what as a digest, or the chain cannot be read back without the arguments.</li>
 </ol>

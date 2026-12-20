@@ -237,7 +237,7 @@ input[type=range].axr::-moz-range-thumb{width:22px;height:22px;border-radius:50%
   <div class="dr-set"><span data-i18n="nLang">Language</span><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" class="on" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div></div>
   <div class="dr-foot">
     <a href="docs/get-started/quickstart/" data-doc="get-started/quickstart/" class="btn btn-light" data-i18n="nStart">Get started</a>
-    <a href="https://pypi.org/project/aeon-core/" target="_blank" rel="noopener" class="btn btn-line">PyPI · aeon-core 0.7.2</a>
+    <a href="https://pypi.org/project/aeon-core/" target="_blank" rel="noopener" class="btn btn-line">PyPI · aeon-core 0.8.0</a>
     <a href="https://github.com/richardsonlima/aeon-core" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
   </div>
 </div>
@@ -249,7 +249,7 @@ input[type=range].axr::-moz-range-thumb{width:22px;height:22px;border-radius:50%
   <div class="glow" aria-hidden="true"></div>
   <div class="horizon" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <a class="eyebrow" href="docs/changelog/" data-doc="changelog/"><i>v0.7.2</i><span data-i18n="eyebrow">Streaming falls back on an empty reply, now on PyPI</span><span aria-hidden="true">→</span></a>
+    <a class="eyebrow" href="docs/changelog/" data-doc="changelog/"><i>v0.8.0</i><span data-i18n="eyebrow">Keyed audit log, delegation chain and delegated scope, now on PyPI</span><span aria-hidden="true">→</span></a>
     <h1 class="h1"><span data-i18n="h1a">Agents that</span><span class="l2 aurora-text" data-i18n="h1b">fail safe.</span></h1>
     <p class="hero-sub" data-i18n="heroSub">Æon is an open-source Python runtime that gates every tool call your LLM agent makes, then breaks things on purpose to prove the gate holds.</p>
     <div class="hero-cta">
@@ -258,7 +258,7 @@ input[type=range].axr::-moz-range-thumb{width:22px;height:22px;border-radius:50%
     </div>
     <div class="hero-pip">
       <div class="pip"><code id="pipCmd"><span>$</span> pip install aeon-core</code><button type="button" class="cp" data-cp="#pipCmd" data-i18n="copy">Copy</button></div>
-      <a class="badge" href="https://pypi.org/project/aeon-core/" target="_blank" rel="noopener"><i>PyPI</i> aeon-core 0.7.2 ↗</a>
+      <a class="badge" href="https://pypi.org/project/aeon-core/" target="_blank" rel="noopener"><i>PyPI</i> aeon-core 0.8.0 ↗</a>
     </div>
   </div>
   <a class="scroll-cue" href="#manifesto" data-i18n="scroll">SCROLL</a>
@@ -495,7 +495,7 @@ https://www.richardsonlima.com.br/aeon/docs/ and the llms.txt there.</pre>
 <script>
 window.I18N={
  en:{nProduct:'Product',nDocs:'Docs',nArch:'Architecture',nStd:'Standards',nUse:'Build guide',nSafety:'Safety-critical',nStart:'Get started',
-  eyebrow:'Streaming falls back on an empty reply, now on PyPI',h1a:'Agents that',h1b:'fail safe.',
+  eyebrow:'Keyed audit log, delegation chain and delegated scope, now on PyPI',h1a:'Agents that',h1b:'fail safe.',
   heroSub:'Æon is an open-source Python runtime that gates every tool call your LLM agent makes, then breaks things on purpose to prove the gate holds.',
   ctaStart:'Start in 5 minutes',ctaDocs:'Read the docs',ctaPypi:'View on PyPI ↗',ctaGh:'Star on GitHub ↗',copy:'Copy',copied:'Copied',copyPrompt:'Copy prompt',scroll:'SCROLL',
   mfK:'The discipline',think:'Think',verify:'Verify',act:'Act',
@@ -517,7 +517,7 @@ window.I18N={
   dmNote:'Honest scope: the gate covers actions that pass through the wrapped executor, and axioms do not judge the meaning of free text. Æon is not certified to any standard; IEC 61508 and DO-178C are inspiration and roadmap, not claims.',dmCta:'The safety-critical guide',dmPlay:'Watch a scenario',
   fnK:'Apache-2.0 · Python 3.10+ · free and open source',fnA:'Ship agents',fnB:'that fail safe.'},
  pt:{nProduct:'Produto',nDocs:'Docs',nArch:'Arquitetura',nStd:'Padrões',nUse:'Guia de construção',nSafety:'Setores críticos',nStart:'Começar',
-  eyebrow:'Streaming cai para o próximo modelo numa resposta vazia, já no PyPI',h1a:'Agentes que',h1b:'falham com segurança.',
+  eyebrow:'Log de auditoria com chave, cadeia de delegação e escopo delegado, já no PyPI',h1a:'Agentes que',h1b:'falham com segurança.',
   heroSub:'O Æon é um runtime Python open source que passa cada chamada de ferramenta do seu agente LLM por um gate, e depois quebra as coisas de propósito para provar que o gate segura.',
   ctaStart:'Comece em 5 minutos',ctaDocs:'Ler a documentação',ctaPypi:'Ver no PyPI ↗',ctaGh:'Estrela no GitHub ↗',copy:'Copiar',copied:'Copiado',copyPrompt:'Copiar prompt',scroll:'ROLE',
   mfK:'A disciplina',think:'Pensar',verify:'Verificar',act:'Agir',
@@ -544,12 +544,12 @@ const TICKER=['OpenRouter','OpenAI','Anthropic','Groq','Ollama','LangGraph','Pla
 
 const PILLARS={en:[
  ['01','Build','An agent SDK where every tool call goes through the gate. Plain functions as tools, sessions and memory, human approval, structured output, streaming and async.',['Agent','Team','Workflow','arun','fallback_models'],'guides/agents/','Build an agent'],
- ['02','Gate','Axioms are plain Python rules that decide go, alert, limit or block before a tool runs. Fail-safe: if a rule raises, the action is blocked. Kill-switch and per-agent Safe State.',['@axiom','enforce()','shadow','Safe State'],'concepts/gate/','How the gate works'],
- ['03','Prove','An append-only, hash-chained audit log written off the decision path, and chaos campaigns that inject eight faults and report detection with the false positives beside it.',['aeon audit verify','8 faults','campaigns','Wilson intervals'],'concepts/audit-chain/','Audit chain']],
+ ['02','Gate','Axioms are plain Python rules that decide go, alert, limit or block before a tool runs. Fail-safe: if a rule raises, the action is blocked. Kill-switch, per-agent Safe State, and delegated scopes that can only narrow down a team.',['@axiom','enforce()','shadow','Safe State','Scope'],'concepts/gate/','How the gate works'],
+ ['03','Prove','An append-only, hash-chained audit log written off the decision path, optionally sealed with a key and anchored outside it, that records who delegated each action, and chaos campaigns that inject eight faults and report detection with the false positives beside it.',['aeon audit verify','aeon audit chain','8 faults','campaigns','Wilson intervals'],'concepts/audit-chain/','Audit chain']],
  pt:[
  ['01','Construa','Um SDK de agentes em que toda chamada de ferramenta passa pelo gate. Funções simples como ferramentas, sessões e memória, aprovação humana, saída estruturada, streaming e async.',['Agent','Team','Workflow','arun','fallback_models'],'guides/agents/','Construir um agente'],
- ['02','Proteja','Axiomas são regras em Python puro que decidem go, alert, limit ou block antes de a ferramenta rodar. Fail-safe: se uma regra lança erro, a ação é bloqueada. Kill-switch e Safe State por agente.',['@axiom','enforce()','shadow','Safe State'],'concepts/gate/','Como o gate funciona'],
- ['03','Prove','Um log de auditoria append-only, encadeado por hash, gravado fora do caminho de decisão, e campanhas de caos que injetam oito falhas e relatam a detecção com os falsos positivos ao lado.',['aeon audit verify','8 falhas','campanhas','intervalos de Wilson'],'concepts/audit-chain/','Cadeia de auditoria']]};
+ ['02','Proteja','Axiomas são regras em Python puro que decidem go, alert, limit ou block antes de a ferramenta rodar. Fail-safe: se uma regra lança erro, a ação é bloqueada. Kill-switch, Safe State por agente e escopos delegados que só estreitam ao longo de um time.',['@axiom','enforce()','shadow','Safe State','Scope'],'concepts/gate/','Como o gate funciona'],
+ ['03','Prove','Um log de auditoria append-only, encadeado por hash, gravado fora do caminho de decisão, opcionalmente selado com chave e ancorado fora dele, que registra quem delegou cada ação, e campanhas de caos que injetam oito falhas e relatam a detecção com os falsos positivos ao lado.',['aeon audit verify','aeon audit chain','8 falhas','campanhas','intervalos de Wilson'],'concepts/audit-chain/','Cadeia de auditoria']]};
 
 const H=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const TABS=[

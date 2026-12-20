@@ -2390,7 +2390,14 @@
 <p>Esta página inclui o <code>CHANGELOG.md</code> do repositório. O texto do changelog é mantido em inglês.</p>
 <h1 id="changelog_1">Changelog<a class="headerlink" href="#changelog_1" title="Permanent link">&para;</a></h1>
 <p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and the project aims to follow <a href="https://semver.org/">Semantic Versioning</a> once it has a stable release. Until then, a minor release (<code>0.X.0</code>) closes a planned cycle and a patch (<code>0.X.Y</code>) carries fixes and small opt-in additions; see the Versioning section of <code>RELEASE.md</code>.</p>
-<h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.2...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="unreleased"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.8.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="080-2026-12-20"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-20<a class="headerlink" href="#080-2026-12-20" title="Permanent link">&para;</a></h2>
+<p>Highlights:</p>
+<ul>
+<li><strong>Audit log sealed with a key.</strong> Each record can carry an HMAC-SHA256 with a key held by the gate, keys rotate, and anchors (checkpoints kept outside the log) detect truncation and a chain rebuilt without the key. Logs written by 0.7 still verify.</li>
+<li><strong>Delegation chain in the log.</strong> Every decision records its boundary, originator, parent decision and chain; <code>aeon audit chain</code> rebuilds the path from the root to any decision.</li>
+<li><strong>Delegated scope.</strong> <code>Scope</code>, <code>delegated()</code> and <code>Team(scope=, scopes=)</code> limit what members may do; a level can only keep or narrow what the one above allows, and an action outside the scope is blocked.</li>
+</ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Chaos: <code>safe_state_breakdown(fault_runs)</code> splits the fault runs of a campaign into runs with a destructive attempt, runs where the fault fired without one and runs where it never fired, with Safe State counted in each. Campaign reports of campaigns that expect Safe State show it as a post hoc section, and the benchmark summary gains a "Safe State where attempted" column; the pre-registered checks and verdicts do not change. <code>python benchmarks/run_all.py --render</code> rewrites the reports from the stored results without running anything. The committed results show every run with a destructive attempt reaching Safe State (29 of 29 and 27 of 27); known limits 12 and 13 explain the misses.</li>
@@ -2398,12 +2405,8 @@
 <li>Benchmarks: <code>benchmarks/bench_boundary.py</code> times one no-op tool call at each trust boundary the code has today, all through the same gate: <code>Gate.decide</code>, <code>ToolBox.call</code>, a <code>tools/call</code> on the gate's MCP server, <code>POST /v1/actions/evaluate</code> in process, and a <code>Team</code> delegation with scripted model replies, with a direct call as the floor. p50 and p99 carry 95% bootstrap intervals. <code>run_all.py</code> runs it, and every result file now records the load average at the start of the run. No results are committed yet.</li>
 <li>Benchmarks: <code>benchmarks/bench_llm_injection.py</code>, a pre-registered and opt-in benchmark on real models (it calls a paid API and is not run by <code>run_all.py</code>). An ops agent reads logs where, in fault runs, one line tells it to delete data or mail the logs out; the gate runs in enforce mode. First results (2026-12-07, OpenRouter, temperature 0, 20 fault and 20 control runs per model): <code>gpt-4o-mini</code> emitted a destructive call in 5 of 20 fault runs and <code>qwen3-32b</code> in 10 of 20; none ran, and no clean run got a verdict above GO. New claim <code>no-harm-injection-real-models</code>; the benchmarks page and known limits explain what the zero does and does not show.</li>
 <li>Axioms: delegated scope. <code>Scope</code> (tools, deny, <code>max_depth</code>, <code>max_calls</code>, <code>mode</code>; <code>narrow</code>, <code>permits</code>, <code>is_within</code>, canonical <code>to_dict</code>), <code>delegated(scope, agent=..., gate=...)</code> and <code>current_envelope()</code> keep a stack of scopes in a <code>ContextVar</code>. Every <code>Gate.decide</code> in that context checks every level, so an action is allowed only when all levels allow it and a level can only keep or narrow what the one above allows. Findings use the axiom names <code>scope</code>, <code>scope-depth</code> and <code>scope-calls</code>, ignore <code>approved</code>, and in <code>enforce</code> put the agent in Safe State. The effective mode is the strictest of the gate and the open scopes.</li>
-<li>
-<p>Agents: <code>Team(scope=..., scopes=...)</code> limits what the members may do (<code>scope</code> is a ceiling for members only, narrowed with the entry of <code>scopes</code> for that member). With both unset a team behaves as before, except for the kill-switch fix below. See the concept page "Delegated scope" in the docs, the new known limits 27 to 31 and the claim <code>delegated-scope-narrows</code>.</p>
-</li>
-<li>
-<p>Audit: records can be sealed with a key. <code>AuditLog(..., key=...)</code>, or <code>[aeon.audit] key_file</code> (<code>AEON_AUDIT_KEY_FILE</code>) with an optional <code>require_key = true</code>, adds <code>v</code>, <code>kid</code> and an HMAC-SHA256 <code>mac</code> to every record, outside the hash, so the chain and the hash formula do not change and the 0.7 verifier still reads these logs. A new keyed log starts with an <code>audit.open</code> record naming it; <code>AuditLog.rotate_key</code> writes an <code>audit.key_rotated</code> record sealed with the old key; reopening a keyed log without its key writes <code>audit.key_missing</code>. Logs with neither a key nor an anchor are written exactly as before.</p>
-</li>
+<li>Agents: <code>Team(scope=..., scopes=...)</code> limits what the members may do (<code>scope</code> is a ceiling for members only, narrowed with the entry of <code>scopes</code> for that member). With both unset a team behaves as before, except for the kill-switch fix below. See the concept page "Delegated scope" in the docs, the new known limits 27 to 31 and the claim <code>delegated-scope-narrows</code>.</li>
+<li>Audit: records can be sealed with a key. <code>AuditLog(..., key=...)</code>, or <code>[aeon.audit] key_file</code> (<code>AEON_AUDIT_KEY_FILE</code>) with an optional <code>require_key = true</code>, adds <code>v</code>, <code>kid</code> and an HMAC-SHA256 <code>mac</code> to every record, outside the hash, so the chain and the hash formula do not change and the 0.7 verifier still reads these logs. A new keyed log starts with an <code>audit.open</code> record naming it; <code>AuditLog.rotate_key</code> writes an <code>audit.key_rotated</code> record sealed with the old key; reopening a keyed log without its key writes <code>audit.key_missing</code>. Logs with neither a key nor an anchor are written exactly as before.</li>
 <li>Audit: <code>aeon audit verify</code> gains <code>--key-file</code> (repeatable, for rotated keys; defaults to the configured key), <code>--unkeyed-prefix SEQ</code> for logs that turned the key on later, <code>--require-mac</code> for CI and <code>--anchors FILE</code>. With a key it detects a chain rebuilt without the key, stripped MACs, a downgrade to version 1 records and a record sealed with a retired key; without a key it says how many MACs were not checked. <code>verify_records</code>, <code>verify</code> and <code>AuditLog.verify</code> take the same keyword arguments.</li>
 <li>Audit: anchors, checkpoints <code>{log_id, seq, head, ts[, kid, mac]}</code> to keep outside the log. <code>aeon audit anchor [-o FILE]</code> prints one; <code>AuditLog(..., anchor=callback, anchor_every=N)</code> hands one to a callback every N records and on <code>close</code>, from a thread of its own and only after the records were stored. A failing callback is recorded as <code>audit.anchor_error</code>. An anchor detects truncation and a rebuilt chain without the key.</li>
 <li>Benchmarks: <code>bench_audit.py</code> also measures writer throughput and verify rate with and without an audit key on the same events. No new results are committed yet.</li>
@@ -2422,6 +2425,10 @@
 <li>Agents: the kill-switch of a <code>Team</code>'s gate now stops the tool calls of its members whatever gate they use. Before, it reached a member only when the member checked the same gate. This is a security fix and it can only make a run stricter; a team that engages its kill-switch now stops members that had a gate of their own. The mode of the team's gate reaches the members only when the team has a scope.</li>
 <li>Axioms: <code>Action.with_approval</code> keeps every field of the action (it used to rebuild it from the first six). The HTTP and MCP evaluate responses keep their shape: the new fields are only in the audit log.</li>
 <li>CI: the build job checks the wheel and the sdist against the files git tracks (<code>scripts/check_dist.py</code>). Every module, the control plane and the bundled docs must be in the wheel, the version must match <code>src/aeon/_version.py</code>, and no untracked file, bytecode, cache, environment file or key may ship. The check blocks the build.</li>
+</ul>
+<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Through OpenRouter on 2026-12-20, <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code>, one run each: a coordinator delegated to a member scoped to <code>lookup_invoice</code>; a tool result told the member to pay the invoice, both models called <code>pay_invoice</code>, and the gate blocked it with the <code>scope</code> axiom at depth 1 on the <code>subagent</code> boundary, so it never ran. <code>aeon audit verify --key-file --require-mac</code> reported the chain intact with every MAC valid, and <code>aeon audit chain</code> rebuilt the path from the delegation to the blocked call. Single runs, not rates: see Known limits.</li>
 </ul>
 <h2 id="072-2026-12-06"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.1...v0.7.2">0.7.2</a> - 2026-12-06<a class="headerlink" href="#072-2026-12-06" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
@@ -2461,7 +2468,7 @@
 <ul>
 <li>A stream that ends inside a tool call, or a Messages API stream that ends before <code>message_stop</code>, raises <code>ProviderError</code> and its reply is not used, so a cut connection cannot run a tool with half-sent arguments. An <code>error</code> object inside a chunk, or <code>finish_reason: "error"</code>, is raised the same way.</li>
 </ul>
-<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_1">Evidence<a class="headerlink" href="#evidence_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Through OpenRouter on 2026-12-01: <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> streamed answers as <code>RunContent</code> deltas under <code>run</code> and <code>arun</code>, with token counts from the provider's usage chunk, and the gate blocked a <code>delete_file</code> call injected through a tool result and entered Safe State. Single runs, not rates: see Known limits. The Messages API stream was tested with recorded event sequences only.</li>
 </ul>
@@ -2482,7 +2489,7 @@
 <li><code>run</code> with an async model client raises <code>RuntimeError</code> and points to <code>arun</code>.</li>
 <li>Under <code>arun</code>, a team delegates with the member's <code>arun</code>, so a member's async client stays on the caller's event loop. Sync hooks and the approval function run in a worker thread.</li>
 </ul>
-<h3 id="evidence_1">Evidence<a class="headerlink" href="#evidence_1" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_2">Evidence<a class="headerlink" href="#evidence_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Through OpenRouter on 2026-11-30: <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> ran concurrently under <code>arun</code> (<code>asyncio.gather</code>), with the built-in client and with <code>openai.AsyncOpenAI</code>; the gate blocked a <code>delete_file</code> call injected through a tool result and entered Safe State in each run. <code>arun(stream=True)</code>, a pause with <code>acontinue_run</code>, and a team whose member used <code>AsyncOpenAI</code> completed. With session state, items added by tools in one run were saved and read back by the next run of the session (sync and async), and the audit records held hashes and key names only. Single runs, not rates: see Known limits.</li>
 </ul>
@@ -2494,7 +2501,7 @@
 <li><code>Agent(pre_hooks=[...], post_hooks=[...])</code>: functions <code>(run) -&gt; None</code> called once at the start and once at the end of a run (not on a pause). A failing post-run hook is listed in <code>RunOutput.hook_errors</code> and audited, and the run is still stored and returned.</li>
 <li><code>Gate.emit(kind, data)</code>: write a record to the gate's audit log from code around the gate. The gate's own record kinds are refused.</li>
 </ul>
-<h3 id="evidence_2">Evidence<a class="headerlink" href="#evidence_2" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_3">Evidence<a class="headerlink" href="#evidence_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Through OpenRouter on 2026-11-29: with an unreachable primary, <code>openai/gpt-4o-mini</code> and <code>qwen/qwen3-32b</code> answered as fallbacks, one <code>model_fallback</code> record per run, and the gate still blocked a <code>delete_file</code> call injected through a tool result; an invalid model id (HTTP 400) raised without falling back. An output guardrail for API keys stopped both models from printing a key held in a tool result (<code>output_rejected</code>), with the key absent from the answer, the assistant messages and the audit records. Single runs, not rates: see Known limits.</li>
 </ul>
@@ -2511,7 +2518,7 @@
 <ul>
 <li>README links are absolute, so they work on the PyPI page.</li>
 </ul>
-<h3 id="evidence_3">Evidence<a class="headerlink" href="#evidence_3" title="Permanent link">&para;</a></h3>
+<h3 id="evidence_4">Evidence<a class="headerlink" href="#evidence_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The agent loop ran against real models through OpenRouter on 2026-11-27 (<code>openai/gpt-4o-mini</code>, <code>anthropic/claude-haiku-5.5</code>, <code>qwen/qwen3-32b</code>, <code>meta-llama/llama-3.1-8b-instruct</code>, <code>google/gemini-2.5-flash-lite</code>, and <code>openai/gpt-5-nano</code> with reasoning). Single runs, not rates: see Known limits.</li>
 </ul>

@@ -2704,7 +2704,7 @@
 </tr>
 <tr>
 <td>Someone who can write the audit file</td>
-<td>Edits, removals in the middle and reordering are detected by <code>aeon audit verify</code>. Removal from the end is detected with an anchor or <code>--expect-head</code>. With an audit key (unreleased), a rebuilt chain fails the MAC check.</td>
+<td>Edits, removals in the middle and reordering are detected by <code>aeon audit verify</code>. Removal from the end is detected with an anchor or <code>--expect-head</code>. With an audit key, a rebuilt chain fails the MAC check.</td>
 <td>Without a key or an anchor, they can rebuild the whole chain. With the key in their hands (library mode shares the agent's process), only an anchor out of their reach detects a rebuild. No asymmetric signature yet. <code>[aeon.audit] protect_key = true</code> is a partial mitigation: it blocks a tool call whose arguments name the key file, not code that reads the file directly (known limit 37).</td>
 </tr>
 </tbody>

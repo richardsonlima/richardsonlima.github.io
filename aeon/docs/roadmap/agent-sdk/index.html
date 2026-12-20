@@ -2920,22 +2920,22 @@
 </tr>
 <tr>
 <td>Audit log v2: keyed MAC per record, key rotation, exportable checkpoints (anchors)</td>
-<td><strong>next</strong> (0.8.0)</td>
-<td>in <code>main</code>: <code>aeon audit keygen</code>, <code>anchor</code>, <code>verify --key-file/--anchors</code>; old logs stay verifiable</td>
+<td><strong>shipped</strong> (0.8.0)</td>
+<td><code>aeon audit keygen</code>, <code>anchor</code>, <code>verify --key-file/--anchors</code>; old logs stay verifiable</td>
 </tr>
 <tr>
 <td>Audit log v2: agent, originator, delegation chain, boundary type</td>
-<td><strong>next</strong> (0.8.0), in main</td>
+<td><strong>shipped</strong> (0.8.0)</td>
 <td>slice 2 of log v2: <code>boundary</code>, <code>originator</code>, <code>parent_decision_id</code>, <code>chain_id</code>, <code>chain</code>, <code>depth</code>, <code>scope_sha256</code> in every decision record, <code>delegation.start</code> and <code>delegation.end</code> from <code>Team</code>; <code>remote</code> stays null until MCP and A2A are recorded; <a href="../../concepts/audit-chain/#delegation-chain">Audit chain</a></td>
 </tr>
 <tr>
 <td><code>aeon audit</code> command that rebuilds a delegation chain from an event</td>
-<td><strong>next</strong> (0.8.0), in main</td>
+<td><strong>shipped</strong> (0.8.0)</td>
 <td><code>aeon audit chain &lt;decision_id&gt;</code></td>
 </tr>
 <tr>
 <td>Delegated scope that can only keep or narrow, BLOCK outside it</td>
-<td><strong>next</strong> (0.8.0), in main</td>
+<td><strong>shipped</strong> (0.8.0)</td>
 <td><code>Scope</code>, <code>delegated()</code>, <code>Team(scope=, scopes=)</code>; property tests that try to break the invariant; <a href="../../concepts/delegated-scope/">Delegated scope</a></td>
 </tr>
 <tr>

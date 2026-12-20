@@ -2606,7 +2606,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
 <p>Em shadow o veredito é <code>BLOCK</code> e <code>allowed</code> continua <code>true</code>. Seu agente roda a ferramenta e depois informa como foi com <code>POST /v1/actions/result</code>, para a baseline ver. Em enforce o seu cliente precisa respeitar <code>allowed: false</code>. A lista completa está na <a href="../../reference/http-api/">referência da API HTTP</a>.</p>
 <h2 id="declarar-uma-cadeia-de-delegacao">Declarar uma cadeia de delegação<a class="headerlink" href="#declarar-uma-cadeia-de-delegacao" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p>Ainda não lançado: está na <code>main</code>, não no PyPI.</p>
+<p>Novo na 0.8.0.</p>
 </blockquote>
 <p>Se quem chama é um subagente, ele pode dizer quem o enviou. <code>POST /v1/actions/evaluate</code> aceita mais dois campos opcionais: <code>boundary</code> (<code>local</code>, <code>mcp</code>, <code>subagent</code> ou <code>a2a</code>; padrão <code>local</code>) e <code>origin</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"send_email"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mailer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subagent"</span><span class="p">,</span>

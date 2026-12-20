@@ -2604,7 +2604,7 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
 <p>In shadow mode the verdict is <code>BLOCK</code> and <code>allowed</code> is still <code>true</code>. Your agent runs the tool, then reports how it went with <code>POST /v1/actions/result</code> so the baseline sees it. In enforce mode your client must honour <code>allowed: false</code>. The full list is in the <a href="../../reference/http-api/">HTTP API reference</a>.</p>
 <h2 id="declare-a-delegation-chain">Declare a delegation chain<a class="headerlink" href="#declare-a-delegation-chain" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p>Unreleased: in <code>main</code>, not on PyPI yet.</p>
+<p>New in 0.8.0.</p>
 </blockquote>
 <p>If the caller is a sub-agent, it can say who sent it. <code>POST /v1/actions/evaluate</code> takes two more optional fields: <code>boundary</code> (<code>local</code>, <code>mcp</code>, <code>subagent</code> or <code>a2a</code>; default <code>local</code>) and <code>origin</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"send_email"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mailer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subagent"</span><span class="p">,</span>

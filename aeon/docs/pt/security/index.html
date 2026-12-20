@@ -2706,7 +2706,7 @@
 </tr>
 <tr>
 <td>Quem pode escrever o arquivo de auditoria</td>
-<td>Edições, remoções no meio e reordenação são detectadas por <code>aeon audit verify</code>. Remoção do fim é detectada com uma âncora ou com <code>--expect-head</code>. Com chave de auditoria (ainda não lançada), uma cadeia reconstruída falha na conferência do MAC.</td>
+<td>Edições, remoções no meio e reordenação são detectadas por <code>aeon audit verify</code>. Remoção do fim é detectada com uma âncora ou com <code>--expect-head</code>. Com chave de auditoria, uma cadeia reconstruída falha na conferência do MAC.</td>
 <td>Sem chave nem âncora, pode reconstruir a cadeia inteira. Com a chave na mão (o modo biblioteca divide o processo do agente), só uma âncora fora do seu alcance detecta a reconstrução. Ainda não há assinatura assimétrica. <code>[aeon.audit] protect_key = true</code> é uma mitigação parcial: bloqueia uma chamada de ferramenta cujos argumentos citam o arquivo da chave, não código que lê o arquivo direto (limite conhecido 37).</td>
 </tr>
 </tbody>

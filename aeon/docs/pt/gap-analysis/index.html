@@ -2816,13 +2816,13 @@
 <tr>
 <td>Identidade e cadeia de delegação no log</td>
 <td>Em parte: cada decisão registra <code>agent</code>, <code>verdict</code>, os achados com o <code>axiom</code> e o hash <code>prev</code> do registro</td>
-<td>Sem originador, sem cadeia de delegação, sem tipo de fronteira, sem versão de esquema. <em>Atualização 2026-12-16: os campos de delegação estão no Unreleased (<code>main</code>), veja <a href="../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a>; a versão de esquema não.</em></td>
+<td>Sem originador, sem cadeia de delegação, sem tipo de fronteira, sem versão de esquema. <em>Atualização 2026-12-16: os campos de delegação saíram na 0.8.0, veja <a href="../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a>; a versão de esquema não.</em></td>
 <td>0.8.0</td>
 </tr>
 <tr>
 <td>Reconstruir uma cadeia de delegação pela CLI</td>
 <td>Nenhum</td>
-<td><code>aeon audit</code> tem apenas <code>verify</code>, <code>tail</code> e <code>export</code>. <em>Atualização 2026-12-16: <code>aeon audit chain</code> está no Unreleased (<code>main</code>).</em></td>
+<td><code>aeon audit</code> tem apenas <code>verify</code>, <code>tail</code> e <code>export</code>. <em>Atualização 2026-12-16: <code>aeon audit chain</code> saiu na 0.8.0.</em></td>
 <td>0.8.0</td>
 </tr>
 <tr>
@@ -2873,7 +2873,7 @@
 <p><code>src/aeon/agents/team.py</code> transforma cada membro em uma ferramenta do coordenador, então uma delegação é uma chamada de ferramenta que o gate do coordenador decide e o log de auditoria registra. Um axioma pode negar uma delegação, e o kill-switch para o time.</p>
 <p>O que falta:</p>
 <ul>
-<li><strong>Vínculo.</strong> Quando um membro roda, as chamadas de ferramenta dele são decididas como ações do nome de agente do membro. Nada nesses registros diz que aconteceram dentro de uma delegação, nem qual decisão do coordenador a iniciou. <em>Atualização 2026-12-16: isso agora é registrado no Unreleased (<code>main</code>); veja <a href="../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a>.</em></li>
+<li><strong>Vínculo.</strong> Quando um membro roda, as chamadas de ferramenta dele são decididas como ações do nome de agente do membro. Nada nesses registros diz que aconteceram dentro de uma delegação, nem qual decisão do coordenador a iniciou. <em>Atualização 2026-12-16: isso é registrado desde a 0.8.0; veja <a href="../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a>.</em></li>
 <li><strong>Escopo.</strong> Não há objeto que diga o que um membro pode fazer, e portanto nenhuma regra de que uma delegação só pode manter ou estreitar esse escopo. O teste de aceitação: um membro que tenta uma ação fora do escopo delegado recebe BLOCK, mesmo que a baseline dele classifique a ação como normal.</li>
 <li><strong>Profundidade.</strong> Um membro pode ter uma ferramenta que roda outro time. Não há contagem de profundidade nem limite.</li>
 </ul>
@@ -2928,7 +2928,7 @@
 <h2 id="6-onde-o-plano-e-o-codigo-divergem">6. Onde o plano e o código divergem<a class="headerlink" href="#6-onde-o-plano-e-o-codigo-divergem" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>"O envelope de quem chama vale para a cadeia inteira."</strong> No código o envelope faz parte de <code>Budget</code> e é checado por nome de agente sobre desfechos observados (latência p99, taxa de erro, custo, tokens), não sobre argumentos de ação. Não existe relação entre quem chama e quem é chamado ao longo da qual herdar. Antes de G2 preciso definir o que "os limites de quem chama" significa: o escopo de ferramentas permitidas e regras de argumento, um orçamento compartilhado para a cadeia, ou os dois.</li>
-<li><strong>"O kill-switch para o time inteiro"</strong> (docstring de <code>Team</code>) só vale quando o coordenador e os membros compartilham um gate, o que acontece quando nenhum deles recebe gate e todos usam o gate padrão do processo. O <code>Team</code> não repassa seu gate aos membros: com <code>Team(..., gate=g)</code>, <code>g</code> decide as chamadas de delegação, e um membro sem gate próprio consulta o gate padrão do processo. Acionar o kill-switch de <code>g</code> então bloqueia novas delegações, mas não as chamadas de ferramenta de um membro que já está rodando. <em>Atualização (não lançado, 0.8.0): o kill-switch do gate do time agora também para as chamadas de ferramenta dos membros, qualquer que seja o gate deles; veja <a href="../concepts/delegated-scope/">Escopo delegado</a>.</em></li>
+<li><strong>"O kill-switch para o time inteiro"</strong> (docstring de <code>Team</code>) só vale quando o coordenador e os membros compartilham um gate, o que acontece quando nenhum deles recebe gate e todos usam o gate padrão do processo. O <code>Team</code> não repassa seu gate aos membros: com <code>Team(..., gate=g)</code>, <code>g</code> decide as chamadas de delegação, e um membro sem gate próprio consulta o gate padrão do processo. Acionar o kill-switch de <code>g</code> então bloqueia novas delegações, mas não as chamadas de ferramenta de um membro que já está rodando. <em>Atualização (0.8.0): o kill-switch do gate do time agora também para as chamadas de ferramenta dos membros, qualquer que seja o gate deles; veja <a href="../concepts/delegated-scope/">Escopo delegado</a>.</em></li>
 <li><strong>"Suporte a MCP"</strong> hoje significa que o gate é exposto <em>como</em> um servidor MCP para checagens consultivas. Ele não coloca gate nas ferramentas que um agente chama em outros servidores MCP.</li>
 <li><strong>Os argumentos são resumidos por hash por padrão</strong> (<code>include_args=False</code>). Uma cadeia de delegação que registra o escopo como dado precisa decidir o que é guardado em claro e o que como hash, ou a cadeia não pode ser lida de volta sem os argumentos.</li>
 </ol>

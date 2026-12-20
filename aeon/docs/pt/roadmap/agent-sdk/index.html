@@ -2922,22 +2922,22 @@
 </tr>
 <tr>
 <td>Log de auditoria v2: MAC com chave por registro, rotação de chave, pontos de controle exportáveis (âncoras)</td>
-<td><strong>próximo</strong> (0.8.0)</td>
-<td>na <code>main</code>: <code>aeon audit keygen</code>, <code>anchor</code>, <code>verify --key-file/--anchors</code>; logs antigos continuam verificáveis</td>
+<td><strong>entregue</strong> (0.8.0)</td>
+<td><code>aeon audit keygen</code>, <code>anchor</code>, <code>verify --key-file/--anchors</code>; logs antigos continuam verificáveis</td>
 </tr>
 <tr>
 <td>Log de auditoria v2: agente, originador, cadeia de delegação, tipo de fronteira</td>
-<td><strong>próximo</strong> (0.8.0), na main</td>
+<td><strong>entregue</strong> (0.8.0)</td>
 <td>fatia 2 do log v2: <code>boundary</code>, <code>originator</code>, <code>parent_decision_id</code>, <code>chain_id</code>, <code>chain</code>, <code>depth</code>, <code>scope_sha256</code> em todo registro de decisão, <code>delegation.start</code> e <code>delegation.end</code> do <code>Team</code>; <code>remote</code> fica nulo até MCP e A2A serem registrados; <a href="../../concepts/audit-chain/#cadeia-de-delegacao">Cadeia de auditoria</a></td>
 </tr>
 <tr>
 <td>Comando <code>aeon audit</code> que reconstrói a cadeia de delegação a partir de um evento</td>
-<td><strong>próximo</strong> (0.8.0), na main</td>
+<td><strong>entregue</strong> (0.8.0)</td>
 <td><code>aeon audit chain &lt;decision_id&gt;</code></td>
 </tr>
 <tr>
 <td>Escopo delegado que só mantém ou estreita, BLOCK fora dele</td>
-<td><strong>próximo</strong> (0.8.0), na main</td>
+<td><strong>entregue</strong> (0.8.0)</td>
 <td><code>Scope</code>, <code>delegated()</code>, <code>Team(scope=, scopes=)</code>; testes de propriedade que tentam quebrar a invariante; <a href="../../concepts/delegated-scope/">Escopo delegado</a></td>
 </tr>
 <tr>

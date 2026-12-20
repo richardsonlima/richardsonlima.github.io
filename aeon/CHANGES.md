@@ -1,3 +1,9 @@
+## 2026-12-20 (aeon-core 0.8.0)
+
+- home and every page: version 0.8.0 in the PyPI button, badge, footer and eyebrow ("Keyed audit log, delegation chain and delegated scope")
+- home: the Gate pillar mentions delegated scopes (`Scope`), the Prove pillar the keyed log, anchors and `aeon audit chain`
+- docs: synced to the aeon-core release 0.8.0
+
 ## 2026-12-06 (aeon-core 0.7.2)
 
 - home and every page: version 0.7.2 in the PyPI button, badge and eyebrow ("Streaming falls back on an empty reply")
