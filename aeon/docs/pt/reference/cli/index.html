@@ -4128,7 +4128,7 @@
 <p>serve the server's tools over stdio, every call gated (--json: ready line on stderr)</p>
 <div class="highlight"><pre><span></span><code>usage: aeon mcp proxy [-h] [--json] [--policy {record,lock}] [--mode {shadow,enforce}]
                       [--allow TOOL] [--deny TOOL] [--timeout SECONDS] [--lock LOCK] --server
-                      SERVER [--env NAME]
+                      SERVER [--env NAME] [--url URL] [--header NAME=VARIABLE]
                       ...
 </code></pre></div>
 <table>
@@ -4186,6 +4186,16 @@
 <td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
 </tr>
 <tr>
+<td><code>--url</code></td>
+<td></td>
+<td>reach the server over streamable HTTP instead of starting it (https, or http on the loopback interface)</td>
+</tr>
+<tr>
+<td><code>--header</code></td>
+<td></td>
+<td>with --url: send header NAME with the value of environment variable VARIABLE (repeatable)</td>
+</tr>
+<tr>
 <td><code>upstream</code></td>
 <td></td>
 <td>-- command [args...]</td>
@@ -4194,7 +4204,9 @@
 </table>
 <h3 id="aeon-mcp-list"><code>aeon mcp list</code><a class="headerlink" href="#aeon-mcp-list" title="Permanent link">&para;</a></h3>
 <p>list the server's tools and compare them with the lock file</p>
-<div class="highlight"><pre><span></span><code>usage: aeon mcp list [-h] [--json] [--lock LOCK] --server SERVER [--env NAME] ...
+<div class="highlight"><pre><span></span><code>usage: aeon mcp list [-h] [--json] [--lock LOCK] --server SERVER [--env NAME] [--url URL]
+                     [--header NAME=VARIABLE]
+                     ...
 </code></pre></div>
 <table>
 <thead>
@@ -4224,6 +4236,16 @@
 <td><code>--env</code></td>
 <td></td>
 <td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
+</tr>
+<tr>
+<td><code>--url</code></td>
+<td></td>
+<td>reach the server over streamable HTTP instead of starting it (https, or http on the loopback interface)</td>
+</tr>
+<tr>
+<td><code>--header</code></td>
+<td></td>
+<td>with --url: send header NAME with the value of environment variable VARIABLE (repeatable)</td>
 </tr>
 <tr>
 <td><code>upstream</code></td>
@@ -4234,7 +4256,9 @@
 </table>
 <h3 id="aeon-mcp-diff"><code>aeon mcp diff</code><a class="headerlink" href="#aeon-mcp-diff" title="Permanent link">&para;</a></h3>
 <p>show what changed since the tools were pinned</p>
-<div class="highlight"><pre><span></span><code>usage: aeon mcp diff [-h] [--json] [--lock LOCK] --server SERVER [--env NAME] ...
+<div class="highlight"><pre><span></span><code>usage: aeon mcp diff [-h] [--json] [--lock LOCK] --server SERVER [--env NAME] [--url URL]
+                     [--header NAME=VARIABLE]
+                     ...
 </code></pre></div>
 <table>
 <thead>
@@ -4266,6 +4290,16 @@
 <td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
 </tr>
 <tr>
+<td><code>--url</code></td>
+<td></td>
+<td>reach the server over streamable HTTP instead of starting it (https, or http on the loopback interface)</td>
+</tr>
+<tr>
+<td><code>--header</code></td>
+<td></td>
+<td>with --url: send header NAME with the value of environment variable VARIABLE (repeatable)</td>
+</tr>
+<tr>
 <td><code>upstream</code></td>
 <td></td>
 <td>-- command [args...]</td>
@@ -4274,7 +4308,9 @@
 </table>
 <h3 id="aeon-mcp-approve"><code>aeon mcp approve</code><a class="headerlink" href="#aeon-mcp-approve" title="Permanent link">&para;</a></h3>
 <p>review changes in a terminal and pin them</p>
-<div class="highlight"><pre><span></span><code>usage: aeon mcp approve [-h] [--json] [--tool TOOL] [--lock LOCK] --server SERVER [--env NAME] ...
+<div class="highlight"><pre><span></span><code>usage: aeon mcp approve [-h] [--json] [--tool TOOL] [--lock LOCK] --server SERVER [--env NAME]
+                        [--url URL] [--header NAME=VARIABLE]
+                        ...
 </code></pre></div>
 <table>
 <thead>
@@ -4309,6 +4345,16 @@
 <td><code>--env</code></td>
 <td></td>
 <td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
+</tr>
+<tr>
+<td><code>--url</code></td>
+<td></td>
+<td>reach the server over streamable HTTP instead of starting it (https, or http on the loopback interface)</td>
+</tr>
+<tr>
+<td><code>--header</code></td>
+<td></td>
+<td>with --url: send header NAME with the value of environment variable VARIABLE (repeatable)</td>
 </tr>
 <tr>
 <td><code>upstream</code></td>

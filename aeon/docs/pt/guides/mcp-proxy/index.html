@@ -1182,6 +1182,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#um-servidor-por-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Um servidor por HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quem-o-servidor-diz-que-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quem o servidor diz que é
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#revisar-e-aprovar-ferramentas" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2584,6 +2606,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#um-servidor-por-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Um servidor por HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quem-o-servidor-diz-que-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quem o servidor diz que é
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#revisar-e-aprovar-ferramentas" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2694,15 +2738,28 @@
 <li>Ele recebe só algumas variáveis de ambiente seguras (<code>PATH</code>, <code>HOME</code>, <code>LANG</code>, o diretório temporário e, no Windows, as do sistema) mais as nomeadas com <code>--env</code>. Deixe as credenciais do servidor no ambiente do proxy e nomeie-as, para que a configuração do cliente não as guarde.</li>
 <li>O comando do servidor vem só da linha de comando, que está na configuração do cliente. Ele nunca é lido do <code>aeon.toml</code>.</li>
 </ul>
+<h2 id="um-servidor-por-http">Um servidor por HTTP<a class="headerlink" href="#um-servidor-por-http" title="Permanent link">&para;</a></h2>
+<p>Para um servidor acessado pelo transporte HTTP do MCP (streamable HTTP), passe <code>--url</code> no lugar de um comando:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">FILES_MCP_AUTH</span><span class="o">=</span><span class="s2">"Bearer ..."</span><span class="w">   </span><span class="c1"># no ambiente do proxy, não na configuração do cliente</span>
+aeon<span class="w"> </span>mcp<span class="w"> </span>proxy<span class="w"> </span>--server<span class="w"> </span>files<span class="w"> </span>--url<span class="w"> </span>https://mcp.example.com/mcp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--header<span class="w"> </span><span class="nv">Authorization</span><span class="o">=</span>FILES_MCP_AUTH
+</code></pre></div>
+<ul>
+<li>A URL tem que ser <code>https</code>, ou <code>http</code> para exatamente <code>localhost</code>, <code>127.0.0.1</code> ou <code>::1</code>, e não pode levar usuário nem senha. <code>localhost</code> vale pelo nome, então mantenha-o apontando para a interface de loopback.</li>
+<li><code>--header NOME=VARIAVEL</code> envia o cabeçalho <code>NOME</code> com o valor da variável de ambiente <code>VARIAVEL</code>. O valor nunca aparece na linha de comando, nos logs nem no log de auditoria.</li>
+<li>Um erro ao chegar ao servidor é informado só pelo tipo, porque o texto pode conter a URL.</li>
+</ul>
+<h2 id="quem-o-servidor-diz-que-e">Quem o servidor diz que é<a class="headerlink" href="#quem-o-servidor-diz-que-e" title="Permanent link">&para;</a></h2>
+<p>Ao iniciar, o proxy grava no log de auditoria um evento <code>mcp.upstream</code>: o transporte, o nome do programa e o número de argumentos (stdio) ou o <code>esquema://host:porta</code> da URL (HTTP), e o nome, a versão e a versão de protocolo que o servidor declarou. A declaração do servidor é registrada como veio e não é verificada. Argumentos, caminhos, query strings e cabeçalhos nunca são gravados.</p>
 <h2 id="revisar-e-aprovar-ferramentas">Revisar e aprovar ferramentas<a class="headerlink" href="#revisar-e-aprovar-ferramentas" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>mcp<span class="w"> </span>list<span class="w">    </span>--server<span class="w"> </span>files<span class="w"> </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>@modelcontextprotocol/server-filesystem<span class="w"> </span>/home/eu/notas
 aeon<span class="w"> </span>mcp<span class="w"> </span>diff<span class="w">    </span>--server<span class="w"> </span>files<span class="w"> </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>...<span class="w">   </span><span class="c1"># sai com 1 quando uma ferramenta difere do pin</span>
 aeon<span class="w"> </span>mcp<span class="w"> </span>approve<span class="w"> </span>--server<span class="w"> </span>files<span class="w"> </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>...<span class="w">   </span><span class="c1"># mostra cada mudança e pergunta</span>
 aeon<span class="w"> </span>mcp<span class="w"> </span>status<span class="w">                                  </span><span class="c1"># os pins do arquivo de lock, sem iniciar servidor</span>
 </code></pre></div>
-<p><code>list</code> e <code>diff</code> iniciam o servidor, listam e comparam com o arquivo de lock sem fixar nada. <code>diff</code> mostra todos os campos que um pin cobre (título, descrição, anotações, esquemas de entrada e de saída): inteiros para uma ferramenta nova, e o valor fixado e o atual de cada campo alterado. Caracteres invisíveis, de controle e de direção de texto aparecem como <code>&lt;U+XXXX&gt;</code>, para que um texto escondido do leitor fique visível. <code>approve</code> faz o mesmo, pergunta uma vez e fixa o que você aceitar; ele só roda num terminal, nunca a partir de um pipe ou script. <code>--tool NOME</code> limita a algumas ferramentas.</p>
+<p><code>list</code> e <code>diff</code> iniciam o servidor, listam e comparam com o arquivo de lock sem fixar nada. <code>diff</code> mostra todos os campos que um pin cobre (título, descrição, anotações, esquemas de entrada e de saída): inteiros para uma ferramenta nova, e o valor fixado e o atual de cada campo alterado. Caracteres invisíveis, de controle e de direção de texto aparecem como <code>&lt;U+XXXX&gt;</code>, para que um texto escondido do leitor fique visível. <code>approve</code> faz o mesmo, inclui as ferramentas que o <code>record</code> fixou na primeira vez que as viu e que ninguém revisou ainda (mostradas inteiras), pergunta uma vez e fixa ou marca como revisado o que você aceitar; ele só roda num terminal, nunca a partir de um pipe ou script. <code>--tool NOME</code> limita a algumas ferramentas. <code>approve --json</code> lista em <code>pinned</code> as ferramentas que fixou e em <code>reviewed</code> as que só marcou como revisadas. <code>status</code> marca os pins que ninguém revisou. Um arquivo de lock escrito antes dessa marca existir carrega todos os pins como não revisados, inclusive os que uma pessoa aprovou: rode <code>approve</code> uma vez para marcá-los de novo.</p>
 <h2 id="o-que-isso-nao-faz">O que isso não faz<a class="headerlink" href="#o-que-isso-nao-faz" title="Permanent link">&para;</a></h2>
-<p>Veja os limites conhecidos 50 a 53: o cliente, ou qualquer outra coisa na máquina, ainda pode iniciar o servidor direto; há um servidor por proxy e só por stdio; a procedência não é rastreada no proxy; e um <code>BLOCK</code> para o proxy inteiro. Os limites do <a href="../mcp-client/"><code>GatedMcp</code></a> (40 a 45) também valem.</p>
+<p>Veja os limites conhecidos 50 a 53: o cliente, ou qualquer outra coisa na máquina, ainda pode iniciar o servidor direto; há um servidor por proxy, e os clientes chegam ao proxy só por stdio; a procedência não é rastreada no proxy; e um <code>BLOCK</code> para o proxy inteiro. Os limites do <a href="../mcp-client/"><code>GatedMcp</code></a> (40 a 45) também valem.</p>
 
 
 

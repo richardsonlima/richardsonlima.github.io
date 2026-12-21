@@ -3903,6 +3903,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.PinStore.unreviewed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unreviewed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.PinStore.review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        review
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4017,6 +4039,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Upstream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.proxy.Upstream.origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        origin
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4036,6 +4075,17 @@
     <span class="md-ellipsis">
       
         alive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.proxy.UpstreamConnection.describe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        describe
       
     </span>
   </a>
@@ -8726,6 +8776,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.PinStore.unreviewed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unreviewed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.PinStore.review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        review
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8840,6 +8912,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Upstream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.proxy.Upstream.origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        origin
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -8859,6 +8948,17 @@
     <span class="md-ellipsis">
       
         alive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.proxy.UpstreamConnection.describe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        describe
       
     </span>
   </a>
@@ -18081,6 +18181,83 @@ operator action: code that can call it can approve anything.</p>
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.mcp.PinStore.unreviewed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">unreviewed</span>
+
+
+<a href="#aeon.mcp.PinStore.unreviewed" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">unreviewed</span><span class="p">(</span><span class="n">server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ToolPin</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Pins taken at first sight that no person has reviewed, by server and tool.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.mcp.PinStore.review" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">review</span>
+
+
+<a href="#aeon.mcp.PinStore.review" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">review</span><span class="p">(</span>
+    <span class="n">server</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ToolPin</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mark unreviewed pins of <code>server</code> (all, or <code>tools</code>) as reviewed by a person.</p>
+<p>The definitions do not change. Call :meth:<code>save</code> to keep it. This is an operator
+action, like :meth:<code>approve</code>.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A named tool has no unreviewed pin.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>tools</code> is a single string.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -18157,6 +18334,9 @@ operator action: code that can call it can approve anything.</p>
 
 
         <p>The digests and the full definition of one tool of one server, as approved.</p>
+<p><code>reviewed</code> is true when a person approved it (:meth:<code>PinStore.approve</code> or
+:meth:<code>PinStore.review</code>) and false when it was pinned at first sight by
+<code>pin_policy="record"</code> (trust on first use).</p>
 
 
 
@@ -18445,7 +18625,11 @@ to text.</p>
 
 
 
-        <p>How to start the upstream server: a program and its arguments, never a shell line.</p>
+        <p>How to reach the upstream server: a program to start, or a URL.</p>
+<p>A program is started with its arguments, never through a shell. A URL is reached
+over the MCP streamable HTTP transport; it must be <code>https</code>, or <code>http</code> on the
+loopback interface (exactly <code>localhost</code>, <code>127.0.0.1</code> or <code>::1</code>), so headers are
+not sent in clear over a network.</p>
 
 
 <p><span class="doc-section-title">Attributes:</span></p>
@@ -18502,6 +18686,53 @@ to text.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.mcp.proxy.Upstream.url">url</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The server's MCP endpoint, instead of <code>command</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.mcp.proxy.Upstream.headers">headers</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>HTTP headers sent with every request to <code>url</code> (an <code>Authorization</code>
+header, for example).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Neither or both of <code>command</code> and <code>url</code>, or a URL that is not
+<code>https</code> and not on the loopback interface.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -18525,6 +18756,26 @@ to text.</p>
 
 
 
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.mcp.proxy.Upstream.origin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">origin</span>
+
+
+<a href="#aeon.mcp.proxy.Upstream.origin" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">origin</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p><code>scheme://host[:port]</code> of the URL, without credentials, path or query.</p>
+
+
+    </div>
+
+</div>
 
 
 
@@ -18598,6 +18849,28 @@ yields the session; the default starts <code>upstream</code> with the <code>mcp<
 
 
 
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.mcp.proxy.UpstreamConnection.describe" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">describe</span>
+
+
+<a href="#aeon.mcp.proxy.UpstreamConnection.describe" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">describe</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Who the upstream is: how it was reached, and what it says about itself.</p>
+<p><code>server_name</code>, <code>server_version</code> and <code>protocol</code> are declared by the server
+and not verified. No arguments, headers or URL paths are included.</p>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 
