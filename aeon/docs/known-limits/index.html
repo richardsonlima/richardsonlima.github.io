@@ -1085,6 +1085,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guides/mcp-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Put the gate in front of an MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guides/axioms/" class="md-nav__link">
         
   
@@ -2552,7 +2580,7 @@
 <li><strong><code>protect_key</code> is syntactic.</strong> <code>[aeon.audit] protect_key = true</code> blocks an action whose string arguments resolve to the key file or contain its name, approved or not. A tool that builds the path itself, a command that spells the name another way (a glob, an environment variable, an encoded string), a bare name of a link to the file, a key file name shorter than 6 characters used without a path, a string nested more than four levels deep and code that runs in the gate's process and reads the file are not caught. It lowers the chance that a tool call reads the key; it does not keep a determined agent away from it.</li>
 <li><strong>A gate with no axioms allows every action.</strong> <code>Gate([], mode="enforce")</code> returns GO for any tool, including a destructive one: there is no default deny. The gate fails closed on its own errors (an exception inside <code>decide</code>, or an axiom that raises, is a BLOCK that enters Safe State), not on a missing policy. Check that your policy is loaded before switching to enforce.</li>
 <li><strong>A failing audit log does not change decisions.</strong> If writing a record raises, the gate counts it in <code>gate_errors</code>, drops that record and decides as usual. The audit log observes; it is not a precondition for acting. Watch <code>gate_errors</code> and <code>AuditLog.stats</code> if a lost record matters to you.</li>
-<li><strong>A wrapper in the library can be bypassed by code that calls the server directly.</strong> <code>GatedMcp</code> gates the functions it hands out. Code in the same process that holds the session, or that opens its own connection to the server, calls the tools without the gate deciding. A proxy in front of the server, which the agent cannot go around, comes in a later release.</li>
+<li><strong>A wrapper in the library can be bypassed by code that calls the server directly.</strong> <code>GatedMcp</code> gates the functions it hands out. Code in the same process that holds the session, or that opens its own connection to the server, calls the tools without the gate deciding. <code>aeon mcp proxy</code> puts the gate in front of the server process instead (known limits 50 to 53).</li>
 <li><strong>The wrapper does not see the host's native tools.</strong> It decides only on the tools of the server it wraps. A host application that exposes its own tools, or other servers, to the model has to put them behind the gate separately.</li>
 <li><strong>Trust on first use pins a tool that was already altered.</strong> With <code>pin_policy="record"</code> the first definition seen is the one recorded. If the server already described the tool in a misleading way on that first listing, the pin keeps that text. Review a first listing before approving it, or build the lock file from a listing you reviewed and run with <code>pin_policy="lock"</code>.</li>
 <li><strong>A swap between two listings is seen only at the next listing.</strong> The digest is compared with the last listing, not with the server at the moment of the call, and the call does not list again. A server that changes a tool after <code>refresh()</code> and changes it back before the next one is not seen. Call <code>refresh()</code> when the server says its list changed, and at the start of each run.</li>
@@ -2562,6 +2590,10 @@
 <li><strong>Context taint does not say which argument came from the content.</strong> Every action after untrusted content is marked, so expect findings on actions that had nothing to do with it. Value taint, which matches arguments against the content, is not in this release.</li>
 <li><strong>A run without taint is not a clean run.</strong> Only content recorded in the ledger counts: the results of a <code>GatedMcp</code> with <code>trust="untrusted"</code> and what code passes to <code>add_untrusted</code>. A local tool that fetches a web page, a file the user attached or a server marked <code>trusted</code> taint nothing.</li>
 <li><strong>The ledger follows the context.</strong> A thread started without a copy of the context does not see it, so a tool that hands work to such a thread decides and records without the ledger. <code>asyncio.to_thread</code>, <code>asyncio.create_task</code> and <code>aeon.axioms.propagate</code> copy it.</li>
+<li><strong>The proxy does not stop anyone from starting the server directly.</strong> The client, or any program on the machine, can still run the server's command without the proxy. Keep the server's credentials only in the proxy's environment (named with <code>--env</code>) so a server started another way does not get them, and remove the server's own entry from the client's configuration.</li>
+<li><strong>One server per proxy, over stdio only.</strong> <code>aeon mcp proxy</code> starts one server as a subprocess and serves one client over stdio. Servers reached over HTTP, several servers behind one proxy and servers declared in <code>aeon.toml</code> are not supported yet.</li>
+<li><strong>The proxy does not track provenance.</strong> It has no run to tie untrusted content to, so <code>provenance_guard</code> sees no ledger there and passes. Use <code>GatedMcp</code> with <code>Agent(provenance=True)</code> when the agent is your own code.</li>
+<li><strong>A <code>BLOCK</code> stops the whole proxy.</strong> Every call through one proxy is decided for one agent name, and a <code>BLOCK</code> puts that agent in Safe State, so later calls are refused until the proxy is started again. Use <code>LIMIT</code> for a rule that should stop one call only. The proxy has no one to ask for approval, so in enforce mode a <code>LIMIT</code> refuses the call too.</li>
 </ol>
 <p>Measurements are from one machine (Apple M1, Python 3.10.21, 2026-11-27) and describe that machine only. See <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
 

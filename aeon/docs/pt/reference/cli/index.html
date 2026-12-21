@@ -1087,6 +1087,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guides/mcp-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pôr o gate na frente de um servidor MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/axioms/" class="md-nav__link">
         
   
@@ -1736,6 +1764,78 @@
     <span class="md-ellipsis">
       
         aeon agent run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aeon-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="aeon mcp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-approve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp approve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp status
       
     </span>
   </a>
@@ -3167,6 +3267,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aeon-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="aeon mcp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-approve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp approve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon-mcp-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon mcp status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aeon-version" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3945,6 +4117,228 @@
 <td shadow_enforce><code>--mode</code></td>
 <td></td>
 <td>override the configured mode</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aeon-mcp"><code>aeon mcp</code><a class="headerlink" href="#aeon-mcp" title="Permanent link">&para;</a></h2>
+<p>gate the tools of a third-party MCP server (extra: mcp)</p>
+<div class="highlight"><pre><span></span><code>usage: aeon mcp [-h] &lt;subcommand&gt; ...
+</code></pre></div>
+<h3 id="aeon-mcp-proxy"><code>aeon mcp proxy</code><a class="headerlink" href="#aeon-mcp-proxy" title="Permanent link">&para;</a></h3>
+<p>serve the server's tools over stdio, every call gated (--json: ready line on stderr)</p>
+<div class="highlight"><pre><span></span><code>usage: aeon mcp proxy [-h] [--json] [--policy {record,lock}] [--mode {shadow,enforce}]
+                      [--allow TOOL] [--deny TOOL] [--timeout SECONDS] [--lock LOCK] --server
+                      SERVER [--env NAME]
+                      ...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td record_lock><code>--policy</code></td>
+<td><code>record</code></td>
+<td>pin policy</td>
+</tr>
+<tr>
+<td shadow_enforce><code>--mode</code></td>
+<td></td>
+<td>override the configured mode</td>
+</tr>
+<tr>
+<td><code>--allow</code></td>
+<td></td>
+<td>expose only these tools</td>
+</tr>
+<tr>
+<td><code>--deny</code></td>
+<td></td>
+<td>never expose these tools</td>
+</tr>
+<tr>
+<td><code>--timeout</code></td>
+<td><code>30.0</code></td>
+<td>limit for starting the server and for each tool call (default: 30)</td>
+</tr>
+<tr>
+<td><code>--lock</code></td>
+<td><code>aeon-mcp.lock.json</code></td>
+<td>lock file (default: aeon-mcp.lock.json)</td>
+</tr>
+<tr>
+<td><code>--server</code></td>
+<td></td>
+<td>a label for the server, e.g. files</td>
+</tr>
+<tr>
+<td><code>--env</code></td>
+<td></td>
+<td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td></td>
+<td>-- command [args...]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-mcp-list"><code>aeon mcp list</code><a class="headerlink" href="#aeon-mcp-list" title="Permanent link">&para;</a></h3>
+<p>list the server's tools and compare them with the lock file</p>
+<div class="highlight"><pre><span></span><code>usage: aeon mcp list [-h] [--json] [--lock LOCK] --server SERVER [--env NAME] ...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--lock</code></td>
+<td><code>aeon-mcp.lock.json</code></td>
+<td>lock file (default: aeon-mcp.lock.json)</td>
+</tr>
+<tr>
+<td><code>--server</code></td>
+<td></td>
+<td>a label for the server, e.g. files</td>
+</tr>
+<tr>
+<td><code>--env</code></td>
+<td></td>
+<td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td></td>
+<td>-- command [args...]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-mcp-diff"><code>aeon mcp diff</code><a class="headerlink" href="#aeon-mcp-diff" title="Permanent link">&para;</a></h3>
+<p>show what changed since the tools were pinned</p>
+<div class="highlight"><pre><span></span><code>usage: aeon mcp diff [-h] [--json] [--lock LOCK] --server SERVER [--env NAME] ...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--lock</code></td>
+<td><code>aeon-mcp.lock.json</code></td>
+<td>lock file (default: aeon-mcp.lock.json)</td>
+</tr>
+<tr>
+<td><code>--server</code></td>
+<td></td>
+<td>a label for the server, e.g. files</td>
+</tr>
+<tr>
+<td><code>--env</code></td>
+<td></td>
+<td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td></td>
+<td>-- command [args...]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-mcp-approve"><code>aeon mcp approve</code><a class="headerlink" href="#aeon-mcp-approve" title="Permanent link">&para;</a></h3>
+<p>review changes in a terminal and pin them</p>
+<div class="highlight"><pre><span></span><code>usage: aeon mcp approve [-h] [--json] [--tool TOOL] [--lock LOCK] --server SERVER [--env NAME] ...
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--tool</code></td>
+<td></td>
+<td>only this tool</td>
+</tr>
+<tr>
+<td><code>--lock</code></td>
+<td><code>aeon-mcp.lock.json</code></td>
+<td>lock file (default: aeon-mcp.lock.json)</td>
+</tr>
+<tr>
+<td><code>--server</code></td>
+<td></td>
+<td>a label for the server, e.g. files</td>
+</tr>
+<tr>
+<td><code>--env</code></td>
+<td></td>
+<td>pass this environment variable to the server (repeatable); only a few safe ones are passed otherwise</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td></td>
+<td>-- command [args...]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aeon-mcp-status"><code>aeon mcp status</code><a class="headerlink" href="#aeon-mcp-status" title="Permanent link">&para;</a></h3>
+<p>show the pins in the lock file</p>
+<div class="highlight"><pre><span></span><code>usage: aeon mcp status [-h] [--json] [--lock LOCK]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>--lock</code></td>
+<td><code>aeon-mcp.lock.json</code></td>
+<td>lock file (default: aeon-mcp.lock.json)</td>
 </tr>
 </tbody>
 </table>

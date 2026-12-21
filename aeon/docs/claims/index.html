@@ -1085,6 +1085,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guides/mcp-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Put the gate in front of an MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guides/axioms/" class="md-nav__link">
         
   
@@ -2452,7 +2480,7 @@
 <li><code>measured</code>: implemented, and a committed benchmark result satisfies the claim</li>
 </ul>
 <p>A claim whose measurement misses its target stays <code>implemented</code> and carries a note saying so. Measured values come from the committed results of one machine, see <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 21 | <code>measured</code>: 8</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 22 | <code>measured</code>: 8</p>
 <table>
 <thead>
 <tr>
@@ -2624,6 +2652,13 @@
 <td><code>tests/test_gated_mcp.py::test_calls_go_through_the_gate_and_are_audited_with_the_mcp_boundary</code><br><code>tests/test_gated_mcp.py::test_a_blocking_axiom_stops_the_upstream_call</code><br><code>tests/test_gated_mcp.py::test_a_changed_definition_is_drift_and_alerts_in_record_mode</code><br><code>tests/test_gated_mcp.py::test_changes_that_are_not_changes_do_not_drift</code><br><code>tests/test_gated_mcp.py::test_lock_policy_drift_is_limit_hidden_in_enforce_and_kept_in_shadow</code><br><code>tests/test_gated_mcp.py::test_a_tampered_entry_counts_as_unpinned</code><br><code>tests/test_gated_mcp.py::test_digest_is_invariant_to_key_permutation</code><br><code>docs/guides/mcp-client.md</code><br><code>docs/known-limits.md</code></td>
 <td></td>
 <td>2026-12-20</td>
+</tr>
+<tr>
+<td><strong>mcp-proxy-gates-calls</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. <code>aeon mcp proxy</code> starts one MCP server over stdio and serves its tools to the client under their own names; every <code>tools/call</code> is decided by the gate before it reaches the server, and a <code>BLOCK</code> or an unapproved <code>LIMIT</code> in enforce mode returns an <code>isError</code> result without calling the server. Under <code>--policy lock</code> in enforce mode a tool whose description changed is left out of <code>tools/list</code>. The server gets only a short list of environment variables plus those named with <code>--env</code>. In the tests the server ran as a real subprocess through the <code>mcp</code> client. The proxy does not stop anyone from starting the server directly (known limits 50 to 53).</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_mcp_proxy.py::test_the_proxy_command_gates_a_real_server</code><br><code>tests/test_mcp_proxy.py::test_a_blocked_call_never_reaches_the_server</code><br><code>tests/test_mcp_proxy.py::test_under_lock_a_changed_tool_leaves_the_list_in_enforce</code><br><code>tests/test_mcp_proxy.py::test_list_diff_and_approve_against_a_real_server</code><br><code>tests/test_mcp_proxy.py::test_the_upstream_gets_only_safe_and_named_variables</code><br><code>docs/guides/mcp-proxy.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-21</td>
 </tr>
 <tr>
 <td><strong>mcp-tools</strong><br>The runtime exposes aeon_check_action, aeon_status, aeon_audit_verify and aeon_run_campaign over MCP (stdio).</td>

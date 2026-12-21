@@ -260,6 +260,13 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/mcp-client/"/>
     </url>
     <url>
+        <loc>https://www.richardsonlima.com.br/aeon/docs/guides/mcp-proxy/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/mcp-proxy/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/mcp-proxy/"/>
+    </url>
+    <url>
         <loc>https://www.richardsonlima.com.br/aeon/docs/guides/openai/</loc>
         <lastmod>2026-12-21</lastmod>
         <changefreq>daily</changefreq>
@@ -636,6 +643,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/mcp-client/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/mcp-client/"/>
+    </url>
+    <url>
+        <loc>https://www.richardsonlima.com.br/aeon/docs/pt/guides/mcp-proxy/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://www.richardsonlima.com.br/aeon/docs/pt/guides/mcp-proxy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.richardsonlima.com.br/aeon/docs/guides/mcp-proxy/"/>
     </url>
     <url>
         <loc>https://www.richardsonlima.com.br/aeon/docs/pt/guides/openai/</loc>
