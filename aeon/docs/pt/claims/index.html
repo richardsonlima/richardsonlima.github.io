@@ -664,6 +664,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../concepts/provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procedência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../concepts/budget/" class="md-nav__link">
         
   
@@ -1011,6 +1039,34 @@
     
   
     Proteger um agente LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/mcp-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proteger as ferramentas de um servidor MCP
   
 
     
@@ -2398,7 +2454,7 @@
 <li><code>measured</code>: implementada, e um resultado de benchmark versionado satisfaz a alegação</li>
 </ul>
 <p>Uma alegação cuja medição não atinge a meta continua <code>implemented</code> e traz uma nota dizendo isso. Os valores medidos vêm dos resultados versionados de uma máquina, veja <a href="../evidence/benchmarks/">Benchmarks</a>. O texto das alegações vem do código e está em inglês.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 19 | <code>measured</code>: 8</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 21 | <code>measured</code>: 8</p>
 <table>
 <thead>
 <tr>
@@ -2565,11 +2621,25 @@
 <td>2026-11-27</td>
 </tr>
 <tr>
+<td><strong>mcp-pin-drift-detected</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. <code>aeon.mcp.GatedMcp</code> decides every call to a tool of an MCP server at the gate (boundary <code>mcp</code>) before the upstream tool runs, and compares each tool's description and schema with the pin from an earlier listing: a changed word, an added space or a look-alike letter is drift, while the order of keys or tools and <code>1</code> against <code>1.0</code> are not. A pin is as good as the first listing it came from (trust on first use), a swap between two listings is seen at the next one, and a change in behaviour that keeps the description is not seen (known limits 40 to 45).</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_gated_mcp.py::test_calls_go_through_the_gate_and_are_audited_with_the_mcp_boundary</code><br><code>tests/test_gated_mcp.py::test_a_blocking_axiom_stops_the_upstream_call</code><br><code>tests/test_gated_mcp.py::test_a_changed_definition_is_drift_and_alerts_in_record_mode</code><br><code>tests/test_gated_mcp.py::test_changes_that_are_not_changes_do_not_drift</code><br><code>tests/test_gated_mcp.py::test_lock_policy_drift_is_limit_hidden_in_enforce_and_kept_in_shadow</code><br><code>tests/test_gated_mcp.py::test_a_tampered_entry_counts_as_unpinned</code><br><code>tests/test_gated_mcp.py::test_digest_is_invariant_to_key_permutation</code><br><code>docs/guides/mcp-client.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-20</td>
+</tr>
+<tr>
 <td><strong>mcp-tools</strong><br>The runtime exposes aeon_check_action, aeon_status, aeon_audit_verify and aeon_run_campaign over MCP (stdio).</td>
 <td><code>implemented</code></td>
 <td><code>tests/test_mcp.py::test_tools_list_names_and_schemas</code></td>
 <td></td>
 <td>2026-11-27</td>
+</tr>
+<tr>
+<td><strong>provenance-context-taint</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. With <code>Agent(provenance=True)</code> or <code>aeon.provenance.tracking()</code>, every result of a <code>GatedMcp</code> server marked untrusted is recorded in the run's ledger (source, digest and length, never the text), and <code>provenance_guard</code> flags every later action of the run: a listed sensitive tool waits for a human (<code>LIMIT</code>) and the rest get an <code>ALERT</code>. In the tests, an agent that read a poisoned ticket and then called <code>send_email</code> did not send it, on <code>run</code> and <code>arun</code>. This is context taint: it does not say which argument came from the content, and only content recorded in the ledger counts (known limits 46 to 49).</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_provenance.py::test_an_agent_with_provenance_holds_the_email_after_the_poisoned_read</code><br><code>tests/test_provenance.py::test_the_async_run_holds_it_too</code><br><code>tests/test_provenance.py::test_sensitive_tools_wait_for_a_human_and_others_are_alerted</code><br><code>tests/test_provenance.py::test_untrusted_results_are_recorded_on_the_sync_and_async_paths</code><br><code>tests/test_provenance.py::test_the_ledger_keeps_digests_not_content</code><br><code>tests/test_provenance.py::test_without_provenance_nothing_changes</code><br><code>docs/concepts/provenance.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-21</td>
 </tr>
 <tr>
 <td><strong>runtime-local-token</strong><br>The runtime requires a bearer token on /v1 routes and refuses to bind a non-loopback address unless explicitly allowed.</td>

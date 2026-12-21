@@ -664,6 +664,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../concepts/provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procedência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../concepts/budget/" class="md-nav__link">
         
   
@@ -1011,6 +1039,34 @@
     
   
     Proteger um agente LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/mcp-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proteger as ferramentas de um servidor MCP
   
 
     
@@ -2498,6 +2554,16 @@
 <li><strong><code>protect_key</code> é sintático.</strong> <code>[aeon.audit] protect_key = true</code> bloqueia uma ação cujos argumentos de texto resolvem para o arquivo da chave ou contêm o nome dele, aprovada ou não. Uma ferramenta que monta o caminho por conta própria, um comando que escreve o nome de outro jeito (um glob, uma variável de ambiente, uma string codificada), o nome solto de um link para o arquivo, um nome de arquivo de chave com menos de 6 caracteres usado sem caminho, uma string aninhada em mais de quatro níveis e código que roda no processo do gate e lê o arquivo não são pegos. Isso reduz a chance de uma chamada de ferramenta ler a chave; não afasta um agente determinado.</li>
 <li><strong>Um gate sem axiomas libera qualquer ação.</strong> <code>Gate([], mode="enforce")</code> devolve GO para qualquer ferramenta, inclusive uma destrutiva: não há negação por padrão. O gate falha fechado nos próprios erros (uma exceção dentro do <code>decide</code>, ou um axioma que levanta exceção, vira BLOCK e entra em Safe State), não na falta de política. Confira que a política foi carregada antes de passar para enforce.</li>
 <li><strong>Uma falha no log de auditoria não muda decisões.</strong> Se gravar um registro levantar exceção, o gate conta em <code>gate_errors</code>, descarta esse registro e decide normalmente. O log de auditoria observa; não é pré-condição para agir. Acompanhe <code>gate_errors</code> e <code>AuditLog.stats</code> se um registro perdido importar para você.</li>
+<li><strong>Um wrapper na biblioteca pode ser contornado por código que chama o servidor direto.</strong> <code>GatedMcp</code> protege as funções que entrega. Código no mesmo processo que tem a sessão, ou que abre a própria conexão com o servidor, chama as ferramentas sem o gate decidir. Um proxy na frente do servidor, que o agente não consegue contornar, vem numa versão futura.</li>
+<li><strong>O wrapper não enxerga as ferramentas nativas do host.</strong> Ele decide só sobre as ferramentas do servidor que envolve. Uma aplicação host que expõe ao modelo ferramentas próprias, ou de outros servidores, precisa colocá-las atrás do gate por fora.</li>
+<li><strong>A confiança no primeiro uso fixa uma ferramenta que já estava alterada.</strong> Com <code>pin_policy="record"</code>, a primeira definição vista é a que fica registrada. Se o servidor já descrevia a ferramenta de forma enganosa naquela primeira listagem, o pin guarda esse texto. Revise a primeira listagem antes de aprová-la, ou monte o arquivo de lock a partir de uma listagem revisada e rode com <code>pin_policy="lock"</code>.</li>
+<li><strong>Uma troca entre duas listagens só é vista na listagem seguinte.</strong> O hash é comparado com a última listagem, não com o servidor no momento da chamada, e a chamada não lista de novo. Um servidor que muda uma ferramenta depois de <code>refresh()</code> e volta ao que era antes da próxima não é visto. Chame <code>refresh()</code> quando o servidor avisar que a lista mudou e no começo de cada execução.</li>
+<li><strong>Quem pode escrever o arquivo de lock pode aprovar qualquer coisa.</strong> O arquivo guarda hashes e definições e nada os assina. Mantenha-o fora do alcance do agente (por exemplo com <code>protect_paths</code> no caminho dele, ou rodando o agente com um usuário que não consegue escrevê-lo). O arquivo de lock e <code>PinStore.approve</code> são ações do operador.</li>
+<li><strong>A mesma descrição com outro comportamento não é detectada.</strong> Um pin cobre o texto que a ferramenta mostra ao modelo: nome, título, descrição, anotações e schemas. Um servidor que mantém esse texto e muda o que a ferramenta faz não é visto, e anotações como <code>readOnlyHint</code> são afirmações do servidor, registradas e nunca tomadas como verdade.</li>
+<li><strong>O taint vale por run.</strong> <code>Agent(provenance=True)</code> abre um registro por run. Conteúdo não confiável que chegou ao modelo num turno anterior da sessão (por <code>add_history_to_context</code> ou por mensagens que o host passa), o resultado que um membro de time entrega ao coordenador e o texto que o host põe no prompt não são rastreados. Use um mesmo <code>Ledger</code> em todos os runs (<code>provenance=ledger</code>) para manter o taint, ou grave esse conteúdo você mesmo com <code>add_untrusted</code>.</li>
+<li><strong>O taint de contexto não diz qual argumento veio do conteúdo.</strong> Toda ação depois de conteúdo não confiável é marcada, então espere achados em ações que não tinham nada a ver com ele. O taint de valor, que compara os argumentos com o conteúdo, não está nesta versão.</li>
+<li><strong>Um run sem taint não é um run limpo.</strong> Só conta o conteúdo gravado no registro: os resultados de um <code>GatedMcp</code> com <code>trust="untrusted"</code> e o que o código passa a <code>add_untrusted</code>. Uma ferramenta local que baixa uma página, um arquivo que o usuário anexou ou um servidor marcado <code>trusted</code> não marcam nada.</li>
+<li><strong>O registro segue o contexto.</strong> Uma thread iniciada sem cópia do contexto não o enxerga, então uma ferramenta que passa trabalho a uma thread assim decide e grava sem o registro. <code>asyncio.to_thread</code>, <code>asyncio.create_task</code> e <code>aeon.axioms.propagate</code> copiam o contexto.</li>
 </ol>
 <p>As medições são de uma máquina (Apple M1, Python 3.10.21, 2026-11-27) e descrevem só aquela máquina. Veja <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
 
