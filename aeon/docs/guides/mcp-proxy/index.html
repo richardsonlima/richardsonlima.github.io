@@ -2729,6 +2729,7 @@
 <li><code>tools/call</code>: the gate decides first. A <code>BLOCK</code> or a <code>LIMIT</code> comes back as a result with <code>isError: true</code> and the gate's reason, and the server is not called. The proxy has no one to ask for an approval, so in enforce mode a <code>LIMIT</code> refuses the call. Otherwise the server's result is passed through as it is (text, structured content and other content types), cut to text above 4 MiB.</li>
 <li>When the server says its tool list changed, the proxy lists it again (at most once a second), compares the pins and tells the client with <code>notifications/tools/list_changed</code>.</li>
 </ul>
+<p><code>--check-args limit</code> (or <code>alert</code>, <code>block</code>) also checks each call's arguments against the tool's input schema before it reaches the server: see <a href="../mcp-client/#check-the-arguments">Check the arguments</a>. It is off by default. With <code>limit</code>, a malformed call is refused and the proxy keeps serving.</p>
 <p>The proxy has one agent name for every call. A <code>BLOCK</code> puts that agent in Safe State, so after it every call through the proxy is refused until the proxy is started again. Prefer <code>LIMIT</code> for rules that should stop one call and not the whole server. If the server process exits, every later call says so (<code>the upstream MCP server is gone</code>) until the proxy is started again.</p>
 <h2 id="starting-the-server">Starting the server<a class="headerlink" href="#starting-the-server" title="Permanent link">&para;</a></h2>
 <ul>

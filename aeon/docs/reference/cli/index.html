@@ -4125,8 +4125,9 @@
 <h3 id="aeon-mcp-proxy"><code>aeon mcp proxy</code><a class="headerlink" href="#aeon-mcp-proxy" title="Permanent link">&para;</a></h3>
 <p>serve the server's tools over stdio, every call gated (--json: ready line on stderr)</p>
 <div class="highlight"><pre><span></span><code>usage: aeon mcp proxy [-h] [--json] [--policy {record,lock}] [--mode {shadow,enforce}]
-                      [--allow TOOL] [--deny TOOL] [--timeout SECONDS] [--lock LOCK] --server
-                      SERVER [--env NAME] [--url URL] [--header NAME=VARIABLE]
+                      [--allow TOOL] [--deny TOOL] [--timeout SECONDS] [--check-args LEVEL]
+                      [--lock LOCK] --server SERVER [--env NAME] [--url URL]
+                      [--header NAME=VARIABLE]
                       ...
 </code></pre></div>
 <table>
@@ -4167,6 +4168,11 @@
 <td><code>--timeout</code></td>
 <td><code>30.0</code></td>
 <td>limit for starting the server and for each tool call (default: 30)</td>
+</tr>
+<tr>
+<td alert_limit_block><code>--check-args</code></td>
+<td></td>
+<td>check each call's arguments against the tool's input schema at this level (alert, limit or block; default: off)</td>
 </tr>
 <tr>
 <td><code>--lock</code></td>

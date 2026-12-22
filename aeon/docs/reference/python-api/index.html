@@ -2067,6 +2067,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.builtin.schema_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schema_check
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6934,6 +6945,17 @@
     <span class="md-ellipsis">
       
         provenance_guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.builtin.schema_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schema_check
       
     </span>
   </a>
@@ -12444,6 +12466,121 @@ sensitive tool is flagged even then.</p>
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h4 id="aeon.axioms.builtin.schema_check" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">schema_check</span>
+
+
+<a href="#aeon.axioms.builtin.schema_check" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">schema_check</span><span class="p">(</span>
+    <span class="n">schemas</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">LIMIT</span><span class="p">,</span>
+    <span class="n">extra_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">ALERT</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"schema_check"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AxiomSpec</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Object to arguments that do not fit the tool's declared JSON Schema.</p>
+<p><code>schemas</code> maps a tool name to its input schema, or is a function that returns the
+schema of a tool (<code>None</code> for a tool it does not know). A tool with no schema
+passes. The check covers the keywords listed in :mod:<code>aeon._schema</code>; others, such
+as <code>pattern</code> and <code>format</code>, are not checked.</p>
+<p>It checks the arguments against what the tool declared, so it catches a malformed
+call before it runs. It does not judge whether a well-formed call is a good idea.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>schemas</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | <span title="collections.abc.Callable">Callable</span>[[<span title="str">str</span>], <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Input schema per tool name, or a lookup function.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>level</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Level (aeon.axioms._types.Level)" href="#aeon.axioms.Level">Level</a> | <span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Verdict when an argument breaks the schema (wrong type, missing required
+property, value out of range, property the schema forbids).</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="aeon.axioms._types.Level.LIMIT">LIMIT</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>extra_level</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Level (aeon.axioms._types.Level)" href="#aeon.axioms.Level">Level</a> | <span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Verdict when the arguments carry a property the schema does not
+declare and does not forbid; <code>None</code> lets it pass.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="aeon.axioms._types.Level.ALERT">ALERT</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Axiom name in decisions.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;schema_check&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>A schema that cannot be checked (cyclic <code>$ref</code>, too deep, over the work budget)
+makes the rule raise, and the gate turns that into BLOCK.</p>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -17679,12 +17816,20 @@ drifted is left out. In shadow mode it stays and the gate only records it.</p>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">drift_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">LIMIT</span><span class="p">,</span>
     <span class="n">unpinned_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">LIMIT</span><span class="p">,</span>
+    <span class="n">schema_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">extra_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">ALERT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AxiomSpec</span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>The rule that turns pin drift into a finding. Add it to the gate.</p>
+        <p>The rules for this server's tools. Add them to the gate.</p>
+<p><code>mcp-schema:&lt;server&gt;</code> checks the arguments of each call against the input
+schema the server declared for the tool (see
+:func:<code>~aeon.axioms.builtin.schema_check</code>): <code>schema_level</code> when they break it,
+<code>extra_level</code> for a property it does not declare. It is off by default; pass
+<code>schema_level=Level.LIMIT</code> to add it. It protects the server from malformed
+calls; a call that fits the schema can still be a bad idea.</p>
 <p><code>mcp-pin:&lt;server&gt;</code> objects to a call to a tool of this server whose last listing
 differs from its pin (<code>drift_level</code>) or that has no pin (<code>unpinned_level</code>). It
 looks the tool up when the call is decided, so an approval takes effect without a
@@ -19220,6 +19365,7 @@ server needs are named one by one.</p>
     <span class="n">on_ready</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]</span>
     <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">,</span>
+    <span class="n">schema_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
 </code></pre></div>
 
@@ -19229,7 +19375,8 @@ server needs are named one by one.</p>
 <p>The pins recorded under <code>record</code> are saved to the lock file when the proxy exits.
 <code>on_ready</code> gets <code>{"server", "tools", "mode"}</code> once the tools are listed; without
 it a line is logged to stderr. <code>timeout</code> bounds the start and each upstream call,
-in seconds.</p>
+in seconds. <code>schema_level</code> adds the argument check of
+:meth:<code>~aeon.mcp.GatedMcp.axioms</code> at that level; <code>None</code> (the default) leaves it out.</p>
 
 
     </div>

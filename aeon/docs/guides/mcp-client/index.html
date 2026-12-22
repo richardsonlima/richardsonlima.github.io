@@ -1163,6 +1163,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-the-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the arguments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#events" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2615,6 +2626,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-the-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the arguments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#events" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2738,8 +2760,12 @@
 <p><code>PinStore</code> keeps a JSON file (<code>aeon-mcp.lock.json</code> by convention) with, for each server and tool, both digests and the whole approved definition. It is written to a temporary file and moved into place. An entry whose digests do not match its stored definition counts as unpinned and is listed in <code>store.invalid</code>, and <code>record</code> does not pin it again: it stays unpinned (<code>mcp.unpinned</code> with <code>reason: invalid_pin</code>) until you approve it; a file that is not valid JSON raises <code>ValueError</code> and is never read as an empty approval.</p>
 <p>To accept a change, look at <code>pins.diff()</code>, then <code>pins.approve("files", ["read_file"])</code> and <code>pins.save()</code>. An approval takes effect on the next call without a new listing.</p>
 <p>Each entry also says whether a person reviewed it: <code>reviewed</code> is false for a pin taken at first sight under <code>record</code>, and true after <code>approve</code> or <code>review</code>. <code>pins.unreviewed()</code> lists the pins nobody reviewed, and <code>pins.review("files", ["read_file"])</code> marks them reviewed without changing their definition. The flag is information for the operator, not a check: whoever can write the lock file can set it too (known limit 44).</p>
+<h2 id="check-the-arguments">Check the arguments<a class="headerlink" href="#check-the-arguments" title="Permanent link">&para;</a></h2>
+<p><code>mcp.axioms(schema_level=Level.LIMIT)</code> adds a second rule, <code>mcp-schema:&lt;server&gt;</code>, that checks the arguments of each call against the input schema the server declared for the tool, before the call reaches the server. Arguments that break the schema (wrong type, missing required property, value out of range or not in <code>enum</code>, property the schema forbids) get <code>schema_level</code>; a property the schema does not declare and does not forbid gets <code>extra_level</code> (<code>ALERT</code> by default, <code>None</code> to let it pass). The reason names the path and what was expected, never the value. It is off by default.</p>
+<p>The check covers <code>type</code>, <code>enum</code>, <code>const</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties</code>, <code>items</code>, the size and range keywords, <code>uniqueItems</code>, <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> and local <code>$ref</code>. It never runs a regular expression: <code>pattern</code>, <code>format</code>, <code>not</code>, <code>if</code> and the other keywords are not checked, and an <code>mcp.schema_partial</code> event lists them per tool. A schema it cannot check (cyclic <code>$ref</code>, nested too deeply, over its work budget, for example an <code>enum</code> of tens of thousands of values) makes the rule raise, and the gate turns that into <code>BLOCK</code>. The same check works on any tool through <code>aeon.axioms.builtin.schema_check({"tool": schema})</code>.</p>
+<p>It checks a call against what the server itself declared. That catches a malformed call before it runs; it does not tell whether a well-formed call is a good idea (known limit 54).</p>
 <h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h2>
-<p><code>GatedMcp</code> writes these to the audit log through <code>Gate.emit</code>: <code>mcp.pin</code>, <code>mcp.unpinned</code> (a tool seen without a pin under <code>lock</code>), <code>mcp.pin_drift</code>, <code>mcp.tool_rejected</code> and <code>mcp.refresh</code>. They carry the server label, tool names, digests and counts. Text from the server is stripped of control characters and cut to a fixed length, and argument values are never written.</p>
+<p><code>GatedMcp</code> writes these to the audit log through <code>Gate.emit</code>: <code>mcp.pin</code>, <code>mcp.unpinned</code> (a tool seen without a pin under <code>lock</code>), <code>mcp.pin_drift</code>, <code>mcp.tool_rejected</code>, <code>mcp.refresh</code> and <code>mcp.schema_partial</code> (keywords of a tool's input schema that the argument check does not check). They carry the server label, tool names, digests and counts. Text from the server is stripped of control characters and cut to a fixed length, and argument values are never written.</p>
 <h2 id="limits-on-what-it-accepts">Limits on what it accepts<a class="headerlink" href="#limits-on-what-it-accepts" title="Permanent link">&para;</a></h2>
 <p>A tool is skipped, with an <code>mcp.tool_rejected</code> event, when its name is not <code>[A-Za-z0-9_.-]{1,64}</code>, when two names are the same after Unicode folding (both are skipped), when its description is over 16 384 characters, when its definition is nested deeper than 32 levels or is larger than 256 KiB, or when it holds values that are not JSON. At most 512 tools of a server are exposed, in name order. The qualified name is not checked against a provider's own rules for tool names: some accept at most 64 characters from <code>[A-Za-z0-9_-]</code>, so keep server labels short and without dots when the server's tool names are long or contain dots.</p>
 <h2 id="what-this-does-not-do">What this does not do<a class="headerlink" href="#what-this-does-not-do" title="Permanent link">&para;</a></h2>

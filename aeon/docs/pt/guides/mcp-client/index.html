@@ -1165,6 +1165,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#conferir-os-argumentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferir os argumentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eventos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2617,6 +2628,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#conferir-os-argumentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferir os argumentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eventos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2740,8 +2762,12 @@
 <p><code>PinStore</code> guarda um arquivo JSON (<code>aeon-mcp.lock.json</code> por convenção) com, para cada servidor e ferramenta, os dois hashes e a definição aprovada inteira. Ele é escrito num arquivo temporário e movido para o lugar. Uma entrada cujos hashes não batem com a definição guardada conta como sem pin e aparece em <code>store.invalid</code>, e <code>record</code> não a fixa de novo: ela fica sem pin (<code>mcp.unpinned</code> com <code>reason: invalid_pin</code>) até você aprovar; um arquivo que não é JSON válido levanta <code>ValueError</code> e nunca é lido como uma aprovação vazia.</p>
 <p>Para aceitar uma mudança, veja <code>pins.diff()</code>, depois <code>pins.approve("files", ["read_file"])</code> e <code>pins.save()</code>. A aprovação vale na chamada seguinte, sem nova listagem.</p>
 <p>Cada entrada também diz se uma pessoa a revisou: <code>reviewed</code> é falso para um pin feito na primeira vez que a ferramenta foi vista, com <code>record</code>, e verdadeiro depois de <code>approve</code> ou <code>review</code>. <code>pins.unreviewed()</code> lista os pins que ninguém revisou, e <code>pins.review("files", ["read_file"])</code> os marca como revisados sem mudar a definição. A marca é informação para o operador, não uma checagem: quem pode escrever o arquivo de lock também pode mudá-la (limite conhecido 44).</p>
+<h2 id="conferir-os-argumentos">Conferir os argumentos<a class="headerlink" href="#conferir-os-argumentos" title="Permanent link">&para;</a></h2>
+<p><code>mcp.axioms(schema_level=Level.LIMIT)</code> acrescenta uma segunda regra, <code>mcp-schema:&lt;servidor&gt;</code>, que confere os argumentos de cada chamada contra o esquema de entrada que o servidor declarou para a ferramenta, antes de a chamada chegar ao servidor. Argumentos que quebram o esquema (tipo errado, propriedade obrigatória faltando, valor fora da faixa ou fora do <code>enum</code>, propriedade que o esquema proíbe) recebem <code>schema_level</code>; uma propriedade que o esquema não declara nem proíbe recebe <code>extra_level</code> (<code>ALERT</code> por padrão, <code>None</code> para deixar passar). O motivo diz o caminho e o que era esperado, nunca o valor. Fica desligada por padrão.</p>
+<p>A conferência cobre <code>type</code>, <code>enum</code>, <code>const</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties</code>, <code>items</code>, as palavras de tamanho e de faixa, <code>uniqueItems</code>, <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> e <code>$ref</code> local. Ela nunca roda expressão regular: <code>pattern</code>, <code>format</code>, <code>not</code>, <code>if</code> e as demais palavras não são conferidas, e um evento <code>mcp.schema_partial</code> as lista por ferramenta. Um esquema que ela não consegue conferir (<code>$ref</code> cíclico, aninhado demais, acima do orçamento de trabalho, por exemplo um <code>enum</code> com dezenas de milhares de valores) faz a regra levantar exceção, e o gate transforma isso em <code>BLOCK</code>. A mesma conferência funciona em qualquer ferramenta com <code>aeon.axioms.builtin.schema_check({"ferramenta": esquema})</code>.</p>
+<p>Ela confere a chamada contra o que o próprio servidor declarou. Isso pega uma chamada malformada antes de ela rodar; não diz se uma chamada bem formada é uma boa ideia (limite conhecido 54).</p>
 <h2 id="eventos">Eventos<a class="headerlink" href="#eventos" title="Permanent link">&para;</a></h2>
-<p><code>GatedMcp</code> escreve estes no log de auditoria por <code>Gate.emit</code>: <code>mcp.pin</code>, <code>mcp.unpinned</code> (ferramenta vista sem fixação em <code>lock</code>), <code>mcp.pin_drift</code>, <code>mcp.tool_rejected</code> e <code>mcp.refresh</code>. Eles levam o rótulo do servidor, nomes de ferramentas, hashes e contagens. O texto vindo do servidor perde os caracteres de controle e é cortado num tamanho fixo, e os valores dos argumentos nunca são escritos.</p>
+<p><code>GatedMcp</code> escreve estes no log de auditoria por <code>Gate.emit</code>: <code>mcp.pin</code>, <code>mcp.unpinned</code> (ferramenta vista sem fixação em <code>lock</code>), <code>mcp.pin_drift</code>, <code>mcp.tool_rejected</code>, <code>mcp.refresh</code> e <code>mcp.schema_partial</code> (palavras do esquema de entrada de uma ferramenta que a conferência de argumentos não confere). Eles levam o rótulo do servidor, nomes de ferramentas, hashes e contagens. O texto vindo do servidor perde os caracteres de controle e é cortado num tamanho fixo, e os valores dos argumentos nunca são escritos.</p>
 <h2 id="limites-do-que-aceita">Limites do que aceita<a class="headerlink" href="#limites-do-que-aceita" title="Permanent link">&para;</a></h2>
 <p>Uma ferramenta é pulada, com um evento <code>mcp.tool_rejected</code>, quando o nome não é <code>[A-Za-z0-9_.-]{1,64}</code>, quando dois nomes ficam iguais após a normalização Unicode (os dois são pulados), quando a descrição passa de 16 384 caracteres, quando a definição tem mais de 32 níveis de aninhamento ou passa de 256 KiB, ou quando tem valores que não são JSON. No máximo 512 ferramentas de um servidor são expostas, em ordem de nome. O nome qualificado não é conferido contra as regras de nome de ferramenta de cada provedor: alguns aceitam no máximo 64 caracteres de <code>[A-Za-z0-9_-]</code>, então use rótulos de servidor curtos e sem ponto quando os nomes das ferramentas do servidor forem longos ou tiverem ponto.</p>
 <h2 id="o-que-isto-nao-faz">O que isto não faz<a class="headerlink" href="#o-que-isto-nao-faz" title="Permanent link">&para;</a></h2>
