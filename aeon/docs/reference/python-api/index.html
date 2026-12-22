@@ -3727,6 +3727,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.mcp.GatedMcp.check_result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.mcp.GatedMcp.axioms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8604,6 +8615,17 @@
     <span class="md-ellipsis">
       
         toolbox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.GatedMcp.check_result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_result
       
     </span>
   </a>
@@ -17807,6 +17829,31 @@ drifted is left out. In shadow mode it stays and the gate only records it.</p>
 <div class="doc doc-object doc-function">
 
 
+<h5 id="aeon.mcp.GatedMcp.check_result" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">check_result</span>
+
+
+<a href="#aeon.mcp.GatedMcp.check_result" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">check_result</span><span class="p">(</span><span class="n">tool</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Record a result whose structured content does not fit the tool's output schema.</p>
+<p>Only with <code>check_output</code>: it writes <code>mcp.output_mismatch</code>. The call has
+already run, so this is information for the audit log, not a verdict, and it never
+raises. A result marked as an error, without structured content, or of a tool with
+no output schema is not checked. Property names the schema does not declare show
+as <code>*</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h5 id="aeon.mcp.GatedMcp.axioms" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">axioms</span>
 
@@ -19366,6 +19413,7 @@ server needs are named one by one.</p>
     <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">,</span>
     <span class="n">schema_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">check_output</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
 </code></pre></div>
 
@@ -19376,7 +19424,8 @@ server needs are named one by one.</p>
 <code>on_ready</code> gets <code>{"server", "tools", "mode"}</code> once the tools are listed; without
 it a line is logged to stderr. <code>timeout</code> bounds the start and each upstream call,
 in seconds. <code>schema_level</code> adds the argument check of
-:meth:<code>~aeon.mcp.GatedMcp.axioms</code> at that level; <code>None</code> (the default) leaves it out.</p>
+:meth:<code>~aeon.mcp.GatedMcp.axioms</code> at that level; <code>None</code> (the default) leaves it out.
+<code>check_output</code> records results that do not fit the tool's output schema.</p>
 
 
     </div>

@@ -4126,7 +4126,7 @@
 <p>serve the server's tools over stdio, every call gated (--json: ready line on stderr)</p>
 <div class="highlight"><pre><span></span><code>usage: aeon mcp proxy [-h] [--json] [--policy {record,lock}] [--mode {shadow,enforce}]
                       [--allow TOOL] [--deny TOOL] [--timeout SECONDS] [--check-args LEVEL]
-                      [--lock LOCK] --server SERVER [--env NAME] [--url URL]
+                      [--check-output] [--lock LOCK] --server SERVER [--env NAME] [--url URL]
                       [--header NAME=VARIABLE]
                       ...
 </code></pre></div>
@@ -4173,6 +4173,11 @@
 <td alert_limit_block><code>--check-args</code></td>
 <td></td>
 <td>check each call's arguments against the tool's input schema at this level (alert, limit or block; default: off)</td>
+</tr>
+<tr>
+<td><code>--check-output</code></td>
+<td></td>
+<td>record results whose structured content does not fit the tool's output schema</td>
 </tr>
 <tr>
 <td><code>--lock</code></td>
