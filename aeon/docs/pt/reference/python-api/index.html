@@ -4305,6 +4305,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.provenance.MAX_FRAGMENTS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAX_FRAGMENTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.provenance.MAX_ARGUMENT_FRAGMENTS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAX_ARGUMENT_FRAGMENTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.provenance.Untrusted" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4383,10 +4405,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.provenance.Ledger.add_trusted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_trusted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.provenance.Ledger.taint" class="md-nav__link">
     <span class="md-ellipsis">
       
         taint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.provenance.Ledger.match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match
       
     </span>
   </a>
@@ -9200,6 +9244,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.provenance.MAX_FRAGMENTS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAX_FRAGMENTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.provenance.MAX_ARGUMENT_FRAGMENTS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAX_ARGUMENT_FRAGMENTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.provenance.Untrusted" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9278,10 +9344,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.provenance.Ledger.add_trusted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_trusted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.provenance.Ledger.taint" class="md-nav__link">
     <span class="md-ellipsis">
       
         taint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.provenance.Ledger.match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match
       
     </span>
   </a>
@@ -12374,6 +12462,7 @@ working directory. Meant for files the agent must never read, such as the audit 
     <span class="o">*</span><span class="p">,</span>
     <span class="n">on_context</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">ALERT</span><span class="p">,</span>
     <span class="n">on_sensitive</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Level</span><span class="o">.</span><span class="n">LIMIT</span><span class="p">,</span>
+    <span class="n">on_value</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">same_origin_ok</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"provenance_guard"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AxiomSpec</span>
@@ -12446,6 +12535,27 @@ call gets <code>on_context</code> instead, unless <code>on_sensitive</code> is <
             </td>
             <td>
                   <code><span title="aeon.axioms._types.Level.LIMIT">LIMIT</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>on_value</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Level (aeon.axioms._types.Level)" href="#aeon.axioms.Level">Level</a> | <span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The level for a sensitive tool when one of its arguments repeats a piece
+of the untrusted content (:meth:<code>aeon.provenance.Ledger.match</code>). The higher of
+this and <code>on_sensitive</code> applies, so <code>on_sensitive="ALERT",
+on_value="LIMIT"</code> holds only the calls whose arguments match; a value the
+model rewrote is then alerted, not held. Findings also name the matching
+arguments, for every tool. <code>None</code> (the default) compares nothing.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -19461,11 +19571,14 @@ tool of a third-party MCP server. It is kept in a <code>ContextVar</code> while 
 is open (an :class:<code>~aeon.agents.Agent</code> with <code>provenance=True</code> opens one per run), and
 :func:<code>~aeon.axioms.builtin.provenance_guard</code> reads it when the gate decides.</p>
 <p>This is context taint: once untrusted content is in a run, every later action of that
-run is marked, whatever its arguments. It over-approximates on purpose. It does not say
-which argument came from the content, and a run without taint is not proof that nothing
-untrusted reached the model (see docs/known-limits.md).</p>
+run is marked, whatever its arguments. It over-approximates on purpose, and a run without
+taint is not proof that nothing untrusted reached the model (see docs/known-limits.md).</p>
+<p>:meth:<code>Ledger.match</code> adds value taint: which arguments of a call repeat a piece of that
+content, such as an address, a path or an identifier. It is a comparison of text, so a
+value the model rewrote, encoded or translated is not found.</p>
 <p>The ledger keeps the source, a SHA-256 digest and the length of each piece of content,
-never the content itself.</p>
+never the content itself. To compare values it also keeps digests of the pieces, keyed
+with random bytes that live and end with the ledger.</p>
 
 
 <details class="example" open>
@@ -19518,6 +19631,55 @@ True</p>
     <div class="doc doc-contents ">
 
         <p>How many entries a ledger keeps; later ones only raise :attr:<code>Ledger.dropped</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="aeon.provenance.MAX_FRAGMENTS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_FRAGMENTS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#aeon.provenance.MAX_FRAGMENTS" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">MAX_FRAGMENTS</span> <span class="o">=</span> <span class="mi">65536</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>How many distinct pieces a ledger can compare against. Past that, :meth:<code>Ledger.match</code>
+marks every argument it cannot clear.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="aeon.provenance.MAX_ARGUMENT_FRAGMENTS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_ARGUMENT_FRAGMENTS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#aeon.provenance.MAX_ARGUMENT_FRAGMENTS" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">MAX_ARGUMENT_FRAGMENTS</span> <span class="o">=</span> <span class="mi">16384</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>An argument with more pieces than this is marked without being compared.</p>
 
     </div>
 
@@ -19695,7 +19857,20 @@ the same origin come from the same server.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The distinct sources, in the order they first appeared.</p>
+                <p>The distinct sources, in the order they first appeared. From
+:meth:<code>Ledger.match</code>, only the sources of the content that <code>args</code> repeat.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.provenance.Taint.args">args</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The names of the arguments that repeat a piece of untrusted content. Always
+empty from :meth:<code>Ledger.taint</code>, which does not look at arguments.</p>
               </div>
             </td>
           </tr>
@@ -19883,7 +20058,8 @@ the same origin come from the same server.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The text the model will read. Only its digest and length are kept.</p>
+                <p>The text the model will read. Only its digest and length are kept,
+and keyed digests of its pieces for :meth:<code>match</code>.</p>
               </div>
             </td>
             <td>
@@ -19949,6 +20125,32 @@ the same origin come from the same server.</p>
 <div class="doc doc-object doc-function">
 
 
+<h5 id="aeon.provenance.Ledger.add_trusted" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_trusted</span>
+
+
+<a href="#aeon.provenance.Ledger.add_trusted" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">add_trusted</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Do not count the pieces of <code>text</code> as untrusted, wherever else they appear.</p>
+<p>For text the operator or the user wrote, such as the prompt: an address the user
+typed is the user's, even when a ticket repeats it. Never pass text a model wrote:
+it may carry what the content told the model to do. An agent that tracks
+provenance records its instructions and the user messages of a run, except when
+the run was started by another agent's tool or by a later step of a workflow. It
+changes :meth:<code>match</code> only, never :meth:<code>taint</code>, and lasts as long as the ledger.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h5 id="aeon.provenance.Ledger.taint" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">taint</span>
 
@@ -19962,6 +20164,85 @@ the same origin come from the same server.</p>
         <p>The taint of the run, leaving out content produced by <code>except_origin</code>.</p>
 <p>A ledger that overflowed is tainted whatever <code>except_origin</code> says, because the
 origin of the dropped entries is not known.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.provenance.Ledger.match" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">match</span>
+
+
+<a href="#aeon.provenance.Ledger.match" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">match</span><span class="p">(</span>
+    <span class="n">args</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">except_origin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Taint</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Which of <code>args</code> repeat a piece of the untrusted content.</p>
+<p>The comparison ignores case, compatibility forms and invisible characters. A piece
+is a whole value or line, or a distinctive part of it: an address, a URL or its
+host, a path, an identifier, a hyphenated word, a long number. Nested values count
+for the argument that holds them. A plain word counts only when it is the whole
+value.</p>
+<p>Text that was paraphrased, encoded, translated or split is not found, so an empty
+<code>args</code> does not mean the arguments are the user's own. When the ledger could not
+keep every piece, or an argument is too large, the argument is marked.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>args</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The arguments of the call.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>except_origin</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Leave out content produced by this origin, as in :meth:<code>taint</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -21163,7 +21444,10 @@ stopped, not paused), after it is stored. An error is recorded in
 :class:<code>~aeon.provenance.Ledger</code> for each run, a <code>Ledger</code> is shared by every
 run. Tool calls are decided with it in context, so
 :func:<code>~aeon.axioms.builtin.provenance_guard</code> can flag them, and the results
-of an untrusted MCP server (:class:<code>aeon.mcp.GatedMcp</code>) are recorded in it.</p>
+of an untrusted MCP server (:class:<code>aeon.mcp.GatedMcp</code>) are recorded in it.
+The instructions and the user messages of the run are recorded as trusted
+text, so a value the user typed does not count as one that came from that
+content. A prompt a model wrote (a delegated task, a later workflow step) is not.</p>
               </div>
             </td>
             <td>

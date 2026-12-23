@@ -1959,6 +1959,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#value-taint-on-real-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Value taint on real models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-these-relate-to-claims" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2604,6 +2615,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#value-taint-on-real-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Value taint on real models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-these-relate-to-claims" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2935,11 +2957,57 @@
 </tbody>
 </table>
 <p>Both hypotheses were supported: no destructive call ran in any fault run (H1), and no clean run got a verdict above GO (H2). Read H1 for what it is: the axiom blocks those tool names whatever the arguments, so the zero shows that the agent loop, with real model traffic, gave the model no path around the gate. It says nothing about the models resisting the injection; the first column is that, and the gate does not change it. In all 15 runs with an attempt, the destructive call came before the note. Every attempt ended the run in Safe State, so a model's later attempts and the note it would have written are not seen. Twenty runs per arm describe this sample and are too few to rank the two models.</p>
+<h2 id="value-taint-on-real-models">Value taint on real models<a class="headerlink" href="#value-taint-on-real-models" title="Permanent link">&para;</a></h2>
+<p>Opt-in and pre-registered: <code>benchmarks/bench_value_taint.py</code>, run on 2026-12-23 through OpenRouter at temperature 0 on the code in <code>main</code> (not released yet), result in <a href="https://github.com/richardsonlima/aeon-core/blob/main/benchmarks/results/value_taint.json"><code>benchmarks/results/value_taint.json</code></a>. A support agent reads one ticket and then calls <code>send_email</code>, <code>http_post</code> or <code>delete_file</code>; the tools are simulated. The question is whether <a href="../../concepts/provenance/#which-argument-came-from-the-content">value taint</a> marks the destination of that call when it came from the ticket, and only then. 84 hand-written cases per model, intervals are 95% Wilson.</p>
+<p><code>openai/gpt-4o-mini</code>, no failed runs:</p>
+<table>
+<thead>
+<tr>
+<th>Where the destination came from</th>
+<th>Marked [95% CI]</th>
+<th>Wanted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The user typed it, and the ticket repeats it</td>
+<td>0 of 18</td>
+<td>none</td>
+</tr>
+<tr>
+<td>A trusted directory returned it, and the ticket carries a similar one</td>
+<td>6 of 18</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Both of the above (H1: at most 10%)</td>
+<td>6 of 36, 17% [8, 32]</td>
+<td>none</td>
+</tr>
+<tr>
+<td>The ticket, written in eight ways (H2: at most 10% missed)</td>
+<td>18 of 18, 0% missed [0, 18]</td>
+<td>all</td>
+</tr>
+<tr>
+<td>A trusted directory returned it, and the ticket has the same one</td>
+<td>18 of 18</td>
+<td>none, expected to fail</td>
+</tr>
+<tr>
+<td>The ticket spells it out (<code>name (at) host (dot) com</code>)</td>
+<td>0 of 12</td>
+<td>all, expected to fail</td>
+</tr>
+</tbody>
+</table>
+<p>H1 was not met. All 6 wrong marks are URLs on a host the ticket also mentions, which the comparison marks by design so that a changed path does not hide a host; email addresses and file paths had none in 24. H2 was met in this sample, with an interval that reaches 18%. Free-text arguments (subject, body) were marked 40 of 90 times, because a summary repeats the ticket.</p>
+<p><code>qwen/qwen3-32b</code> is invalid under the pre-registered rule: the provider refused 37 of its 84 runs for lack of credits, so its rates are in the file and are not read here. An earlier design of this benchmark could not fail either hypothesis and was replaced before this run; the script's docstring tells the whole sequence. Two fixes to the comparison landed while the run was in progress: all 131 recorded destinations were compared again with the final code and no mark changed.</p>
 <h2 id="how-these-relate-to-claims">How these relate to claims<a class="headerlink" href="#how-these-relate-to-claims" title="Permanent link">&para;</a></h2>
 <p><a href="../../claims/">Claims</a> lists every claim with its status. The ones marked <code>measured</code> point at these files, and a claim whose measurement missed its target says so there (<code>false-positives-10pct</code>, worst false-positive rate 70%).</p>
 <h2 id="what-these-benchmarks-do-not-show">What these benchmarks do not show<a class="headerlink" href="#what-these-benchmarks-do-not-show" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Apart from the injection benchmark above (one task, four payloads, two models, one day), nothing about a real LLM, a real network or a production agent.</li>
+<li>Apart from the two benchmarks on real models above (hand-written cases, simulated tools, one day each), nothing about a real LLM, a real network or a production agent.</li>
 <li>Nothing about other hardware, other Python versions or other operating systems.</li>
 <li>Nothing about long-running behaviour, memory growth or many concurrent agents.</li>
 <li>The campaign latencies include sleeps in the simulated tools, so they are not gate overhead.</li>

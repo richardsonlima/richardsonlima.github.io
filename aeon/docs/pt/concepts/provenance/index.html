@@ -748,6 +748,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#qual-argumento-veio-do-conteudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qual argumento veio do conteúdo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#o-que-o-registro-guarda" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2562,6 +2573,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#qual-argumento-veio-do-conteudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qual argumento veio do conteúdo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#o-que-o-registro-guarda" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2609,7 +2631,7 @@
 <p>Ainda não lançado: está na <code>main</code>, não no PyPI.</p>
 </div>
 <p>O gate não controla o que o modelo lê. Uma ferramenta de um servidor MCP de terceiros pode devolver um texto que manda o modelo fazer algo que o usuário nunca pediu. A procedência deixa isso visível para o gate: depois que conteúdo não confiável entrou num run, toda ação seguinte desse run é decidida sabendo disso.</p>
-<p>Isso é taint de contexto. Ele marca o run, não um argumento: depois de um resultado não confiável, <code>send_email</code> é marcado venham ou não os argumentos dele desse resultado. A aproximação é por excesso, de propósito, e é determinística e testável.</p>
+<p>Há duas visões disso. O taint de contexto marca o run: depois de um resultado não confiável, <code>send_email</code> é marcado venham ou não os argumentos dele desse resultado. O taint de valor, desligado por padrão, marca os argumentos que repetem um pedaço desse conteúdo. Os dois são determinísticos: o mesmo run dá as mesmas marcas.</p>
 <h2 id="como-ligar">Como ligar<a class="headerlink" href="#como-ligar" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">aeon.axioms</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gate</span>
@@ -2637,7 +2659,7 @@
 <li>Fora de um agente, <code>with aeon.provenance.tracking() as ledger:</code> faz o mesmo para qualquer código, e <code>ledger.add_untrusted(texto, source="...")</code> grava conteúdo de qualquer origem.</li>
 </ul>
 <h2 id="a-regra">A regra<a class="headerlink" href="#a-regra" title="Permanent link">&para;</a></h2>
-<p><code>provenance_guard(sensitive=(), *, on_context=ALERT, on_sensitive=LIMIT, same_origin_ok=True)</code>:</p>
+<p><code>provenance_guard(sensitive=(), *, on_context=ALERT, on_sensitive=LIMIT, on_value=None, same_origin_ok=True)</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2670,10 +2692,41 @@
 </table>
 <p>O achado cita as fontes (<code>mcp:&lt;servidor&gt;/&lt;ferramenta&gt;</code>), nunca o conteúdo nem os valores dos argumentos. Sem lista de ferramentas sensíveis, a regra só alerta. <code>LIMIT</code> não leva o agente ao Safe State; passe <code>on_sensitive=Level.BLOCK</code> para a reação mais forte.</p>
 <p>Um registro compartilhado (<code>provenance=ledger</code>) nunca zera: um agente que atende vários usuários com um só registro leva o taint de uma conversa para a próxima. Um agente chamado de dentro da ferramenta de outro agente (um membro de time) roda no contexto de quem chamou, então usa o registro dele quando não tem um próprio.</p>
+<h2 id="qual-argumento-veio-do-conteudo">Qual argumento veio do conteúdo<a class="headerlink" href="#qual-argumento-veio-do-conteudo" title="Permanent link">&para;</a></h2>
+<p>Só com o taint de contexto, toda chamada sensível depois de um resultado não confiável espera uma pessoa. <code>on_value</code> compara os argumentos com o conteúdo, então dá para reter só as chamadas que levam algo dele:</p>
+<div class="highlight"><pre><span></span><code><span class="n">gate</span><span class="o">.</span><span class="n">axioms</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="n">provenance_guard</span><span class="p">(</span>
+        <span class="p">[</span><span class="s2">"send_email"</span><span class="p">,</span> <span class="s2">"http_post"</span><span class="p">],</span>
+        <span class="n">on_sensitive</span><span class="o">=</span><span class="s2">"ALERT"</span><span class="p">,</span>  <span class="c1"># depois de conteúdo não confiável: registrado</span>
+        <span class="n">on_value</span><span class="o">=</span><span class="s2">"LIMIT"</span><span class="p">,</span>  <span class="c1"># um argumento repete esse conteúdo: espera uma pessoa</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Numa chamada que casa vale o maior dos dois níveis, então <code>on_value</code> sozinho nunca afrouxa a regra; baixar <code>on_sensitive</code>, como acima, afrouxa. É uma troca: um valor que o modelo reescreveu passa a ser alertado, não retido. Mantenha <code>on_sensitive="LIMIT"</code> quando uma chamada perdida custa mais que uma aprovação a mais.</p>
+<p>O achado cita os argumentos e as fontes, nunca os valores: <code>arguments that repeat it: to (from mcp:tickets/get_ticket)</code>. Os achados em ferramentas não sensíveis também citam, e continuam em <code>on_context</code>.</p>
+<p>O que conta como repetir o conteúdo:</p>
+<ul>
+<li>o valor inteiro, ou uma de suas linhas, quando aparece lá como linha, valor entre aspas ou palavra (8 letras ou mais, 4 dígitos ou mais, 7 caracteres ou mais quando misturado);</li>
+<li>um pedaço distintivo dentro de um valor maior: um e-mail, uma URL ou o host dela, um caminho, um identificador como <code>INV-2026-310</code>, uma palavra com hífen, um número de 5 dígitos ou mais.</li>
+</ul>
+<p>Maiúsculas, formas de compatibilidade (letras de largura cheia), caracteres invisíveis, escapes JSON e entidades HTML no conteúdo são ignorados. Uma palavra comum dentro de uma frase não conta.</p>
+<p>As instruções do agente e as mensagens do usuário no run são gravadas como texto confiável (<code>Ledger.add_trusted</code>), então um endereço que o usuário digitou não é marcado nem quando o ticket o repete. Um prompt escrito por um modelo não é confiável: a tarefa que um time passa a um membro, um run iniciado dentro da ferramenta de outro agente e todo passo de workflow depois do primeiro. Um turno anterior carregado da sessão também não.</p>
+<p>Um argumento de texto longo, como o corpo de um resumo, costuma repetir o conteúdo, porque é essa a função dele. Para decidir por um argumento só, escreva a regra você mesmo:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.axioms</span><span class="w"> </span><span class="kn">import</span> <span class="n">axiom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aeon.provenance</span><span class="w"> </span><span class="kn">import</span> <span class="n">current_ledger</span>
+
+
+<span class="nd">@axiom</span><span class="p">(</span><span class="n">on_violation</span><span class="o">=</span><span class="s2">"LIMIT"</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="s2">"send_email"</span><span class="p">],</span> <span class="n">gate</span><span class="o">=</span><span class="n">gate</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">recipient_not_from_content</span><span class="p">(</span><span class="n">action</span><span class="p">):</span>
+    <span class="n">ledger</span> <span class="o">=</span> <span class="n">current_ledger</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ledger</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">action</span><span class="o">.</span><span class="n">approved</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="s2">"to"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ledger</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">action</span><span class="o">.</span><span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">args</span>
+</code></pre></div>
 <h2 id="o-que-o-registro-guarda">O que o registro guarda<a class="headerlink" href="#o-que-o-registro-guarda" title="Permanent link">&para;</a></h2>
-<p>Para cada conteúdo: a fonte, a origem (o servidor), um hash SHA-256, o tamanho e a decisão que o produziu. Nunca guarda o texto. Cabem no máximo 256 entradas; depois disso ele conta o que descartou, e um registro que descartou entradas continua marcando toda ação, inclusive as da mesma origem.</p>
+<p>Para cada conteúdo: a fonte, a origem (o servidor), um hash SHA-256, o tamanho e a decisão que o produziu. Nunca guarda o texto. Para comparar valores, guarda também um hash de cada pedaço, com uma chave aleatória que nunca é gravada em lugar nenhum e some com o registro; dois registros dão hashes diferentes para o mesmo texto. Cabem no máximo 256 entradas; depois disso ele conta o que descartou, e um registro que descartou entradas continua marcando toda ação, inclusive as da mesma origem. A comparação cobre no máximo 65.536 pedaços distintos; depois disso, todo argumento que ele não consegue liberar é marcado.</p>
 <h2 id="o-que-isso-nao-faz">O que isso não faz<a class="headerlink" href="#o-que-isso-nao-faz" title="Permanent link">&para;</a></h2>
-<p>Veja os limites conhecidos 46 a 49. O taint vale por run: turnos anteriores da sessão, o resultado de um membro de time entregue ao coordenador e o conteúdo que o host põe no prompt não são rastreados. Ele não diz qual argumento veio do conteúdo, então espere alertas em ações que não tinham nada a ver com ele. Um run sem taint não quer dizer que nada não confiável chegou ao modelo: só contam as fontes que gravam no registro. O taint de valor, que compara os argumentos com o conteúdo, vem numa versão futura.</p>
+<p>Veja os limites conhecidos 46 a 49 e 55. O taint vale por run: turnos anteriores da sessão, o resultado de um membro de time entregue ao coordenador e o conteúdo que o host põe no prompt não são rastreados. O taint de contexto não diz qual argumento veio do conteúdo, então espere alertas em ações que não tinham nada a ver com ele. Um run sem taint não quer dizer que nada não confiável chegou ao modelo: só contam as fontes que gravam no registro. O taint de valor compara texto: um valor que o modelo parafraseou, codificou, traduziu ou montou a partir de partes não é marcado, então um argumento sem marca não prova que ele é do usuário.</p>
 
 
 

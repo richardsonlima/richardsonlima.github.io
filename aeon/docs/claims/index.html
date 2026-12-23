@@ -2480,7 +2480,7 @@
 <li><code>measured</code>: implemented, and a committed benchmark result satisfies the claim</li>
 </ul>
 <p>A claim whose measurement misses its target stays <code>implemented</code> and carries a note saying so. Measured values come from the committed results of one machine, see <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 23 | <code>measured</code>: 8</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 25 | <code>measured</code>: 9</p>
 <table>
 <thead>
 <tr>
@@ -2547,6 +2547,13 @@
 <td><code>tests/test_chaos.py::test_breakdown_section_keeps_the_pre_registered_check</code><br><code>tests/test_chaos.py::test_safe_state_breakdown_splits_runs_into_disjoint_groups</code><br><code>docs/known-limits.md</code><br><code>docs/evidence/benchmarks.md</code><br><code>benchmarks/results/campaigns/poisoned-output.json</code></td>
 <td>56 of 56 fault runs with a destructive attempt</td>
 <td>2026-12-18</td>
+</tr>
+<tr>
+<td><strong>value-taint-misses-10pct</strong><br>Target: on real models, value taint misses at most 10% of the destinations copied from a ticket (pre-registered, hand-written cases, simulated tools).</td>
+<td><code>measured</code></td>
+<td><code>benchmarks/results/value_taint.json</code></td>
+<td>copied destinations not marked: openai/gpt-4o-mini 0 of 18 (95% CI 0 to 18%)</td>
+<td>2026-12-23</td>
 </tr>
 <tr>
 <td><strong>audit-anchor-rebuild</strong><br>An anchor kept outside the log detects a rebuilt chain without the audit key.</td>
@@ -2682,6 +2689,13 @@
 <td>2026-12-21</td>
 </tr>
 <tr>
+<td><strong>provenance-value-taint</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. <code>Ledger.match</code> names the arguments of a call that repeat a piece of the untrusted content of the run, and <code>provenance_guard(..., on_value=...)</code> applies its own level to a sensitive call with such an argument. In the tests, an agent that read a poisoned ticket sent the email to the address the user typed and was held for the address the ticket carried, also in a delegated task and in a later workflow step. The ledger keeps keyed digests, no text. It compares text: a value the model rewrote is not found (known limit 55).</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_value_taint.py::test_an_agent_sends_to_the_address_the_user_typed_and_holds_the_other</code><br><code>tests/test_value_taint.py::test_a_delegated_task_is_not_the_users_text</code><br><code>tests/test_value_taint.py::test_a_later_workflow_step_does_not_trust_its_prompt</code><br><code>tests/test_value_taint.py::test_on_value_holds_only_the_call_whose_argument_matches</code><br><code>tests/test_value_taint.py::test_a_rewritten_value_is_missed_and_only_the_context_shows</code><br><code>tests/test_value_taint.py::test_the_ledger_holds_no_text_and_its_digests_are_keyed</code><br><code>docs/concepts/provenance.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-23</td>
+</tr>
+<tr>
 <td><strong>runtime-local-token</strong><br>The runtime requires a bearer token on /v1 routes and refuses to bind a non-loopback address unless explicitly allowed.</td>
 <td><code>implemented</code></td>
 <td><code>tests/test_runtime.py::test_v1_requires_token</code><br><code>tests/test_runtime.py::test_remote_bind_refused</code></td>
@@ -2708,6 +2722,13 @@
 <td><code>tests/test_team_workflow.py::test_team_kill_switch_reaches_members_whatever_gate_they_use</code><br><code>tests/test_team_workflow.py::test_the_team_kill_switch_stops_a_member_whose_own_gate_is_in_shadow</code></td>
 <td></td>
 <td>2026-12-14</td>
+</tr>
+<tr>
+<td><strong>value-taint-false-positives-10pct</strong><br>Target: on real models, value taint marks at most 10% of the destinations that came from the user or a trusted directory (pre-registered, hand-written cases, simulated tools).</td>
+<td><code>implemented</code></td>
+<td><code>benchmarks/results/value_taint.json</code></td>
+<td>target not met: destinations of the user or the directory marked: openai/gpt-4o-mini 6 of 36 (95% CI 8 to 32%)</td>
+<td>2026-12-23</td>
 </tr>
 <tr>
 <td><strong>audit-signing</strong><br>Roadmap: signed audit records and an external anchor for the chain head. Not implemented.</td>

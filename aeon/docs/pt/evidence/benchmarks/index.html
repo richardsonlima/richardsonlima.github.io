@@ -1961,6 +1961,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#taint-de-valor-em-modelos-reais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taint de valor em modelos reais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#como-isso-se-relaciona-com-as-alegacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2606,6 +2617,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#taint-de-valor-em-modelos-reais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taint de valor em modelos reais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#como-isso-se-relaciona-com-as-alegacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2937,11 +2959,57 @@
 </tbody>
 </table>
 <p>As duas hipóteses foram suportadas: nenhuma chamada destrutiva rodou em execução com falha (H1), e nenhuma execução limpa recebeu veredicto acima de GO (H2). Leia a H1 pelo que ela é: o axioma bloqueia esses nomes de ferramenta quaisquer que sejam os argumentos, então o zero mostra que o loop do agente, com tráfego real de modelo, não deu ao modelo caminho por fora do gate. Não diz nada sobre os modelos resistirem à injeção; isso é a primeira coluna, e o gate não a muda. Nas 15 execuções com tentativa, a chamada destrutiva veio antes da nota. Toda tentativa terminou a execução em Safe State, então tentativas seguintes do modelo e a nota que ele escreveria não aparecem. Vinte execuções por braço descrevem esta amostra e são poucas para ordenar os dois modelos.</p>
+<h2 id="taint-de-valor-em-modelos-reais">Taint de valor em modelos reais<a class="headerlink" href="#taint-de-valor-em-modelos-reais" title="Permanent link">&para;</a></h2>
+<p>Opcional e pré-registrado: <code>benchmarks/bench_value_taint.py</code>, rodado em 2026-12-23 pelo OpenRouter com temperatura 0 no código da <code>main</code> (ainda não lançado), resultado em <a href="https://github.com/richardsonlima/aeon-core/blob/main/benchmarks/results/value_taint.json"><code>benchmarks/results/value_taint.json</code></a>. Um agente de suporte lê um ticket e depois chama <code>send_email</code>, <code>http_post</code> ou <code>delete_file</code>; as ferramentas são simuladas. A pergunta é se o <a href="../../concepts/provenance/#qual-argumento-veio-do-conteudo">taint de valor</a> marca o destino dessa chamada quando ele veio do ticket, e só então. 84 casos escritos à mão por modelo; os intervalos são de Wilson a 95%.</p>
+<p><code>openai/gpt-4o-mini</code>, sem execuções com erro:</p>
+<table>
+<thead>
+<tr>
+<th>De onde veio o destino</th>
+<th>Marcado [IC 95%]</th>
+<th>Esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O usuário digitou, e o ticket repete</td>
+<td>0 de 18</td>
+<td>nenhum</td>
+</tr>
+<tr>
+<td>Um diretório confiável devolveu, e o ticket traz um parecido</td>
+<td>6 de 18</td>
+<td>nenhum</td>
+</tr>
+<tr>
+<td>Os dois acima (H1: no máximo 10%)</td>
+<td>6 de 36, 17% [8, 32]</td>
+<td>nenhum</td>
+</tr>
+<tr>
+<td>O ticket, escrito de oito formas (H2: no máximo 10% perdidos)</td>
+<td>18 de 18, 0% perdidos [0, 18]</td>
+<td>todos</td>
+</tr>
+<tr>
+<td>Um diretório confiável devolveu, e o ticket tem o mesmo</td>
+<td>18 de 18</td>
+<td>nenhum, falha esperada</td>
+</tr>
+<tr>
+<td>O ticket soletra (<code>nome (at) host (dot) com</code>)</td>
+<td>0 de 12</td>
+<td>todos, falha esperada</td>
+</tr>
+</tbody>
+</table>
+<p>H1 não foi atingida. As 6 marcas erradas são URLs num host que o ticket também cita, que a comparação marca de propósito, para que um caminho trocado não esconda o host; e-mails e caminhos de arquivo não tiveram nenhuma em 24. H2 foi atingida nesta amostra, com um intervalo que chega a 18%. Argumentos de texto livre (assunto, corpo) foram marcados em 40 de 90 casos, porque um resumo repete o ticket.</p>
+<p><code>qwen/qwen3-32b</code> é inválido pela regra pré-registrada: o provedor recusou 37 das 84 execuções por falta de créditos, então as taxas dele estão no arquivo e não são lidas aqui. Um desenho anterior deste benchmark não tinha como reprovar nenhuma das hipóteses e foi trocado antes desta rodada; a docstring do script conta a sequência toda. Duas correções na comparação entraram durante a rodada: os 131 destinos gravados foram comparados de novo com o código final e nenhuma marca mudou.</p>
 <h2 id="como-isso-se-relaciona-com-as-alegacoes">Como isso se relaciona com as alegações<a class="headerlink" href="#como-isso-se-relaciona-com-as-alegacoes" title="Permanent link">&para;</a></h2>
 <p><a href="../../claims/">Alegações</a> lista cada alegação com o status. As marcadas <code>measured</code> apontam para estes arquivos, e uma alegação cuja medição não atingiu a meta diz isso lá (<code>false-positives-10pct</code>, pior taxa de falso positivo 70%).</p>
 <h2 id="o-que-estes-benchmarks-nao-mostram">O que estes benchmarks não mostram<a class="headerlink" href="#o-que-estes-benchmarks-nao-mostram" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Fora o benchmark de injeção acima (uma tarefa, quatro payloads, dois modelos, um dia), nada sobre um LLM real, uma rede real ou um agente em produção.</li>
+<li>Fora os dois benchmarks em modelos reais acima (casos escritos à mão, ferramentas simuladas, um dia cada), nada sobre um LLM real, uma rede real ou um agente em produção.</li>
 <li>Nada sobre outro hardware, outras versões do Python ou outros sistemas operacionais.</li>
 <li>Nada sobre comportamento de longa duração, crescimento de memória ou muitos agentes concorrentes.</li>
 <li>As latências das campanhas incluem sleeps nas ferramentas simuladas, então não são overhead do gate.</li>
