@@ -1,3 +1,9 @@
+## 2026-12-23 (scenario player)
+
+- scenarios: the edited-log act no longer says signing and anchors are on the roadmap; the keyed log shipped in 0.8.0
+- industrial, standards: same correction, English and Portuguese
+- docs: synced to aeon-core `aa03b1e` (value taint, marked Unreleased)
+
 ## 2026-12-20 (aeon-core 0.8.0)
 
 - home and every page: version 0.8.0 in the PyPI button, badge, footer and eyebrow ("Keyed audit log, delegation chain and delegated scope")
