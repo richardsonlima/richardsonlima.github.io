@@ -1,6 +1,7 @@
 ## 2026-12-25 (docs sync)
 
 - docs: synced to aeon-core `241035d` (MCP proxy over local HTTP, `aeon doctor` check of MCP client configurations, cost of a gate decision by version; all marked Unreleased)
+- core, industrial: the gate latency note says it was measured before 0.8.0, whose decisions take about 30% longer, English and Portuguese
 
 ## 2026-12-23 (scenario player)
 
