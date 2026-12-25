@@ -1193,6 +1193,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clientes-por-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clientes por HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quem-o-servidor-diz-que-e" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1208,6 +1219,17 @@
     <span class="md-ellipsis">
       
         Revisar e aprovar ferramentas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#achar-servidores-que-pulam-o-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Achar servidores que pulam o proxy
       
     </span>
   </a>
@@ -2617,6 +2639,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clientes-por-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clientes por HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quem-o-servidor-diz-que-e" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2632,6 +2665,17 @@
     <span class="md-ellipsis">
       
         Revisar e aprovar ferramentas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#achar-servidores-que-pulam-o-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Achar servidores que pulam o proxy
       
     </span>
   </a>
@@ -2720,6 +2764,10 @@
 <td>Passa essa variável de ambiente ao servidor (pode repetir).</td>
 </tr>
 <tr>
+<td><code>--listen [HOST:]PORTA</code>, <code>--listen-token VARIAVEL</code></td>
+<td>Atende clientes por HTTP na interface de loopback, no lugar do stdio: veja <a href="#clientes-por-http">Clientes por HTTP</a>.</td>
+</tr>
+<tr>
 <td><code>--timeout SEGUNDOS</code></td>
 <td>Limite para iniciar o servidor e para cada chamada de ferramenta (padrão 30). Uma chamada que passa dele é cancelada e informada como falha.</td>
 </tr>
@@ -2750,6 +2798,23 @@ aeon<span class="w"> </span>mcp<span class="w"> </span>proxy<span class="w"> </s
 <li><code>--header NOME=VARIAVEL</code> envia o cabeçalho <code>NOME</code> com o valor da variável de ambiente <code>VARIAVEL</code>. O valor nunca aparece na linha de comando, nos logs nem no log de auditoria.</li>
 <li>Um erro ao chegar ao servidor é informado só pelo tipo, porque o texto pode conter a URL.</li>
 </ul>
+<h2 id="clientes-por-http">Clientes por HTTP<a class="headerlink" href="#clientes-por-http" title="Permanent link">&para;</a></h2>
+<p>Por padrão o cliente inicia o proxy e fala com ele por stdio. Com <code>--listen</code> o proxy roda sozinho e os clientes chegam a ele por URL, então vários podem usar o mesmo gate, o mesmo servidor e o mesmo log de auditoria:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AEON_PROXY_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+aeon<span class="w"> </span>mcp<span class="w"> </span>proxy<span class="w"> </span>--server<span class="w"> </span>files<span class="w"> </span>--listen<span class="w"> </span><span class="m">8790</span><span class="w"> </span>--listen-token<span class="w"> </span>AEON_PROXY_TOKEN<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>@modelcontextprotocol/server-filesystem<span class="w"> </span>/home/eu/notas
+</code></pre></div>
+<p>A configuração do cliente passa a apontar para <code>http://127.0.0.1:8790/mcp</code> e a enviar o cabeçalho <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<ul>
+<li>Ele escuta só em <code>127.0.0.1</code> (padrão; <code>localhost</code> é o mesmo) ou <code>::1</code>, porque não há TLS. Qualquer outro endereço é um erro. Dê aos clientes o endereço que o proxy mostra, não <code>localhost</code>: um cliente pode tentar <code>::1</code> primeiro e enviar o token a quem estiver escutando ali.</li>
+<li>O token é obrigatório. <code>--listen-token</code> recebe o nome de uma variável de ambiente, nunca o token, que precisa ter pelo menos 16 caracteres ASCII visíveis. Ele não vai para os logs, nem para o log de auditoria, nem para o servidor.</li>
+<li>Uma requisição é recusada antes de chegar ao gate quando o token falta ou está errado (401), ou quando o <code>Host</code> ou o <code>Origin</code> não é o endereço do próprio proxy (403), que é o que uma página web num navegador enviaria.</li>
+<li>Cada <code>POST</code> leva uma mensagem JSON-RPC de no máximo 4 MiB e recebe uma resposta JSON. Não há sessão nem fluxo de eventos: <code>GET</code> e <code>DELETE</code> respondem 405, e o cliente não é avisado quando a lista de ferramentas muda, então ele vê a mudança na próxima vez que listar as ferramentas. No máximo 32 requisições são atendidas ao mesmo tempo, e uma requisição que não chega inteira em 15 segundos é derrubada.</li>
+<li>A frente fala as versões do protocolo MCP até a <code>2025-06-18</code>. Um cliente mais novo volta para o <code>initialize</code> se aceitar essas versões.</li>
+<li>Todos os clientes têm o mesmo token e contam como o mesmo agente. Um <code>BLOCK</code> causado por um cliente põe esse agente em Safe State para todos.</li>
+<li>As chamadas são decididas ao mesmo tempo, em threads. O gate e as regras prontas contam com isso; um axioma seu que guarda estado (um contador, por exemplo) precisa de um lock.</li>
+<li>O proxy roda até receber <code>Ctrl+C</code> ou <code>SIGTERM</code>. Então ele espera até 10 segundos pelas chamadas em andamento, para o servidor e fecha o log de auditoria.</li>
+</ul>
 <h2 id="quem-o-servidor-diz-que-e">Quem o servidor diz que é<a class="headerlink" href="#quem-o-servidor-diz-que-e" title="Permanent link">&para;</a></h2>
 <p>Ao iniciar, o proxy grava no log de auditoria um evento <code>mcp.upstream</code>: o transporte, o nome do programa e o número de argumentos (stdio) ou o <code>esquema://host:porta</code> da URL (HTTP), e o nome, a versão e a versão de protocolo que o servidor declarou. A declaração do servidor é registrada como veio e não é verificada. Argumentos, caminhos, query strings e cabeçalhos nunca são gravados.</p>
 <h2 id="revisar-e-aprovar-ferramentas">Revisar e aprovar ferramentas<a class="headerlink" href="#revisar-e-aprovar-ferramentas" title="Permanent link">&para;</a></h2>
@@ -2759,8 +2824,10 @@ aeon<span class="w"> </span>mcp<span class="w"> </span>approve<span class="w"> <
 aeon<span class="w"> </span>mcp<span class="w"> </span>status<span class="w">                                  </span><span class="c1"># os pins do arquivo de lock, sem iniciar servidor</span>
 </code></pre></div>
 <p><code>list</code> e <code>diff</code> iniciam o servidor, listam e comparam com o arquivo de lock sem fixar nada. <code>diff</code> mostra todos os campos que um pin cobre (título, descrição, anotações, esquemas de entrada e de saída): inteiros para uma ferramenta nova, e o valor fixado e o atual de cada campo alterado. Caracteres invisíveis, de controle e de direção de texto aparecem como <code>&lt;U+XXXX&gt;</code>, para que um texto escondido do leitor fique visível. <code>approve</code> faz o mesmo, inclui as ferramentas que o <code>record</code> fixou na primeira vez que as viu e que ninguém revisou ainda (mostradas inteiras), pergunta uma vez e fixa ou marca como revisado o que você aceitar; ele só roda num terminal, nunca a partir de um pipe ou script. <code>--tool NOME</code> limita a algumas ferramentas. <code>approve --json</code> lista em <code>pinned</code> as ferramentas que fixou e em <code>reviewed</code> as que só marcou como revisadas. <code>status</code> marca os pins que ninguém revisou. Um arquivo de lock escrito antes dessa marca existir carrega todos os pins como não revisados, inclusive os que uma pessoa aprovou: rode <code>approve</code> uma vez para marcá-los de novo.</p>
+<h2 id="achar-servidores-que-pulam-o-proxy">Achar servidores que pulam o proxy<a class="headerlink" href="#achar-servidores-que-pulam-o-proxy" title="Permanent link">&para;</a></h2>
+<p><code>aeon doctor</code> lê as configurações de cliente MCP do projeto (<code>.mcp.json</code>, <code>.cursor/mcp.json</code> e <code>.vscode/mcp.json</code>) e avisa sobre cada servidor que não é iniciado pelo <code>aeon mcp proxy</code>. Acrescente outro arquivo com <code>--mcp-config ARQUIVO</code>; arquivos fora do projeto nunca são procurados. Ele mostra só os nomes dos servidores, nunca comandos, argumentos, URLs ou variáveis. Um proxy que a configuração inicia em modo shadow é apontado, mas o modo definido no <code>aeon.toml</code> (shadow por padrão) não é lido aqui. Um servidor numa URL de loopback aparece como não conferido, porque a URL não diz se há um proxy ali. A checagem lê configuração, não processos em execução: um resultado limpo não significa que todo servidor está atrás do gate.</p>
 <h2 id="o-que-isso-nao-faz">O que isso não faz<a class="headerlink" href="#o-que-isso-nao-faz" title="Permanent link">&para;</a></h2>
-<p>Veja os limites conhecidos 50 a 53: o cliente, ou qualquer outra coisa na máquina, ainda pode iniciar o servidor direto; há um servidor por proxy, e os clientes chegam ao proxy só por stdio; a procedência não é rastreada no proxy; e um <code>BLOCK</code> para o proxy inteiro. Os limites do <a href="../mcp-client/"><code>GatedMcp</code></a> (40 a 45) também valem.</p>
+<p>Veja os limites conhecidos 50 a 53: o cliente, ou qualquer outra coisa na máquina, ainda pode iniciar o servidor direto; há um servidor por proxy, e a frente HTTP dele é só para a máquina local; a procedência não é rastreada no proxy; e um <code>BLOCK</code> para o proxy inteiro. Os limites do <a href="../mcp-client/"><code>GatedMcp</code></a> (40 a 45) também valem.</p>
 
 
 

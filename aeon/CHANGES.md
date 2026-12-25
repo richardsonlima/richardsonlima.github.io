@@ -1,3 +1,7 @@
+## 2026-12-25 (docs sync)
+
+- docs: synced to aeon-core `241035d` (MCP proxy over local HTTP, `aeon doctor` check of MCP client configurations, cost of a gate decision by version; all marked Unreleased)
+
 ## 2026-12-23 (scenario player)
 
 - scenarios: the edited-log act no longer says signing and anchors are on the roadmap; the keyed log shipped in 0.8.0

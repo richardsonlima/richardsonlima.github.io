@@ -3397,7 +3397,7 @@
 </table>
 <h2 id="aeon-doctor"><code>aeon doctor</code><a class="headerlink" href="#aeon-doctor" title="Permanent link">&para;</a></h2>
 <p>check environment, config, storage and run a gate self-test</p>
-<div class="highlight"><pre><span></span><code>usage: aeon doctor [-h] [--json]
+<div class="highlight"><pre><span></span><code>usage: aeon doctor [-h] [--json] [--mcp-config FILE]
 </code></pre></div>
 <table>
 <thead>
@@ -3412,6 +3412,11 @@
 <td><code>--json</code></td>
 <td></td>
 <td>print JSON</td>
+</tr>
+<tr>
+<td><code>--mcp-config</code></td>
+<td></td>
+<td>also check this MCP client configuration for servers reached without <code>aeon mcp proxy</code> (repeatable; .mcp.json, .cursor/mcp.json and .vscode/mcp.json of the project are always checked)</td>
 </tr>
 </tbody>
 </table>
@@ -4125,10 +4130,11 @@
 <div class="highlight"><pre><span></span><code>usage: aeon mcp [-h] &lt;subcommand&gt; ...
 </code></pre></div>
 <h3 id="aeon-mcp-proxy"><code>aeon mcp proxy</code><a class="headerlink" href="#aeon-mcp-proxy" title="Permanent link">&para;</a></h3>
-<p>serve the server's tools over stdio, every call gated (--json: ready line on stderr)</p>
+<p>serve the server's tools over stdio or HTTP, every call gated (--json: ready line on stderr)</p>
 <div class="highlight"><pre><span></span><code>usage: aeon mcp proxy [-h] [--json] [--policy {record,lock}] [--mode {shadow,enforce}]
                       [--allow TOOL] [--deny TOOL] [--timeout SECONDS] [--check-args LEVEL]
-                      [--check-output] [--lock LOCK] --server SERVER [--env NAME] [--url URL]
+                      [--check-output] [--listen [HOST:]PORT] [--listen-token VARIABLE]
+                      [--lock LOCK] --server SERVER [--env NAME] [--url URL]
                       [--header NAME=VARIABLE]
                       ...
 </code></pre></div>
@@ -4180,6 +4186,16 @@
 <td><code>--check-output</code></td>
 <td></td>
 <td>record results whose structured content does not fit the tool's output schema</td>
+</tr>
+<tr>
+<td><code>--listen</code></td>
+<td></td>
+<td>serve clients over HTTP at http://HOST:PORT/mcp instead of stdio (loopback only; HOST defaults to 127.0.0.1)</td>
+</tr>
+<tr>
+<td><code>--listen-token</code></td>
+<td></td>
+<td>with --listen: the environment variable that holds the bearer token clients must send</td>
 </tr>
 <tr>
 <td><code>--lock</code></td>

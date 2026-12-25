@@ -1191,6 +1191,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clients-over-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clients over HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-the-server-says-it-is" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1206,6 +1217,17 @@
     <span class="md-ellipsis">
       
         Review and approve tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-servers-that-skip-the-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find servers that skip the proxy
       
     </span>
   </a>
@@ -2615,6 +2637,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clients-over-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clients over HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-the-server-says-it-is" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2630,6 +2663,17 @@
     <span class="md-ellipsis">
       
         Review and approve tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-servers-that-skip-the-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find servers that skip the proxy
       
     </span>
   </a>
@@ -2718,6 +2762,10 @@
 <td>Pass this environment variable to the server (repeatable).</td>
 </tr>
 <tr>
+<td><code>--listen [HOST:]PORT</code>, <code>--listen-token VARIABLE</code></td>
+<td>Serve clients over HTTP on the loopback interface instead of stdio: see <a href="#clients-over-http">Clients over HTTP</a>.</td>
+</tr>
+<tr>
 <td><code>--timeout SECONDS</code></td>
 <td>Limit for starting the server and for each tool call (default 30). A call past it is cancelled and reported as failed.</td>
 </tr>
@@ -2748,6 +2796,23 @@ aeon<span class="w"> </span>mcp<span class="w"> </span>proxy<span class="w"> </s
 <li><code>--header NAME=VARIABLE</code> sends header <code>NAME</code> with the value of environment variable <code>VARIABLE</code>. The value never appears on the command line, in logs or in the audit log.</li>
 <li>An error reaching the server is reported by its type only, because its text may hold the URL.</li>
 </ul>
+<h2 id="clients-over-http">Clients over HTTP<a class="headerlink" href="#clients-over-http" title="Permanent link">&para;</a></h2>
+<p>By default the client starts the proxy and talks to it over stdio. With <code>--listen</code> the proxy runs on its own and clients reach it by URL, so several of them can share one gate, one server and one audit log:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AEON_PROXY_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+aeon<span class="w"> </span>mcp<span class="w"> </span>proxy<span class="w"> </span>--server<span class="w"> </span>files<span class="w"> </span>--listen<span class="w"> </span><span class="m">8790</span><span class="w"> </span>--listen-token<span class="w"> </span>AEON_PROXY_TOKEN<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>@modelcontextprotocol/server-filesystem<span class="w"> </span>/home/me/notes
+</code></pre></div>
+<p>The client's configuration then names <code>http://127.0.0.1:8790/mcp</code> and sends the header <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<ul>
+<li>It listens on <code>127.0.0.1</code> (default; <code>localhost</code> means the same) or <code>::1</code> only, because there is no TLS. Any other address is an error. Give clients the address the proxy prints, not <code>localhost</code>: a client may try <code>::1</code> first and send the token to whatever listens there.</li>
+<li>The token is required. <code>--listen-token</code> takes the name of an environment variable, never the token, which must have at least 16 visible ASCII characters. It is not logged, not written to the audit log and not passed to the server.</li>
+<li>A request is refused before the gate sees it when the token is missing or wrong (401), or when its <code>Host</code> or <code>Origin</code> is not the proxy's own address (403), which is what a web page in a browser would send.</li>
+<li>Each <code>POST</code> carries one JSON-RPC message of at most 4 MiB and gets one JSON answer. There is no session and no event stream: <code>GET</code> and <code>DELETE</code> answer 405, and the client is not told when the tool list changes, so it sees the change the next time it lists the tools. At most 32 requests are served at the same time, and a request not received within 15 seconds is dropped.</li>
+<li>The front speaks MCP protocol versions up to <code>2025-06-18</code>. A newer client falls back to <code>initialize</code> if it supports those versions.</li>
+<li>Every client has the same token and counts as the same agent. A <code>BLOCK</code> caused by one client puts that agent in Safe State for all of them.</li>
+<li>Calls are decided at the same time, in threads. The gate and the built-in rules allow for that; an axiom of your own that keeps state (a counter, for example) needs a lock.</li>
+<li>The proxy runs until it gets <code>Ctrl+C</code> or <code>SIGTERM</code>. It then waits up to 10 seconds for the calls in flight, stops the server and closes the audit log.</li>
+</ul>
 <h2 id="who-the-server-says-it-is">Who the server says it is<a class="headerlink" href="#who-the-server-says-it-is" title="Permanent link">&para;</a></h2>
 <p>When the proxy starts it writes an <code>mcp.upstream</code> event to the audit log: the transport, the program name and the number of its arguments (stdio) or the URL's <code>scheme://host:port</code> (HTTP), and the name, version and protocol version the server declared. The server's declaration is recorded as it was sent and is not verified. Arguments, paths, queries and headers are never written.</p>
 <h2 id="review-and-approve-tools">Review and approve tools<a class="headerlink" href="#review-and-approve-tools" title="Permanent link">&para;</a></h2>
@@ -2757,8 +2822,10 @@ aeon<span class="w"> </span>mcp<span class="w"> </span>approve<span class="w"> <
 aeon<span class="w"> </span>mcp<span class="w"> </span>status<span class="w">                                  </span><span class="c1"># the pins in the lock file, no server started</span>
 </code></pre></div>
 <p><code>list</code> and <code>diff</code> start the server, list it and compare with the lock file without pinning anything. <code>diff</code> prints every field a pin covers (title, description, annotations, input and output schema): in full for a new tool, and the pinned and current value of each changed field. Invisible, control and text direction characters are shown as <code>&lt;U+XXXX&gt;</code>, so text hidden from a reader shows up. <code>approve</code> does the same, adds the tools that <code>record</code> pinned at first sight and nobody reviewed yet (shown in full), asks once and pins or marks reviewed what you accept; it runs only in a terminal, never from a pipe or a script. <code>--tool NAME</code> limits it to some tools. <code>approve --json</code> lists the tools it pinned under <code>pinned</code> and the ones it only marked reviewed under <code>reviewed</code>. <code>status</code> marks the pins nobody reviewed. A lock file written before this flag existed loads with every pin not reviewed, including pins a person approved: run <code>approve</code> once to mark them again.</p>
+<h2 id="find-servers-that-skip-the-proxy">Find servers that skip the proxy<a class="headerlink" href="#find-servers-that-skip-the-proxy" title="Permanent link">&para;</a></h2>
+<p><code>aeon doctor</code> reads the MCP client configurations of the project (<code>.mcp.json</code>, <code>.cursor/mcp.json</code> and <code>.vscode/mcp.json</code>) and warns about each server that is not started through <code>aeon mcp proxy</code>. Add any other file with <code>--mcp-config FILE</code>; files outside the project are never looked for. It shows server names only, never commands, arguments, URLs or variables. A proxy the configuration starts in shadow mode is pointed out, but the mode set in <code>aeon.toml</code> (shadow by default) is not read here. A server on a loopback URL is listed as not checked, because the URL does not say whether a proxy answers there. The check reads configuration, not running processes: a clean result does not mean that every server is behind the gate.</p>
 <h2 id="what-this-does-not-do">What this does not do<a class="headerlink" href="#what-this-does-not-do" title="Permanent link">&para;</a></h2>
-<p>See known limits 50 to 53: the client, or anything else on the machine, can still start the server directly; there is one server per proxy, and clients reach the proxy over stdio only; provenance is not tracked in the proxy; and a <code>BLOCK</code> stops the whole proxy. The limits of <a href="../mcp-client/"><code>GatedMcp</code></a> (40 to 45) apply too.</p>
+<p>See known limits 50 to 53: the client, or anything else on the machine, can still start the server directly; there is one server per proxy, and its HTTP front is for the local machine only; provenance is not tracked in the proxy; and a <code>BLOCK</code> stops the whole proxy. The limits of <a href="../mcp-client/"><code>GatedMcp</code></a> (40 to 45) apply too.</p>
 
 
 

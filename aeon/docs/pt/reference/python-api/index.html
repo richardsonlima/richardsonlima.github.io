@@ -4055,6 +4055,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aeon.mcp.proxy.Listen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon.mcp.proxy.Upstream" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8987,6 +8998,17 @@
     <span class="md-ellipsis">
       
         REFRESH_INTERVAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.mcp.proxy.Listen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listen
       
     </span>
   </a>
@@ -18786,7 +18808,7 @@ JSON (sorted keys, no spaces, no NaN, nothing stringified), so the order of keys
 
     <div class="doc doc-contents first">
 
-        <p>A stdio MCP proxy: the gate in front of one upstream MCP server.</p>
+        <p>An MCP proxy: the gate in front of one upstream MCP server.</p>
 <p>The MCP client (an IDE, a desktop assistant, an agent) starts <code>aeon mcp proxy</code> instead
 of the server. The proxy starts the server as a subprocess, lists its tools through
 :class:<code>~aeon.mcp.GatedMcp</code> (pins, events, the pin rule) and serves them over stdio
@@ -18795,7 +18817,8 @@ server; a <code>BLOCK</code>, or a <code>LIMIT</code> nobody approved, in enforc
 <code>isError</code> result and the server is never called.</p>
 <p>The upstream side needs the <code>mcp</code> package (<code>pip install 'aeon-core[mcp]'</code>); it is
 imported only when a connection is opened. The front is the standard library JSON-RPC
-server of :mod:<code>aeon.runtime.mcp</code>.</p>
+server of :mod:<code>aeon.runtime.mcp</code>, over stdio or, with :class:<code>Listen</code>, over HTTP on the
+loopback interface.</p>
 <p>The proxy only sees the tools of the server behind it. It does not stop the client, or
 anything else on the machine, from starting the server directly (see known limits).</p>
 
@@ -18909,6 +18932,127 @@ to text.</p>
 </div>
 
 
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="aeon.mcp.proxy.Listen" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Listen</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#aeon.mcp.proxy.Listen" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Where the proxy listens for clients, and the token they must send.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.mcp.proxy.Listen.port">port</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The TCP port; 0 lets the system choose one.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.mcp.proxy.Listen.token">token</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bearer token, at least 16 visible ASCII characters.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="aeon.mcp.proxy.Listen.host">host</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>127.0.0.1</code>, <code>localhost</code> (the same as <code>127.0.0.1</code>) or <code>::1</code>. There
+is no TLS, so no other address is accepted.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A host that is not loopback, a port out of range or a weak token.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-class">
 
@@ -19323,6 +19467,22 @@ and not verified. No arguments, headers or URL paths are included.</p>
                   <code>&#39;aeon-mcp-proxy&#39;</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>push</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The client can be told that the tool list changed (not so over HTTP).</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -19360,7 +19520,7 @@ and not verified. No arguments, headers or URL paths are included.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Tools only; the client is told when the list changes.</p>
+        <p>Tools only; <code>listChanged</code> when the client can be told of a change.</p>
 
 
     </div>
@@ -19526,6 +19686,7 @@ server needs are named one by one.</p>
     <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">,</span>
     <span class="n">schema_level</span><span class="p">:</span> <span class="n">Level</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">check_output</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">listen</span><span class="p">:</span> <span class="n">Listen</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
 </code></pre></div>
 
@@ -19538,6 +19699,9 @@ it a line is logged to stderr. <code>timeout</code> bounds the start and each up
 in seconds. <code>schema_level</code> adds the argument check of
 :meth:<code>~aeon.mcp.GatedMcp.axioms</code> at that level; <code>None</code> (the default) leaves it out.
 <code>check_output</code> records results that do not fit the tool's output schema.</p>
+<p>With <code>listen</code> the clients reach the proxy over HTTP on that address instead of
+<code>stdin</code>/<code>stdout</code>, and it serves until it is interrupted; <code>on_ready</code> then also
+gets the <code>url</code>. Every client shares the proxy's gate and its one agent name.</p>
 
 
     </div>
