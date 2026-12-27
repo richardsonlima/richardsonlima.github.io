@@ -2032,6 +2032,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de ameaças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -2677,7 +2705,7 @@
 </table>
 <p>O kill-switch é a exceção: vale nos dois modos.</p>
 <p>Se o próprio gate falhar (um bug, não uma regra), o veredito é <code>BLOCK</code>: em <code>enforce</code> a ação não roda, em <code>shadow</code> ela roda e o erro é registrado. O mesmo vale para um axioma que levanta exceção. É a regra de falha segura, coberta por testes (veja <a href="../../claims/">Alegações</a>, <code>fail-closed</code>).</p>
-<p><code>enforce(executor)</code> envolve um callable para que toda chamada passe por <code>decide</code> antes. Uma chamada negada levanta <code>ActionBlocked</code> (<code>ActionLimited</code> para um <code>LIMIT</code> sem aprovação, <code>SafeStateActive</code> quando o agente já estava retido) e o executor não é chamado.</p>
+<p><code>enforce(executor)</code> envolve um callable para que toda chamada passe por <code>decide</code> antes. Uma chamada negada levanta <code>ActionBlocked</code> (<code>ActionLimited</code> para um <code>LIMIT</code> sem aprovação, <code>SafeStateActive</code> quando o agente já estava retido) e o executor não é chamado. Uma função cujos dois primeiros parâmetros têm nomes como <code>(tool, args)</code> é lida como um executor genérico, cujo primeiro argumento é o nome da ferramenta; quando a função é a própria ferramenta, passe <code>tool="nome_dela"</code>.</p>
 <h2 id="o-caminho-de-observacao">O caminho de observação<a class="headerlink" href="#o-caminho-de-observacao" title="Permanent link">&para;</a></h2>
 <p>Depois que o executor retorna ou levanta exceção, <code>Gate.observe</code> registra o resultado: latência, ok ou erro, tokens e custo. Isso alimenta a <a href="../budget/">baseline de comportamento e o orçamento</a> e enfileira um evento de auditoria.</p>
 <p>O log de auditoria nunca escreve na thread de quem chamou. <code>emit</code> carimba o evento e o coloca numa fila limitada; uma thread de escrita sela os registros na <a href="../audit-chain/">cadeia de hashes</a> e os grava. Se a fila encher, o evento é descartado e contado, e a cadeia registra depois um evento <code>audit.gap</code>. O caminho de decisão nunca espera.</p>

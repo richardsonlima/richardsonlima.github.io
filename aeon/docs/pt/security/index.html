@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://www.richardsonlima.com.br/aeon/docs/pt/security/">
       
       
-        <link rel="prev" href="../known-limits/">
+        <link rel="prev" href="../threat-model/">
       
       
         <link rel="next" href="../audit/">
@@ -1938,6 +1938,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de ameaças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -2714,7 +2742,7 @@
 
 
 <h1 id="seguranca">Segurança<a class="headerlink" href="#seguranca" title="Permanent link">&para;</a></h1>
-<p>Esta página é o modelo de ameaças do próprio Æon: o que ele protege, de quem, e o que você precisa fazer se rodar o runtime além do seu notebook. Para reportar uma vulnerabilidade, veja o <a href="https://github.com/richardsonlima/aeon-core/blob/main/SECURITY.md"><code>SECURITY.md</code></a>: só advisories privados, sem issues públicas.</p>
+<p>Esta página trata do próprio Æon como software: o que ele protege, de quem, e o que você precisa fazer se rodar o runtime além do seu notebook. As ameaças a um agente que age através do gate estão no <a href="../threat-model/">Modelo de ameaças</a>. Para reportar uma vulnerabilidade, veja o <a href="https://github.com/richardsonlima/aeon-core/blob/main/SECURITY.md"><code>SECURITY.md</code></a>: só advisories privados, sem issues públicas.</p>
 <h2 id="ativos">Ativos<a class="headerlink" href="#ativos" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2819,7 +2847,7 @@
 <h2 id="mcp">MCP<a class="headerlink" href="#mcp" title="Permanent link">&para;</a></h2>
 <p><code>aeon runtime mcp</code> e <code>aeon docs mcp</code> usam stdio e rodam com os privilégios do processo que os inicia. <code>aeon_run_campaign</code> grava resultados em <code>.aeon/campaigns/</code>. O servidor de docs só lê arquivos <code>.md</code> dentro do seu diretório de docs e rejeita <code>..</code>, caminhos absolutos e links simbólicos que escapam.</p>
 <h2 id="nao-coberto">Não coberto<a class="headerlink" href="#nao-coberto" title="Permanent link">&para;</a></h2>
-<p>Sem verificação formal, sem teste de intrusão, sem auditoria de terceiros. A imagem de contêiner é construída localmente a partir do repositório, e nenhuma imagem é publicada. O pipeline de release prevê SBOM e proveniência de build, mas nada foi lançado ainda. Veja <a href="../known-limits/">Limites conhecidos</a>.</p>
+<p>Sem verificação formal, sem teste de intrusão, sem auditoria de terceiros. A imagem de contêiner é construída localmente a partir do repositório, e nenhuma imagem é publicada. Cada release no GitHub traz um SBOM CycloneDX, e o wheel e o sdist têm um atestado de proveniência de build (<code>gh attestation verify &lt;arquivo&gt; --repo richardsonlima/aeon-core</code>). Veja <a href="../known-limits/">Limites conhecidos</a>.</p>
 
 
 
@@ -2855,7 +2883,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
         
           
-          <a href="../known-limits/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Limites conhecidos">
+          <a href="../threat-model/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Modelo de ameaças">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2865,7 +2893,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Limites conhecidos
+                Modelo de ameaças
               </div>
             </div>
           </a>

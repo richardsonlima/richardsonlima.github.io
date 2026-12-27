@@ -5844,6 +5844,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -12000,6 +12028,9 @@ tool names. The function is registered and returned unchanged, so it stays testa
 <p>Works on sync and async callables, directly or as a decorator. A denied call raises
 :class:<code>ActionBlocked</code> (or its subclasses :class:<code>ActionLimited</code>,
 :class:<code>SafeStateActive</code>) and the executor is not called.</p>
+<p>A function whose first two parameters are named like <code>(tool, args)</code> is read as a generic
+executor: its first argument is the tool name the rules see. If the function is itself the
+tool, for example <code>delete_record(name, input)</code>, pass <code>tool="delete_record"</code>.</p>
 
 
     </div>
@@ -17039,7 +17070,10 @@ gate observes the faulty behaviour.</p>
 
 
 
-        <p>A thin proxy over a tool object. Unknown attributes are delegated to the original.</p>
+        <p>A thin proxy over a tool object: <code>invoke</code>, <code>run</code> and direct calls pass the gate.</p>
+<p>Other attributes are delegated to the original, except the ones that would run the tool
+without the gate (<code>batch</code>, <code>stream</code>, <code>func</code> and similar) or build another runnable
+around it (<code>bind</code>, <code>with_retry</code>, <code>pipe</code> and similar), which raise <code>AttributeError</code>.</p>
 
 
 
@@ -17169,7 +17203,7 @@ gate observes the faulty behaviour.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Call the wrapped tool directly.</p>
+        <p>Call the wrapped tool directly, after the gate has allowed the call.</p>
 
 
     </div>
@@ -17490,8 +17524,9 @@ decision, so the attempt is in the audit log).</p>
 
         <p>Wrap each tool so invoking it is checked by the gate first.</p>
 <p>Tool objects (<code>name</code> plus <code>invoke</code>/<code>ainvoke</code>) become :class:<code>GuardedTool</code>
-proxies, except pydantic tools such as LangChain's <code>BaseTool</code>: those are copied with
-guarded <code>invoke</code>/<code>ainvoke</code> so <code>isinstance</code> checks and <code>ToolNode</code> keep working.
+proxies, except LangChain's <code>BaseTool</code>: those are copied with
+guarded <code>invoke</code>, <code>ainvoke</code>, <code>run</code> and <code>arun</code> so <code>isinstance</code> checks and
+<code>ToolNode</code> keep working.
 Plain callables are wrapped with <code>enforce</code> and keep their own name. A denied call
 raises :class:<code>aeon.axioms.ActionBlocked</code>.</p>
 

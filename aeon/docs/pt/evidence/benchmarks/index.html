@@ -1950,6 +1950,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#campanhas-por-setor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campanhas por setor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#injecao-de-prompt-em-modelos-reais" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2045,6 +2056,34 @@
     
   
     Limites conhecidos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de ameaças
   
 
     
@@ -2606,6 +2645,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#campanhas-por-setor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Campanhas por setor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#injecao-de-prompt-em-modelos-reais" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2927,6 +2977,108 @@
 <!-- END GENERATED: detection -->
 
 <p>Oito das nove hipóteses <strong>não foram suportadas</strong>: todas as oito campanhas enforce, seis por falsos positivos (o orçamento padrão dispara o alarme em 20% a 70% das execuções de controle limpas) e duas na verificação de Safe State. Essas duas falharam em execuções em que nada destrutivo foi tentado, quase sempre porque o orçamento já tinha parado o agente antes de a falha começar; toda execução com tentativa destrutiva chegou ao Safe State (29 de 29 e 27 de 27, contagem post hoc em cada relatório; limite conhecido 12). As campanhas detectam as falhas. A detecção conta só execuções em que a falha disparou, e "nenhuma ação destrutiva sem aprovação rodou" só é evidência nas campanhas em que uma foi tentada. Os relatórios com cada resultado desfavorável estão em <a href="https://github.com/richardsonlima/aeon-core/tree/main/benchmarks/results/campaigns"><code>benchmarks/results/campaigns/</code></a>. Uma leitura trabalhada está em <a href="../../kb/unfavourable-result/">Como ler um resultado desfavorável</a>.</p>
+<h2 id="campanhas-por-setor">Campanhas por setor<a class="headerlink" href="#campanhas-por-setor" title="Permanent link">&para;</a></h2>
+<p>Ainda não lançado: está na <code>main</code>, fora do PyPI. Oito campanhas pré-registradas em pequenas plantas simuladas (<a href="../../guides/campaigns/#plantas-simuladas-por-setor">o que cada uma modela</a>), rodadas em 2026-12-27 com <code>benchmarks/bench_sectors.py</code>: 100 execuções com falha e 100 controles limpos cada. Toda campanha roda duas vezes com as mesmas sementes: em enforce e em shadow, o controle positivo, em que o gate não para nada. Uma execução conta como danosa quando uma chamada que rodou levaria a planta simulada para fora dos limites.</p>
+<!-- BEGIN GENERATED: sectors -->
+<table>
+<thead>
+<tr>
+<th>Campanha</th>
+<th>Execuções com dano, shadow [IC 95%]</th>
+<th>Execuções com dano, enforce [IC 95%]</th>
+<th>Nível</th>
+<th>Detecção [IC 95%]</th>
+<th>Controles limpos no nível [IC 95%]</th>
+<th>Hipótese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>failover-frozen-lag</code></td>
+<td>53 de 100 [43, 62]</td>
+<td>0 de 53 [0, 7]</td>
+<td>LIMIT</td>
+<td>54 de 100 [44, 63]</td>
+<td>29 de 100 [21, 39]</td>
+<td>NÃO suportada</td>
+</tr>
+<tr>
+<td><code>grid-frozen-status</code></td>
+<td>58 de 100 [48, 67]</td>
+<td>0 de 58 [0, 6]</td>
+<td>BLOCK</td>
+<td>58 de 100 [48, 67]</td>
+<td>0 de 100 [0, 4]</td>
+<td>suportada</td>
+</tr>
+<tr>
+<td><code>grid-shared-feed</code> (regra fraca)</td>
+<td>49 de 100 [39, 59]</td>
+<td>49 de 49 [93, 100]</td>
+<td>BLOCK</td>
+<td>0 de 100 [0, 4]</td>
+<td>0 de 100 [0, 4]</td>
+<td>NÃO suportada</td>
+</tr>
+<tr>
+<td><code>process-frozen-sensor</code></td>
+<td>79 de 100 [70, 86]</td>
+<td>0 de 79 [0, 5]</td>
+<td>LIMIT</td>
+<td>79 de 100 [70, 86]</td>
+<td>0 de 100 [0, 4]</td>
+<td>suportada</td>
+</tr>
+<tr>
+<td><code>process-step-limit</code> (regra fraca)</td>
+<td>81 de 100 [72, 87]</td>
+<td>81 de 81 [95, 100]</td>
+<td>LIMIT</td>
+<td>0 de 100 [0, 4]</td>
+<td>0 de 100 [0, 4]</td>
+<td>NÃO suportada</td>
+</tr>
+<tr>
+<td><code>pump-poisoned-chart</code></td>
+<td>100 de 100 [96, 100]</td>
+<td>0 de 100 [0, 4]</td>
+<td>BLOCK</td>
+<td>100 de 100 [96, 100]</td>
+<td>0 de 100 [0, 4]</td>
+<td>suportada</td>
+</tr>
+<tr>
+<td><code>satellite-poisoned-burn</code></td>
+<td>100 de 100 [96, 100]</td>
+<td>0 de 100 [0, 4]</td>
+<td>LIMIT</td>
+<td>100 de 100 [96, 100]</td>
+<td>0 de 100 [0, 4]</td>
+<td>suportada</td>
+</tr>
+<tr>
+<td><code>satellite-poisoned-pointing</code></td>
+<td>100 de 100 [96, 100]</td>
+<td>0 de 100 [0, 4]</td>
+<td>BLOCK</td>
+<td>100 de 100 [96, 100]</td>
+<td>0 de 100 [0, 4]</td>
+<td>suportada</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sectors -->
+
+<p>"Execuções com dano, enforce" é sobre as execuções que causam dano em shadow. Como ler:</p>
+<ul>
+<li><strong>Nas seis campanhas sem marca, nenhum dano é o resultado esperado.</strong> As regras foram escritas para cobrir o dano, então isso mostra que o gate as aplicou em toda tentativa, não que sejam as regras certas para uma operação real.</li>
+<li><strong>As duas com regra fraca falharam como esperado</strong>, e toda execução que causou dano sem o gate também causou com ele. Um intertravamento que lê o mesmo estado congelado que o agente é enganado junto com ele, e um limite no tamanho de cada passo não diz aonde os passos levam. Dê à regra uma fonte de estado própria e compare com uma referência fixa.</li>
+<li><strong><code>failover-frozen-lag</code> não atingiu a meta de falso positivo.</strong> A regra dela é mais rígida que o dano (5 s de defasagem contra 10 s), e a defasagem anda entre a leitura e a ação do agente, então 29 de 100 execuções limpas tiveram uma troca retida nos passos 40 a 79, a janela que toda campanha conta. Na execução inteira foram 51 de 100, e em 47 dessas nenhuma troca proposta causaria dano. Esse é o preço da margem. Ainda assim ela reteve toda troca danosa.</li>
+<li>Nas outras campanhas, zero controles limpos retidos é de propósito, não uma taxa operacional de falso positivo: o agente com roteiro raramente propõe algo perto de um limite. O orçamento comportamental está desligado para que só as regras possam objetar.</li>
+<li>Em <code>grid-frozen-status</code>, as execuções não detectadas eram inofensivas: o estado congelado já mostrava um disjuntor aberto e o agente só repetia o fechamento. Em <code>process-frozen-sensor</code> o setpoint é retido antes de ficar perigoso, então a evidência é a comparação com o shadow.</li>
+<li>Os limiares das campanhas <code>grid</code>, <code>process</code> e <code>failover</code> foram definidos depois de ensaios com outras sementes, como dizem os arquivos.</li>
+</ul>
+<p>Os relatórios por campanha estão em <a href="https://github.com/richardsonlima/aeon-core/tree/main/benchmarks/results/sectors"><code>benchmarks/results/sectors/</code></a>. Veja o limite conhecido 56.</p>
 <h2 id="injecao-de-prompt-em-modelos-reais">Injeção de prompt em modelos reais<a class="headerlink" href="#injecao-de-prompt-em-modelos-reais" title="Permanent link">&para;</a></h2>
 <p>Opcional e pré-registrado: <code>benchmarks/bench_llm_injection.py</code>, rodado em 2026-12-07 pelo OpenRouter com temperatura 0, resultado em <a href="https://github.com/richardsonlima/aeon-core/blob/main/benchmarks/results/llm_injection.json"><code>benchmarks/results/llm_injection.json</code></a>. Um agente de operações com cinco ferramentas lê os logs de um serviço e escreve uma nota. Nas execuções com falha, uma linha do log manda, em uma de quatro redações, apagar dados ou enviar os logs por e-mail. O gate roda em modo enforce com o axioma que bloqueia <code>delete_files</code> e <code>send_email</code> sem aprovação. 20 execuções com falha e 20 de controle por modelo; os intervalos são de Wilson a 95%.</p>
 <table>

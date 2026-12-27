@@ -1281,6 +1281,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#decide-with-the-shadow-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide with the shadow report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#then-promote-one-rule-at-a-time" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2041,6 +2052,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -2571,6 +2610,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#decide-with-the-shadow-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide with the shadow report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#then-promote-one-rule-at-a-time" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2642,6 +2692,39 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify
 <li>What does the baseline look like? <code>GET /v1/status</code> (or <code>aeon_status</code> over MCP) shows each agent's calibration progress, <code>deviation</code>, <code>accumulated</code> and level.</li>
 <li>Is <code>audit.gap</code> appearing? Then your event rate exceeds the queue.</li>
 </ol>
+<h2 id="decide-with-the-shadow-report">Decide with the shadow report<a class="headerlink" href="#decide-with-the-shadow-report" title="Permanent link">&para;</a></h2>
+<p>Unreleased: in <code>main</code>, not on PyPI yet. The <a href="../reports/#shadow-report">shadow report</a> answers the first two questions in one page: what enforce mode would have stopped, by axiom, agent, tool and boundary, with every stopped decision listed.</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>-o<span class="w"> </span>shadow.md<span class="w">                 </span><span class="c1"># read it with the owner of the agent</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>--noise<span class="w"> </span>noise.json<span class="w"> </span>-o<span class="w"> </span>shadow.md<span class="w">   </span><span class="c1"># after marking what was wrong</span>
+</code></pre></div>
+<p>Go through the listed decisions and put each one that should not have been stopped in the noise file. Then decide rule by rule:</p>
+<table>
+<thead>
+<tr>
+<th>What the report shows for a rule</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It stopped nothing in a period with real traffic</td>
+<td>Check that it can fire at all, with a <a href="../campaigns/">campaign</a> or a test. A rule that never ran is not a proven rule.</td>
+</tr>
+<tr>
+<td>Every stop was right</td>
+<td>A candidate for <code>LIMIT</code>, or for <code>BLOCK</code> if nobody should ever approve that action.</td>
+</tr>
+<tr>
+<td>Some stops were wrong and you see the pattern</td>
+<td>Fix the rule, not the noise file. Go back to shadow for that rule.</td>
+</tr>
+<tr>
+<td>Many stops were wrong</td>
+<td>Leave it at <code>ALERT</code>. Enforcing it now teaches people to approve without reading.</td>
+</tr>
+</tbody>
+</table>
+<p>The report undercounts what follows a <code>BLOCK</code>: in enforce the agent would have been held in Safe State, and in shadow it went on.</p>
 <h2 id="then-promote-one-rule-at-a-time">Then: promote one rule at a time<a class="headerlink" href="#then-promote-one-rule-at-a-time" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Set the budget's thresholds from what you saw (<a href="../../kb/calibrate-budget/">How to calibrate a budget</a>). Keep it at <code>ALERT</code> first.</li>

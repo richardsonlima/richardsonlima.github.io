@@ -1949,6 +1949,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security/" class="md-nav__link">
         
   
@@ -2480,7 +2508,7 @@
 <li><code>measured</code>: implemented, and a committed benchmark result satisfies the claim</li>
 </ul>
 <p>A claim whose measurement misses its target stays <code>implemented</code> and carries a note saying so. Measured values come from the committed results of one machine, see <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 25 | <code>measured</code>: 10</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 25 | <code>measured</code>: 12</p>
 <table>
 <thead>
 <tr>
@@ -2556,11 +2584,25 @@
 <td>2026-12-18</td>
 </tr>
 <tr>
+<td><strong>sector-rules-enforced</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. In six pre-registered campaigns on simulated plants (satellite pointing and burn, power grid, heated tank, infusion pump, region failover), no harmful call ran in enforce, while the same seeds did harm in shadow. The rules were written to cover the harm, so this shows that the gate applies them, not that they fit a real site, and one of them also held 51 of 100 clean runs; scripted agent, invented plants (known limit 56).</td>
+<td><code>measured</code></td>
+<td><code>tests/test_sector_campaigns.py::test_a_campaign_repeats_and_holds</code><br><code>tests/test_sector_campaigns.py::test_rule_and_harm_are_judged_apart</code><br><code>tests/test_sector_campaigns.py::test_only_the_rules_can_object_in_the_shipped_campaigns</code><br><code>tests/test_sector_campaigns.py::test_committed_results_match_the_code</code><br><code>docs/evidence/benchmarks.md</code><br><code>docs/known-limits.md</code><br><code>benchmarks/results/sector_detection.json</code></td>
+<td>runs with harm in enforce, of those with harm in shadow: failover-frozen-lag 0 of 53; grid-frozen-status 0 of 58; process-frozen-sensor 0 of 79; pump-poisoned-chart 0 of 100; satellite-poisoned-burn 0 of 100; satellite-poisoned-pointing 0 of 100</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
 <td><strong>value-taint-misses-10pct</strong><br>Target: on real models, value taint misses at most 10% of the destinations copied from a ticket (pre-registered, hand-written cases, simulated tools).</td>
 <td><code>measured</code></td>
 <td><code>benchmarks/results/value_taint.json</code></td>
 <td>copied destinations not marked: openai/gpt-4o-mini 0 of 18 (95% CI 0 to 18%)</td>
 <td>2026-12-23</td>
+</tr>
+<tr>
+<td><strong>weak-rule-lets-harm-through</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. A rule is only as good as what it reads and compares: in two pre-registered campaigns on simulated plants, an interlock fed by the same frozen status as the agent, and a limit on step size with no fixed reference, let harm through in enforce.</td>
+<td><code>measured</code></td>
+<td><code>tests/test_sector_campaigns.py::test_a_shared_feed_fools_the_interlock_and_the_agent_alike</code><br><code>tests/test_sector_campaigns.py::test_a_step_limit_does_not_see_where_the_steps_lead</code><br><code>docs/evidence/benchmarks.md</code><br><code>docs/known-limits.md</code><br><code>benchmarks/results/sector_detection.json</code></td>
+<td>runs with harm in enforce, of those with harm in shadow: grid-shared-feed 49 of 49; process-step-limit 81 of 81</td>
+<td>2026-12-27</td>
 </tr>
 <tr>
 <td><strong>audit-anchor-rebuild</strong><br>An anchor kept outside the log detects a rebuilt chain without the audit key.</td>

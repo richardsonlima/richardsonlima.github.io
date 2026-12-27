@@ -1949,6 +1949,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -2494,7 +2522,9 @@
 </code></pre></div>
 <ul>
 <li>A denied call raises <code>ActionBlocked</code> and the tool body never runs.</li>
-<li>Pydantic tools (LangChain <code>BaseTool</code>) come back as copies with guarded <code>invoke</code> and <code>ainvoke</code>, so they are still <code>BaseTool</code> instances and <code>ToolNode</code> keeps working.</li>
+<li>LangChain tools (<code>BaseTool</code>) come back as copies with guarded <code>invoke</code>, <code>ainvoke</code>, <code>run</code>, <code>arun</code> and function, so they are still <code>BaseTool</code> instances and <code>ToolNode</code> keeps working. <code>batch</code> and <code>stream</code> go through those.</li>
+<li>Up to 0.8.0 only <code>invoke</code> and <code>ainvoke</code> are guarded: <code>run</code>, a direct call and the tool's <code>func</code> skip the gate. The rest is in <code>main</code>, not on PyPI yet. <code>ToolNode</code> uses <code>invoke</code>, so it is guarded in every version.</li>
+<li>On any other tool object, <code>batch</code>, <code>stream</code>, <code>func</code>, and methods that build another runnable (<code>bind</code>, <code>with_retry</code>, <code>pipe</code>), raise <code>AttributeError</code>, because they would run the original without the gate.</li>
 <li>With <code>handle_tool_errors=True</code>, the node turns <code>ActionBlocked</code> into a tool message the model can read. Without it the exception propagates out of the graph.</li>
 <li>Plain callables are wrapped with <code>enforce</code> and keep their own name.</li>
 </ul>

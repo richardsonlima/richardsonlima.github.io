@@ -1,3 +1,7 @@
+## 2026-12-27 (docs sync)
+
+- docs: synced to aeon-core `e2ae72f` (threat model page, chaos campaigns on simulated plants, security fix in the LangGraph adapter, status text brought up to 0.8.0; what is not on PyPI is marked Unreleased)
+
 ## 2026-12-25 (docs sync)
 
 - docs: synced to aeon-core `241035d` (MCP proxy over local HTTP, `aeon doctor` check of MCP client configurations, cost of a gate decision by version; all marked Unreleased)

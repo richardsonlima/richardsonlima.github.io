@@ -1951,6 +1951,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de ameaças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -2496,7 +2524,9 @@
 </code></pre></div>
 <ul>
 <li>Uma chamada negada levanta <code>ActionBlocked</code> e o corpo da ferramenta nunca roda.</li>
-<li>Ferramentas Pydantic (<code>BaseTool</code> do LangChain) voltam como cópias com <code>invoke</code> e <code>ainvoke</code> protegidos, então continuam sendo instâncias de <code>BaseTool</code> e o <code>ToolNode</code> segue funcionando.</li>
+<li>Ferramentas do LangChain (<code>BaseTool</code>) voltam como cópias com <code>invoke</code>, <code>ainvoke</code>, <code>run</code>, <code>arun</code> e a função protegidos, então continuam sendo instâncias de <code>BaseTool</code> e o <code>ToolNode</code> segue funcionando. <code>batch</code> e <code>stream</code> passam por eles.</li>
+<li>Até a 0.8.0 só <code>invoke</code> e <code>ainvoke</code> são protegidos: <code>run</code>, uma chamada direta e o <code>func</code> da ferramenta passam por fora do gate. O resto está na <code>main</code>, ainda fora do PyPI. O <code>ToolNode</code> usa <code>invoke</code>, então é protegido em todas as versões.</li>
+<li>Em qualquer outro objeto de ferramenta, <code>batch</code>, <code>stream</code>, <code>func</code> e os métodos que constroem outro executável (<code>bind</code>, <code>with_retry</code>, <code>pipe</code>) lançam <code>AttributeError</code>, porque rodariam o original sem o gate.</li>
 <li>Com <code>handle_tool_errors=True</code>, o nó transforma <code>ActionBlocked</code> numa mensagem de ferramenta que o modelo lê. Sem isso a exceção sobe para fora do grafo.</li>
 <li>Callables comuns são envolvidos com <code>enforce</code> e mantêm o próprio nome.</li>
 </ul>

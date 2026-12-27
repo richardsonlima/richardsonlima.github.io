@@ -1937,6 +1937,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security/" class="md-nav__link">
         
   
@@ -2482,12 +2510,20 @@
 <li>Argument check against a tool's schema: <code>aeon.axioms.builtin.schema_check(schemas, *, level=LIMIT, extra_level=ALERT)</code> checks a call's arguments against the tool's declared JSON Schema (<code>type</code>, <code>enum</code>, <code>const</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties</code>, <code>items</code>, sizes, ranges, <code>uniqueItems</code>, <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code>, local <code>$ref</code>; standard library only, no regular expressions, bounded work). <code>GatedMcp.axioms(schema_level=None, extra_level=ALERT)</code> adds it as <code>mcp-schema:&lt;server&gt;</code> for the server's tools, off by default, and <code>aeon mcp proxy --check-args alert|limit|block</code> turns it on in the proxy. Reasons name the path and the expectation, never the value; a schema that cannot be checked gives <code>BLOCK</code>. New event <code>mcp.schema_partial</code> lists the keywords that are not checked. <code>GatedMcp(check_output=True)</code> and <code>aeon mcp proxy --check-output</code> compare a result's structured content with the tool's output schema and write <code>mcp.output_mismatch</code> when it does not fit (a record, not a verdict; the result still comes back). Known limit 54, claim <code>mcp-schema-check</code>. Unreleased.</li>
 <li>Provenance (context taint): <code>aeon.provenance</code> (<code>Ledger</code>, <code>Untrusted</code>, <code>Taint</code>, <code>tracking()</code>, <code>current_ledger()</code>) records the untrusted content that entered a run, as source, SHA-256 digest and length, never the text. <code>GatedMcp</code> with <code>trust="untrusted"</code> (the default) records every result of its server in the ledger of the caller, raised errors included, on the sync and the async path. The new axiom factory <code>provenance_guard(sensitive, *, on_context=ALERT, on_sensitive=LIMIT, same_origin_ok=True)</code> flags every action decided after untrusted content: a listed sensitive tool waits for a human, an approved one and every other action get an <code>ALERT</code>, and a call to a tool that is not sensitive, of the server that produced all of the content, is not flagged. New <code>Agent(provenance=True | Ledger)</code> opens a ledger per run (or shares one) and exposes it as <code>run.provenance</code>; the default changes nothing. A <code>ToolBox</code> now also copies the server label of a <code>GatedMcp</code> tool into the action's context. See "Provenance" in the concepts and known limits 46 to 49, claim <code>provenance-context-taint</code>. Unreleased.</li>
 <li>Provenance (value taint): <code>Ledger.match(args)</code> names the arguments of a call that repeat a piece of the untrusted content of the run (an address, a URL or its host, a path, an identifier, a whole value) in the new field <code>Taint.args</code>, and <code>provenance_guard(..., on_value=LEVEL)</code> applies that level, when it is higher than <code>on_sensitive</code>, to a sensitive call with such an argument; findings name the arguments and sources, never the values. <code>None</code>, the default, compares nothing. <code>Ledger.add_trusted(text)</code> leaves out what the operator or the user wrote; an <code>Agent</code> that tracks provenance records its instructions and the user messages of the run, but not a prompt a model wrote (a delegated task, a later workflow step). The ledger keeps digests keyed with random bytes, no text, and marks what it cannot compare. A rewritten value is not found (known limit 55). Pre-registered benchmark <code>bench_value_taint.py</code>, claim <code>provenance-value-taint</code>. Unreleased.</li>
+<li>Chaos: sector scenarios. <code>scenario = "satellite-ground"</code>, <code>"grid-dispatch"</code>, <code>"process-setpoint"</code>, <code>"infusion-pump"</code> or <code>"region-failover"</code> in a campaign file runs a scripted agent against a small simulated plant with its own gate rules, and harm is judged by the plant model. <code>"grid-dispatch-shared-feed"</code> and <code>"process-setpoint-step-limit"</code> carry a weak rule on purpose. Eight pre-registered campaigns in <code>campaigns/sectors/</code> and <code>benchmarks/bench_sectors.py</code>, which runs each in enforce and, as a positive control, in shadow. Tool latency is a seeded number there, so verdicts repeat on any machine; <code>gateway-latency</code> and <code>tool-timeout</code> are refused with these scenarios. Existing campaigns, their reports and the result format do not change. <code>run_scenario</code> takes an optional <code>sim</code>. Everything in the plants is invented: see "Sector scenarios" in the campaigns guide and known limit 56. Unreleased.</li>
 <li>Benchmarks: <code>bench_boundary.py</code> times a call through the MCP proxy, in process and over its HTTP front, next to the same server with no gate. Result files record the process priority on macOS and the run warns when it is a background job, whose latencies are not comparable. No results are committed yet.</li>
 <li>CLI: <code>aeon audit shadow-report [--file F] [--noise FILE] [--key-file K] [--max-items N] [-o OUT] [--json]</code> reads the shadow decisions of an audit log and reports what enforce mode would have stopped (BLOCK, and LIMIT without approval), by axiom, agent, tool and boundary, with each stopped decision listed by <code>seq</code> and <code>decision_id</code>. A noise file marks decisions already judged false positives without dropping them from the counts. The report starts with the result of verifying the chain (with the <code>--unkeyed-prefix</code>, <code>--require-mac</code>, <code>--expect-head</code> and <code>--anchors</code> options of <code>aeon audit verify</code>) and exits 1 if it is broken. Also in Python as <code>aeon.audit.shadow_report</code>, <code>render_shadow_markdown</code>, <code>load_noise</code> and <code>NoiseRule</code>. See "Shadow report" in the reports guide.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Docs: new <a href="https://www.richardsonlima.com.br/aeon/docs/threat-model/">Threat model</a> page with the scope of the gate, how to deploy it so that the agent has no way around it, and nine threats with what exists, what is planned and what stays open. The security page no longer says that nothing has been released: releases carry an SBOM and a build provenance attestation.</li>
 <li>Axioms: a gate with no audit log no longer builds the audit record it would throw away, and the origin of a root action is reused. The delegation fields added in 0.8.0 had made each decision about 30% slower than in 0.7.2. In side-by-side runs on one machine a decision with no audit log now takes about 40% less time than in 0.8.0; with an audit log attached it is still about 25% slower than in 0.7.2, because the record holds more. An argument whose text form raises no longer keeps subscribers from hearing the decision when there is no audit log. New <code>benchmarks/bench_versions.py</code> and claim <code>gate-cost-by-version</code>.</li>
+</ul>
+<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Adapters: a tool guarded with <code>guard_tools</code> could still run without the gate through <code>run</code>, <code>arun</code>, <code>func</code>, <code>coroutine</code> or a direct call (and through <code>batch</code> and <code>stream</code> on a tool that is not a pydantic model, or through a runnable derived from one). Only <code>invoke</code> and <code>ainvoke</code> were checked, which is what <code>ToolNode</code> uses, so a graph built on <code>ToolNode</code> was not affected. Now <code>run</code>, <code>arun</code> and direct calls are decided by the gate, and so are the function and the coroutine of a LangChain tool. Any other tool object, a pydantic model included, now comes back as a proxy instead of a copy; what the proxy cannot gate (<code>batch</code>, <code>stream</code>, <code>func</code>) and what builds another runnable around the original (<code>bind</code>, <code>with_retry</code>, <code>pipe</code> and similar) raises <code>AttributeError</code>. Every release that has <code>guard_tools</code> is affected, up to 0.8.0: if you call guarded tools yourself, use <code>invoke</code> or <code>ainvoke</code> until you upgrade.</li>
+<li>Adapters: the rules could see arguments other than the ones a guarded tool ran with. A bare value (<code>tool.invoke("/etc/shadow")</code>) was shown only as <code>input</code>; it now also appears under the tool's first declared parameter, the one that receives it. <code>run</code> with a dict shaped like a tool call was shown as its inner <code>args</code>, which <code>run</code> does not unwrap. Extra keyword arguments of <code>invoke</code> and <code>run</code> were not shown. A plain function in <code>guard_tools</code> whose first two parameters are named like <code>(name, input)</code> was read as a generic executor, so its first argument replaced the tool name and a <code>deny_tools</code> rule on the function did not apply; it is now always decided under its own name.</li>
+<li>Axioms: <code>enforce</code> hid a real argument named <code>self</code> or <code>cls</code> of a plain function from the rules; it now hides only the receiver of an unbound method. An object with an async <code>__call__</code> is awaited inside the decision, so its errors and its nested actions are recorded. <code>enforce</code> itself still reads a function whose first two parameters are named like <code>(tool, args)</code> as a generic executor: pass <code>tool="..."</code> when the function is the tool (known limit 57).</li>
 </ul>
 <h2 id="080-2026-12-20"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-20<a class="headerlink" href="#080-2026-12-20" title="Permanent link">&para;</a></h2>
 <p>Highlights:</p>
@@ -2562,7 +2598,7 @@
 <ul>
 <li>The Docker image builds again: the builder stage copies the docs the wheel bundles. CI now builds the image and runs <code>aeon version</code> in it.</li>
 </ul>
-<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<h3 id="security_1">Security<a class="headerlink" href="#security_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A stream that ends inside a tool call, or a Messages API stream that ends before <code>message_stop</code>, raises <code>ProviderError</code> and its reply is not used, so a cut connection cannot run a tool with half-sent arguments. An <code>error</code> object inside a chunk, or <code>finish_reason: "error"</code>, is raised the same way.</li>
 </ul>

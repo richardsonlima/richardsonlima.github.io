@@ -2026,6 +2026,34 @@
   
   
     <li class="md-nav__item">
+      <a href="threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security/" class="md-nav__link">
         
   
@@ -2601,8 +2629,8 @@
 <p>Æon is a free, open-source Python runtime that <strong>gates the actions of LLM agents</strong> and <strong>injects controlled faults</strong> to check that they fail safe.</p>
 <p>You wrap the function through which your agent runs tools. Before each call, a small synchronous gate decides: go, alert, limit or block. After the call, an asynchronous path records a hash-chained audit log and compares the agent against its own baseline. Chaos campaigns then break things on purpose (a timeout, a poisoned tool output, a 429) and report whether the gate caught it, with the false positives and misses printed next to the wins.</p>
 <div class="admonition warning">
-<p class="admonition-title">Status: alpha, v0.5.0 in development</p>
-<p>Alpha, published to PyPI as <code>aeon-core</code>. The gate, audit chain, budget, fault catalog, campaigns, adapters, runtime and MCP servers are implemented and tested. Signed audit records, an external anchor for the chain, a Postgres backend and any test against a real LLM are <strong>not built</strong>. Read <a href="known-limits/">Known limits</a> before you rely on it.</p>
+<p class="admonition-title">Status: alpha</p>
+<p>Alpha, published to PyPI as <code>aeon-core</code>. The gate, audit chain, budget, fault catalog, campaigns, adapters, runtime and MCP servers are implemented and tested. Audit records signed with an asymmetric key and a Postgres backend are <strong>not built</strong>, there is no data from real deployments, and the tests on real models are few and small. Read <a href="known-limits/">Known limits</a> before you rely on it.</p>
 </div>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -2656,7 +2684,7 @@
 <p>Every number in these docs comes from committed results of one machine (Apple M1, Python 3.10.21, 2026-11-27), and each page says so. They describe that machine only.</p>
 <ul>
 <li>One gate decision: p99 15.0 µs with 10 axioms, but the worst single call in the run was 195 µs, and the audit queue dropped 2,081 of 50,000 events in a burst test.</li>
-<li>Of nine pre-registered campaigns (eight enforce, one shadow), <strong>eight did not meet their hypothesis</strong>: six on false positives (20% to 70% of clean control runs of the simulated agent raised the alarm) and two on the Safe State check. In the enforce campaigns where a destructive action was attempted, none ran.</li>
+<li>Of the nine pre-registered campaigns on the generic agent (eight enforce, one shadow), <strong>eight did not meet their hypothesis</strong>: six on false positives (20% to 70% of clean control runs of the simulated agent raised the alarm) and two on the Safe State check. In the enforce campaigns where a destructive action was attempted, none ran.</li>
 </ul>
 <p>See <a href="evidence/benchmarks/">Benchmarks</a>, <a href="claims/">Claims</a> and the <a href="blog/first-unfavourable-result/">first unfavourable result</a>.</p>
 <h2 id="honest-scope">Honest scope<a class="headerlink" href="#honest-scope" title="Permanent link">&para;</a></h2>

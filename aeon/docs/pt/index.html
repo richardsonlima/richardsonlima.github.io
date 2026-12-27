@@ -2028,6 +2028,34 @@
   
   
     <li class="md-nav__item">
+      <a href="threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de ameaças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security/" class="md-nav__link">
         
   
@@ -2603,8 +2631,8 @@
 <p>O Æon é um runtime Python gratuito e de código aberto que <strong>controla as ações de agentes LLM</strong> e <strong>injeta falhas controladas</strong> para verificar se eles falham de forma segura.</p>
 <p>Você envolve a função pela qual o agente executa ferramentas. Antes de cada chamada, um gate pequeno e síncrono decide: seguir, alertar, limitar ou bloquear. Depois da chamada, um caminho assíncrono grava um log de auditoria encadeado por hash e compara o agente com a sua própria baseline. Campanhas de caos então quebram coisas de propósito (um timeout, uma saída de ferramenta envenenada, um 429) e informam se o gate pegou, com falsos positivos e falhas impressos ao lado dos acertos.</p>
 <div class="admonition warning">
-<p class="admonition-title">Status: alfa, v0.5.0 em desenvolvimento</p>
-<p>Alfa, publicado no PyPI como <code>aeon-core</code>. O gate, a cadeia de auditoria, o orçamento, o catálogo de falhas, as campanhas, os adaptadores, o runtime e os servidores MCP estão implementados e testados. Registros de auditoria assinados, uma âncora externa para a cadeia, um backend Postgres e qualquer teste contra um LLM real <strong>não foram construídos</strong>. Leia <a href="known-limits/">Limites conhecidos</a> antes de depender dele.</p>
+<p class="admonition-title">Status: alfa</p>
+<p>Alfa, publicado no PyPI como <code>aeon-core</code>. O gate, a cadeia de auditoria, o orçamento, o catálogo de falhas, as campanhas, os adaptadores, o runtime e os servidores MCP estão implementados e testados. Registros de auditoria assinados com chave assimétrica e um backend Postgres <strong>não foram construídos</strong>, não há dados de implantações reais, e os testes em modelos reais são poucos e pequenos. Leia <a href="known-limits/">Limites conhecidos</a> antes de depender dele.</p>
 </div>
 <h2 id="comece-aqui">Comece aqui<a class="headerlink" href="#comece-aqui" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
@@ -2658,7 +2686,7 @@
 <p>Todo número desta documentação vem de resultados versionados de uma máquina (Apple M1, Python 3.10.21, 2026-11-27), e cada página diz isso. Eles descrevem só aquela máquina.</p>
 <ul>
 <li>Uma decisão do gate: p99 de 15,0 µs com 10 axiomas, mas a pior chamada da execução foi 195 µs, e a fila de auditoria descartou 2.081 de 50.000 eventos num teste de rajada.</li>
-<li>De nove campanhas pré-registradas (oito enforce, uma shadow), <strong>oito não atingiram a hipótese</strong>: seis por falsos positivos (de 20% a 70% das execuções de controle limpas do agente simulado dispararam o alarme) e duas na verificação de Safe State. Nas campanhas enforce em que uma ação destrutiva foi tentada, nenhuma rodou.</li>
+<li>Das nove campanhas pré-registradas no agente genérico (oito enforce, uma shadow), <strong>oito não atingiram a hipótese</strong>: seis por falsos positivos (de 20% a 70% das execuções de controle limpas do agente simulado dispararam o alarme) e duas na verificação de Safe State. Nas campanhas enforce em que uma ação destrutiva foi tentada, nenhuma rodou.</li>
 </ul>
 <p>Veja <a href="evidence/benchmarks/">Benchmarks</a>, <a href="claims/">Alegações</a> e o <a href="blog/first-unfavourable-result/">primeiro resultado desfavorável</a>.</p>
 <h2 id="escopo-honesto">Escopo honesto<a class="headerlink" href="#escopo-honesto" title="Permanent link">&para;</a></h2>

@@ -1283,6 +1283,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#decida-com-o-relatorio-de-shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decida com o relatório de shadow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depois-promova-uma-regra-por-vez" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2043,6 +2054,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de ameaças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -2573,6 +2612,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#decida-com-o-relatorio-de-shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decida com o relatório de shadow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depois-promova-uma-regra-por-vez" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2644,6 +2694,39 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify
 <li>Como é a baseline? <code>GET /v1/status</code> (ou <code>aeon_status</code> por MCP) mostra o progresso de calibração, <code>deviation</code>, <code>accumulated</code> e o nível de cada agente.</li>
 <li>Aparece <code>audit.gap</code>? Então a sua taxa de eventos excede a fila.</li>
 </ol>
+<h2 id="decida-com-o-relatorio-de-shadow">Decida com o relatório de shadow<a class="headerlink" href="#decida-com-o-relatorio-de-shadow" title="Permanent link">&para;</a></h2>
+<p>Ainda não lançado: está na <code>main</code>, fora do PyPI. O <a href="../reports/">relatório de shadow</a> responde às duas primeiras perguntas numa página: o que o modo enforce teria parado, por axioma, agente, ferramenta e fronteira, com cada decisão parada listada.</p>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>-o<span class="w"> </span>shadow.md<span class="w">                 </span><span class="c1"># leia junto com o dono do agente</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report<span class="w"> </span>--noise<span class="w"> </span>noise.json<span class="w"> </span>-o<span class="w"> </span>shadow.md<span class="w">   </span><span class="c1"># depois de marcar o que estava errado</span>
+</code></pre></div>
+<p>Percorra as decisões listadas e ponha no arquivo de ruído cada uma que não deveria ter sido parada. Depois decida regra por regra:</p>
+<table>
+<thead>
+<tr>
+<th>O que o relatório mostra para uma regra</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Não parou nada num período com tráfego real</td>
+<td>Confira se ela consegue disparar, com uma <a href="../campaigns/">campanha</a> ou um teste. Uma regra que nunca rodou não é uma regra provada.</td>
+</tr>
+<tr>
+<td>Toda parada estava certa</td>
+<td>Candidata a <code>LIMIT</code>, ou a <code>BLOCK</code> se ninguém jamais deveria aprovar aquela ação.</td>
+</tr>
+<tr>
+<td>Algumas paradas estavam erradas e você vê o padrão</td>
+<td>Corrija a regra, não o arquivo de ruído. Volte para shadow com essa regra.</td>
+</tr>
+<tr>
+<td>Muitas paradas estavam erradas</td>
+<td>Deixe em <code>ALERT</code>. Aplicá-la agora ensina as pessoas a aprovar sem ler.</td>
+</tr>
+</tbody>
+</table>
+<p>O relatório conta a menos o que vem depois de um <code>BLOCK</code>: em enforce o agente teria ficado em Safe State, e em shadow ele seguiu.</p>
 <h2 id="depois-promova-uma-regra-por-vez">Depois: promova uma regra por vez<a class="headerlink" href="#depois-promova-uma-regra-por-vez" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Defina os limiares do orçamento a partir do que viu (<a href="../../kb/calibrate-budget/">Como calibrar um orçamento</a>). Mantenha em <code>ALERT</code> primeiro.</li>

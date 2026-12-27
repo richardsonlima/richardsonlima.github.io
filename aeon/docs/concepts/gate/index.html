@@ -2030,6 +2030,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../security/" class="md-nav__link">
         
   
@@ -2675,7 +2703,7 @@
 </table>
 <p>The kill-switch is the exception: it is enforced in both modes.</p>
 <p>If the gate itself fails (a bug, not a rule), the verdict is <code>BLOCK</code>: in <code>enforce</code> mode the action does not run, in <code>shadow</code> mode it runs and the error is recorded. The same goes for an axiom that raises. This is the fail-safe rule, and tests cover it (see <a href="../../claims/">Claims</a>, <code>fail-closed</code>).</p>
-<p><code>enforce(executor)</code> wraps a callable so that every call passes through <code>decide</code> first. A denied call raises <code>ActionBlocked</code> (<code>ActionLimited</code> for an unapproved <code>LIMIT</code>, <code>SafeStateActive</code> when the agent was already held) and the executor is not called.</p>
+<p><code>enforce(executor)</code> wraps a callable so that every call passes through <code>decide</code> first. A denied call raises <code>ActionBlocked</code> (<code>ActionLimited</code> for an unapproved <code>LIMIT</code>, <code>SafeStateActive</code> when the agent was already held) and the executor is not called. A function whose first two parameters are named like <code>(tool, args)</code> is read as a generic executor, whose first argument is the tool name; when the function is itself the tool, pass <code>tool="its_name"</code>.</p>
 <h2 id="the-observation-path">The observation path<a class="headerlink" href="#the-observation-path" title="Permanent link">&para;</a></h2>
 <p>After the executor returns or raises, <code>Gate.observe</code> records the result: latency, ok or error, tokens and cost. That feeds the <a href="../budget/">behavioural baseline and budget</a> and queues an audit event.</p>
 <p>The audit log never writes on the caller's thread. <code>emit</code> stamps the event and puts it on a bounded queue; one writer thread seals records into the <a href="../audit-chain/">hash chain</a> and appends them. If the queue is full, the event is dropped and counted, and the chain records an <code>audit.gap</code> event later. The decision path never waits.</p>
