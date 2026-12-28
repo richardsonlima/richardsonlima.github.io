@@ -12288,6 +12288,7 @@ is the least strict mode for the delegate.</p>
     <div class="doc doc-contents first">
 
         <p>Ready-made axiom factories. Each returns an :class:<code>AxiomSpec</code> to pass to a Gate.</p>
+<p>Where a rule takes several names, a single string is one name.</p>
 <p>They are deliberately simple and syntactic: they look at tool names and argument
 values, never at the meaning of free text (see docs/known-limits.md).</p>
 
@@ -13387,6 +13388,9 @@ forget what normal behaviour looks like.</p>
 
 
         <p>Append-only storage. Only the audit writer thread calls <code>append</code>.</p>
+<p>A backend whose <code>append</code> can fail after the records were stored (a connection lost
+during the commit) also has <code>holds(seq, hash) -&gt; bool</code>. The log calls it before it
+sends the same events again.</p>
 
 
 
@@ -14958,7 +14962,31 @@ stopped a decision, it is noise only if every one of them is covered by a rule.<
 
     <div class="doc doc-contents ">
 
-        <p><code>memory</code>, <code>sqlite:&lt;path&gt;</code>, a path ending in <code>.db</code>/<code>.sqlite</code>, or a JSONL path.</p>
+        <p>Open <code>memory</code>, <code>sqlite:&lt;path&gt;</code>, a <code>.db</code>/<code>.sqlite</code> path, a JSONL path or a URL.</p>
+<p>A <code>postgresql://</code> URL needs the <code>postgres</code> extra and must not contain a password.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="aeon.audit.backends.BackendError">BackendError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The URL is refused, or the extra is not installed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -15742,7 +15770,7 @@ given.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Verify the chain stored at <code>spec</code> (a JSONL path, <code>sqlite:&lt;path&gt;</code> or <code>.db</code> path).</p>
+        <p>Verify the chain stored at <code>spec</code> (anything <code>open_backend</code> takes).</p>
 <p>The keyword arguments are those of <code>verify_records</code>.</p>
 
 
@@ -18529,6 +18557,16 @@ operator action: code that can call it can approve anything.</p>
             <td>
               <div class="doc-md-description">
                 <p>A named tool has nothing waiting for approval.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>tools</code> is a single string.</p>
               </div>
             </td>
           </tr>

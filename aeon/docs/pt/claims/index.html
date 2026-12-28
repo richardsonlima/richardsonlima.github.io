@@ -2510,7 +2510,7 @@
 <li><code>measured</code>: implementada, e um resultado de benchmark versionado satisfaz a alegação</li>
 </ul>
 <p>Uma alegação cuja medição não atinge a meta continua <code>implemented</code> e traz uma nota dizendo isso. Os valores medidos vêm dos resultados versionados de uma máquina, veja <a href="../evidence/benchmarks/">Benchmarks</a>. O texto das alegações vem do código e está em inglês.</p>
-<p><code>specified</code>: 2 | <code>implemented</code>: 25 | <code>measured</code>: 12</p>
+<p><code>specified</code>: 2 | <code>implemented</code>: 26 | <code>measured</code>: 12</p>
 <table>
 <thead>
 <tr>
@@ -2640,6 +2640,13 @@
 <td><code>tests/test_audit.py::test_backend_outage_is_recorded_and_recovered</code><br><code>tests/test_gate.py::test_audit_sink_failure_does_not_break_decisions</code></td>
 <td></td>
 <td>2026-11-27</td>
+</tr>
+<tr>
+<td><strong>audit-postgres</strong><br>Unreleased: in <code>main</code>, not on PyPI yet. The audit log can be kept in Postgres, in the same format as in a file. In the tests, against a real server, a log with MACs and an anchor verified after being read back, records changed or deleted in the database were found, a second writer did not fork the chain, and a connection cut during a commit neither lost nor repeated an event (known limit 16).</td>
+<td><code>implemented</code></td>
+<td><code>tests/test_audit_postgres.py::test_chain_survives_a_reopen_and_verifies_with_macs_and_anchors</code><br><code>tests/test_audit_postgres.py::test_changes_made_in_the_database_are_found</code><br><code>tests/test_audit_postgres.py::test_a_second_writer_waits_and_takes_over_without_a_fork</code><br><code>tests/test_audit_postgres.py::test_a_connection_lost_during_the_commit_neither_loses_nor_repeats</code><br><code>tests/test_audit_postgres.py::test_the_four_reference_queries_return_records_that_verify</code><br><code>docs/concepts/audit-chain.md</code><br><code>docs/known-limits.md</code></td>
+<td></td>
+<td>2026-12-28</td>
 </tr>
 <tr>
 <td><strong>audit-tamper-evident</strong><br><code>aeon audit verify</code> detects a changed, removed, reordered or corrupted record and reports the first broken link.</td>

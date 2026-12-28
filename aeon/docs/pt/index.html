@@ -2632,7 +2632,7 @@
 <p>Você envolve a função pela qual o agente executa ferramentas. Antes de cada chamada, um gate pequeno e síncrono decide: seguir, alertar, limitar ou bloquear. Depois da chamada, um caminho assíncrono grava um log de auditoria encadeado por hash e compara o agente com a sua própria baseline. Campanhas de caos então quebram coisas de propósito (um timeout, uma saída de ferramenta envenenada, um 429) e informam se o gate pegou, com falsos positivos e falhas impressos ao lado dos acertos.</p>
 <div class="admonition warning">
 <p class="admonition-title">Status: alfa</p>
-<p>Alfa, publicado no PyPI como <code>aeon-core</code>. O gate, a cadeia de auditoria, o orçamento, o catálogo de falhas, as campanhas, os adaptadores, o runtime e os servidores MCP estão implementados e testados. Registros de auditoria assinados com chave assimétrica e um backend Postgres <strong>não foram construídos</strong>, não há dados de implantações reais, e os testes em modelos reais são poucos e pequenos. Leia <a href="known-limits/">Limites conhecidos</a> antes de depender dele.</p>
+<p>Alfa, publicado no PyPI como <code>aeon-core</code>. O gate, a cadeia de auditoria, o orçamento, o catálogo de falhas, as campanhas, os adaptadores, o runtime e os servidores MCP estão implementados e testados. Registros de auditoria assinados com chave assimétrica <strong>não foram construídos</strong>, não há dados de implantações reais, e os testes em modelos reais são poucos e pequenos. Leia <a href="known-limits/">Limites conhecidos</a> antes de depender dele.</p>
 </div>
 <h2 id="comece-aqui">Comece aqui<a class="headerlink" href="#comece-aqui" title="Permanent link">&para;</a></h2>
 <div class="grid cards">

@@ -1,3 +1,8 @@
+## 2026-12-28 (recorded runs, docs sync)
+
+- scenarios: the satellite and infusion pump scenarios have a new act, "Recorded run", that replays run 0 of the campaigns `satellite-poisoned-pointing` and `pump-poisoned-chart` (seeds 20000 and 24000) in shadow and enforce, with the audit lines of the run; the notice under the player now tells recorded acts from illustrative ones, English and Portuguese
+- docs: synced to aeon-core `a581b1a` (audit log in Postgres, marked Unreleased; security fix for rules given a single name; approval of MCP calls)
+
 ## 2026-12-27 (docs sync)
 
 - docs: synced to aeon-core `e2ae72f` (threat model page, chaos campaigns on simulated plants, security fix in the LangGraph adapter, status text brought up to 0.8.0; what is not on PyPI is marked Unreleased)

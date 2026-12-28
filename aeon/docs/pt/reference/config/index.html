@@ -2668,7 +2668,7 @@
 <span class="n">include_args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">             </span><span class="c1"># true grava os argumentos brutos das ferramentas na auditoria</span>
 
 <span class="k">[aeon.audit]</span>
-<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span><span class="w">       </span><span class="c1"># ou "sqlite:.aeon/audit.db", "memory" ou "off"</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span><span class="w">       </span><span class="c1"># ou "sqlite:.aeon/audit.db", "postgresql://user@host/db" (não lançado), "memory" ou "off"</span>
 <span class="n">fsync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                    </span><span class="c1"># true torna cada lote durável antes de a escrita continuar</span>
 <span class="c1"># key_file = "/etc/aeon/audit.key"   # sela os registros com uma chave HMAC (AEON_AUDIT_KEY_FILE)</span>
 <span class="c1"># require_key = true             # recusa iniciar sem a chave</span>

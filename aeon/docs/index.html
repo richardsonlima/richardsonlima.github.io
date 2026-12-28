@@ -2630,7 +2630,7 @@
 <p>You wrap the function through which your agent runs tools. Before each call, a small synchronous gate decides: go, alert, limit or block. After the call, an asynchronous path records a hash-chained audit log and compares the agent against its own baseline. Chaos campaigns then break things on purpose (a timeout, a poisoned tool output, a 429) and report whether the gate caught it, with the false positives and misses printed next to the wins.</p>
 <div class="admonition warning">
 <p class="admonition-title">Status: alpha</p>
-<p>Alpha, published to PyPI as <code>aeon-core</code>. The gate, audit chain, budget, fault catalog, campaigns, adapters, runtime and MCP servers are implemented and tested. Audit records signed with an asymmetric key and a Postgres backend are <strong>not built</strong>, there is no data from real deployments, and the tests on real models are few and small. Read <a href="known-limits/">Known limits</a> before you rely on it.</p>
+<p>Alpha, published to PyPI as <code>aeon-core</code>. The gate, audit chain, budget, fault catalog, campaigns, adapters, runtime and MCP servers are implemented and tested. Audit records signed with an asymmetric key are <strong>not built</strong>, there is no data from real deployments, and the tests on real models are few and small. Read <a href="known-limits/">Known limits</a> before you rely on it.</p>
 </div>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
 <div class="grid cards">

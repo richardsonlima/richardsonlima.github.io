@@ -2666,7 +2666,7 @@
 <span class="n">include_args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">             </span><span class="c1"># true records raw tool arguments in the audit log</span>
 
 <span class="k">[aeon.audit]</span>
-<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span><span class="w">       </span><span class="c1"># or "sqlite:.aeon/audit.db", "memory", or "off"</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".aeon/audit.jsonl"</span><span class="w">       </span><span class="c1"># or "sqlite:.aeon/audit.db", "postgresql://user@host/db" (unreleased), "memory", or "off"</span>
 <span class="n">fsync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">                    </span><span class="c1"># true makes each batch durable before the writer continues</span>
 <span class="c1"># key_file = "/etc/aeon/audit.key"   # seals records with an HMAC key (AEON_AUDIT_KEY_FILE)</span>
 <span class="c1"># require_key = true             # refuse to start without the key</span>

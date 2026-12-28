@@ -904,6 +904,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Backends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postgres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2717,6 +2734,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Backends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postgres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2934,10 +2968,36 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <li>If the queue is full, the event is dropped, counted, and an <code>audit.gap</code> record is written later. In the committed burst test (50,000 events with no pause) 2,081 were dropped. Paced at 1,000 events/s none were.</li>
 <li>If storage fails, records wait in memory (bounded), the writer retries with backoff, and when storage returns it first writes an <code>audit.backend_error</code> record, so the outage is part of the chain.</li>
 <li>JSONL appends are all-or-nothing: if a write or fsync fails, the partial batch is truncated away. A missing trailing newline is repaired when the file is reopened, and new files are created with mode <code>0600</code>.</li>
-<li>One writer process per log file. Two processes appending to one file will fork the chain.</li>
+<li>One writer process per log file. Two processes appending to one file will fork the chain. Postgres refuses the second one.</li>
 </ul>
 <h2 id="backends">Backends<a class="headerlink" href="#backends" title="Permanent link">&para;</a></h2>
-<p>JSONL (default, <code>.aeon/audit.jsonl</code>), SQLite (<code>sqlite:.aeon/audit.db</code> or a <code>.db</code> path) and an in-memory backend for tests. <code>aeon audit tail</code> (<code>-n 0</code> prints nothing) and <code>aeon audit export --format jsonl|csv</code> read any of them. CSV export neutralises cells that start like spreadsheet formulas. There is no Postgres backend.</p>
+<p>JSONL (default, <code>.aeon/audit.jsonl</code>), SQLite (<code>sqlite:.aeon/audit.db</code> or a <code>.db</code> path), Postgres (a <code>postgresql://</code> URL, below) and an in-memory backend for tests. <code>aeon audit tail</code> (<code>-n 0</code> prints nothing) and <code>aeon audit export --format jsonl|csv</code> read any of them. CSV export neutralises cells that start like spreadsheet formulas.</p>
+<h3 id="postgres">Postgres<a class="headerlink" href="#postgres" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Unreleased</p>
+<p>In <code>main</code>, not on PyPI yet.</p>
+</div>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"aeon-core[postgres]"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PGPASSWORD</span><span class="o">=</span>...<span class="w">            </span><span class="c1"># or a ~/.pgpass file</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">[aeon.audit]</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"postgresql://aeon@db.internal/ops"</span>
+</code></pre></div>
+<p>The same URL works in <code>AuditLog(...)</code> and in <code>--file</code> of every <code>aeon audit</code> command. It must not contain a password: the URL appears in reports and error messages, so a URL with one is refused. Records have the same format as in a file, and MACs, anchors, <code>verify</code> and <code>export</code> work the same way.</p>
+<ul>
+<li><strong>Table.</strong> Records go to <code>aeon_audit</code>, in the first schema of the connection's search path. The table is created on first use. To keep several logs in one database, give each a schema: <code>postgresql://aeon@db.internal/ops?options=-csearch_path%3Dbilling</code>.</li>
+<li><strong>One writer per table.</strong> The writer holds an advisory lock. A second process keeps its events in memory, reports the error in its audit status and takes over when the first one ends; if its memory fills up first, it drops the oldest events and counts them. Connect directly or through a pooler in session mode. A pooler in transaction mode is not supported: the lock stays on a shared connection and can stop the writer. The primary key refuses a fork in any case.</li>
+<li><strong>Lost connections.</strong> If the connection drops during a commit, the writer asks the database whether the batch was stored before it sends the events again, so they are neither lost nor repeated. A writer that reconnects ends its own lost session if that one still holds the lock. If the host of a writer disappears, the server is asked to notice within about 25 seconds, and the next writer takes over then. A write that takes more than 60 seconds, or waits more than 5 for a table lock, fails and counts as an outage; <code>statement_timeout</code> and <code>lock_timeout</code> set in the URL or for the role win. A commit that waits for a synchronous replica has no such limit.</li>
+<li><strong>Permissions.</strong> Once the table exists, the writer needs only <code>SELECT</code> and <code>INSERT</code>. Create it with another role and the process that writes the log cannot change or delete a record. The owner of the table still can, which is what the key and the anchors are for.</li>
+<li><strong>Batches.</strong> From <code>aeon.toml</code> the log writes up to 2,048 records at a time. In code, pass <code>AuditLog(url, batch=2048)</code>: with the default of 256, a burst with no pause fills the queue sooner than with a file.</li>
+</ul>
+<p>The columns <code>ts</code>, <code>type</code>, <code>agent</code>, <code>tool</code>, <code>verdict</code>, <code>run_id</code>, <code>chain_id</code> and <code>decision_id</code> repeat fields of the record (the first 200 characters), so that you can query the log. All but <code>ts</code> and <code>type</code> are indexed. <code>body</code> is the record itself.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">run_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'...'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">       </span><span class="c1">-- events of one agent run</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'billing'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">    </span><span class="c1">-- by agent</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'delete_file'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w"> </span><span class="c1">-- by action</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">verdict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'BLOCK'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">    </span><span class="c1">-- by verdict</span>
+</code></pre></div>
+<p>Decision records carry no <code>run_id</code>: follow a decision with <code>chain_id</code>, or with <code>aeon audit chain</code>. A query does not check anything. <code>aeon audit verify</code> does, and it also reports a column that no longer matches its record.</p>
 
 
 

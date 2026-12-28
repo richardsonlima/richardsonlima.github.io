@@ -906,6 +906,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Backends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postgres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2719,6 +2736,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Backends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postgres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2936,10 +2970,36 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <li>Se a fila encher, o evento é descartado, contado, e um registro <code>audit.gap</code> é escrito depois. No teste de rajada versionado (50.000 eventos sem pausa) 2.081 foram descartados. A 1.000 eventos/s nenhum foi.</li>
 <li>Se o armazenamento falhar, os registros esperam em memória (limitada), a thread tenta de novo com espera crescente e, quando o armazenamento volta, ela escreve primeiro um registro <code>audit.backend_error</code>, então a queda fica na cadeia.</li>
 <li>Acréscimos JSONL são tudo ou nada: se uma escrita ou fsync falhar, o lote parcial é truncado. Uma quebra de linha final ausente é reparada quando o arquivo é reaberto, e arquivos novos são criados com modo <code>0600</code>.</li>
-<li>Um processo de escrita por arquivo de log. Dois processos acrescentando ao mesmo arquivo bifurcam a cadeia.</li>
+<li>Um processo de escrita por arquivo de log. Dois processos acrescentando ao mesmo arquivo bifurcam a cadeia. O Postgres recusa o segundo.</li>
 </ul>
 <h2 id="backends">Backends<a class="headerlink" href="#backends" title="Permanent link">&para;</a></h2>
-<p>JSONL (padrão, <code>.aeon/audit.jsonl</code>), SQLite (<code>sqlite:.aeon/audit.db</code> ou um caminho <code>.db</code>) e um backend em memória para testes. <code>aeon audit tail</code> (<code>-n 0</code> não imprime nada) e <code>aeon audit export --format jsonl|csv</code> leem qualquer um. A exportação CSV neutraliza células que começam como fórmulas de planilha. Não há backend Postgres.</p>
+<p>JSONL (padrão, <code>.aeon/audit.jsonl</code>), SQLite (<code>sqlite:.aeon/audit.db</code> ou um caminho <code>.db</code>), Postgres (uma URL <code>postgresql://</code>, abaixo) e um backend em memória para testes. <code>aeon audit tail</code> (<code>-n 0</code> não imprime nada) e <code>aeon audit export --format jsonl|csv</code> leem qualquer um. A exportação CSV neutraliza células que começam como fórmulas de planilha.</p>
+<h3 id="postgres">Postgres<a class="headerlink" href="#postgres" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Ainda não lançado</p>
+<p>Está na <code>main</code>, não no PyPI.</p>
+</div>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"aeon-core[postgres]"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PGPASSWORD</span><span class="o">=</span>...<span class="w">            </span><span class="c1"># ou um arquivo ~/.pgpass</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">[aeon.audit]</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"postgresql://aeon@db.internal/ops"</span>
+</code></pre></div>
+<p>A mesma URL vale em <code>AuditLog(...)</code> e no <code>--file</code> de todo comando <code>aeon audit</code>. Ela não pode conter senha: a URL aparece em relatórios e mensagens de erro, então uma URL com senha é recusada. Os registros têm o mesmo formato do arquivo, e MACs, âncoras, <code>verify</code> e <code>export</code> funcionam do mesmo jeito.</p>
+<ul>
+<li><strong>Tabela.</strong> Os registros vão para <code>aeon_audit</code>, no primeiro schema do search path da conexão. A tabela é criada no primeiro uso. Para manter vários logs num banco, dê um schema a cada um: <code>postgresql://aeon@db.internal/ops?options=-csearch_path%3Dbilling</code>.</li>
+<li><strong>Um escritor por tabela.</strong> O escritor segura um advisory lock. Um segundo processo guarda seus eventos em memória, mostra o erro no status da auditoria e assume quando o primeiro termina; se a memória dele encher antes, ele descarta os eventos mais antigos e os conta. Conecte direto ou por um pooler em modo de sessão. Um pooler em modo de transação não é suportado: o lock fica numa conexão compartilhada e pode parar o escritor. A chave primária recusa uma bifurcação em qualquer caso.</li>
+<li><strong>Conexão perdida.</strong> Se a conexão cair durante um commit, o escritor pergunta ao banco se o lote foi gravado antes de enviar os eventos de novo, então eles não se perdem nem se repetem. Um escritor que reconecta encerra a própria sessão perdida, se ela ainda segurar o lock. Se a máquina de um escritor sumir, o servidor é instruído a perceber em cerca de 25 segundos, e aí o próximo escritor assume. Uma escrita que leva mais de 60 segundos, ou espera mais de 5 por um lock de tabela, falha e conta como queda; <code>statement_timeout</code> e <code>lock_timeout</code> definidos na URL ou para o papel prevalecem. Um commit que espera uma réplica síncrona não tem esse limite.</li>
+<li><strong>Permissões.</strong> Com a tabela criada, o escritor só precisa de <code>SELECT</code> e <code>INSERT</code>. Crie a tabela com outro papel e o processo que escreve o log não consegue alterar nem apagar um registro. O dono da tabela ainda consegue, e é para isso que servem a chave e as âncoras.</li>
+<li><strong>Lotes.</strong> Pelo <code>aeon.toml</code> o log grava até 2.048 registros por vez. Em código, passe <code>AuditLog(url, batch=2048)</code>: com o padrão de 256, uma rajada sem pausa enche a fila antes do que encheria com um arquivo.</li>
+</ul>
+<p>As colunas <code>ts</code>, <code>type</code>, <code>agent</code>, <code>tool</code>, <code>verdict</code>, <code>run_id</code>, <code>chain_id</code> e <code>decision_id</code> repetem campos do registro (os primeiros 200 caracteres), para que você possa consultar o log. Todas têm índice, menos <code>ts</code> e <code>type</code>. <code>body</code> é o próprio registro.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">run_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'...'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">       </span><span class="c1">-- eventos de uma execução</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'billing'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">    </span><span class="c1">-- por agente</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'delete_file'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w"> </span><span class="c1">-- por ação</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">aeon_audit</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">verdict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'BLOCK'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span><span class="w">    </span><span class="c1">-- por veredicto</span>
+</code></pre></div>
+<p>Registros de decisão não têm <code>run_id</code>: siga uma decisão pelo <code>chain_id</code> ou com <code>aeon audit chain</code>. Uma consulta não confere nada. <code>aeon audit verify</code> confere, e também acusa uma coluna que não corresponde mais ao seu registro.</p>
 
 
 
