@@ -2785,6 +2785,7 @@
 </code></pre></div>
 <p><code>mac</code> is an HMAC-SHA256, under the audit key, of a fixed label, <code>kid</code> and <code>hash</code>. Because <code>hash</code> covers <code>prev</code>, the MAC of one record also covers every record before it. A log without a key or an anchor writes the same records as before, with no <code>v</code>. A log that already has version 2 records stays version 2 when it is reopened without its key.</p>
 <p>By default only a digest of the arguments (<code>args_sha256</code>) and the argument names are recorded. Set <code>include_args = true</code> to record raw arguments, and think about what that puts on disk.</p>
+<p>A field that JSON cannot hold (a value with no text form, a very long integer) or that nests deeper than 200 levels is stored as <code>{"unserialisable": true, "repr": "..."}</code>, with at most 2000 characters of its text, and the record's <code>data</code> gets <code>"unserialisable": true</code>. The other fields stay as they are, so the tool and the verdict are always there. (Unreleased: in <code>main</code>, not on PyPI yet. In 0.8.0 a decision with such arguments can leave no record.)</p>
 <h2 id="delegation-chain">Delegation chain<a class="headerlink" href="#delegation-chain" title="Permanent link">&para;</a></h2>
 <p>Every <code>decision</code> record also says where the action came from. The fields are written by the gate, not by the agent:</p>
 <table>
@@ -2930,6 +2931,14 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <tr>
 <td>a record edited</td>
 <td>yes, hash mismatch</td>
+</tr>
+<tr>
+<td>a repeated key or an unknown field added to a record</td>
+<td>yes in <code>main</code>; not in 0.8.0</td>
+</tr>
+<tr>
+<td>a well-formed <code>kid</code> and <code>mac</code> added or replaced</td>
+<td>with the key; without it, <code>verify</code> warns that MACs were not checked</td>
 </tr>
 <tr>
 <td>a record removed from the middle</td>

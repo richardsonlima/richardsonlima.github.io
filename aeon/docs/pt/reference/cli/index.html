@@ -1760,6 +1760,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#aeon-agent-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon agent create
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon-agent-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3279,6 +3290,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#aeon-agent-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon agent create
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aeon-agent-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4076,9 +4098,39 @@
 </tbody>
 </table>
 <h2 id="aeon-agent"><code>aeon agent</code><a class="headerlink" href="#aeon-agent" title="Permanent link">&para;</a></h2>
-<p>run a real LLM agent with its tools behind the gate</p>
+<p>create and run LLM agents with their tools behind the gate</p>
 <div class="highlight"><pre><span></span><code>usage: aeon agent [-h] &lt;subcommand&gt; ...
 </code></pre></div>
+<h3 id="aeon-agent-create"><code>aeon agent create</code><a class="headerlink" href="#aeon-agent-create" title="Permanent link">&para;</a></h3>
+<p>write a small agent project, with offline tests</p>
+<div class="highlight"><pre><span></span><code>usage: aeon agent create [-h] [--json] [--force] path
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+<td>print JSON</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td></td>
+<td>project directory (created if missing)</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td></td>
+<td>overwrite the project's files</td>
+</tr>
+</tbody>
+</table>
 <h3 id="aeon-agent-run"><code>aeon agent run</code><a class="headerlink" href="#aeon-agent-run" title="Permanent link">&para;</a></h3>
 <p>run one prompt through the agent loop</p>
 <div class="highlight"><pre><span></span><code>usage: aeon agent run [-h] [--json] --tools TOOLS [--model MODEL]

@@ -2787,6 +2787,7 @@
 </code></pre></div>
 <p><code>mac</code> é um HMAC-SHA256, com a chave de auditoria, de um rótulo fixo, do <code>kid</code> e do <code>hash</code>. Como o <code>hash</code> cobre o <code>prev</code>, o MAC de um registro também cobre todos os anteriores. Um log sem chave e sem âncora grava os mesmos registros de antes, sem <code>v</code>. Um log que já tem registros da versão 2 continua na versão 2 quando é reaberto sem a chave.</p>
 <p>Por padrão só um digest dos argumentos (<code>args_sha256</code>) e os nomes dos argumentos são gravados. Use <code>include_args = true</code> para gravar os argumentos brutos, pensando no que isso coloca em disco.</p>
+<p>Um campo que não cabe em JSON (um valor sem forma de texto, um inteiro muito longo) ou com mais de 200 níveis de aninhamento é gravado como <code>{"unserialisable": true, "repr": "..."}</code>, com no máximo 2000 caracteres do texto dele, e o <code>data</code> do registro ganha <code>"unserialisable": true</code>. Os outros campos ficam como estão, então a ferramenta e o veredito estão sempre lá. (Ainda não lançado: está na <code>main</code>, não no PyPI. Na 0.8.0, uma decisão com argumentos assim pode não deixar registro.)</p>
 <h2 id="cadeia-de-delegacao">Cadeia de delegação<a class="headerlink" href="#cadeia-de-delegacao" title="Permanent link">&para;</a></h2>
 <p>Todo registro <code>decision</code> também diz de onde a ação veio. Os campos são escritos pelo gate, não pelo agente:</p>
 <table>
@@ -2932,6 +2933,14 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 <tr>
 <td>um registro editado</td>
 <td>sim, hash não confere</td>
+</tr>
+<tr>
+<td>uma chave repetida ou um campo desconhecido acrescentado a um registro</td>
+<td>sim na <code>main</code>; não na 0.8.0</td>
+</tr>
+<tr>
+<td>um <code>kid</code> e um <code>mac</code> bem formados acrescentados ou trocados</td>
+<td>com a chave; sem ela, o <code>verify</code> avisa que os MACs não foram conferidos</td>
 </tr>
 <tr>
 <td>um registro removido do meio</td>

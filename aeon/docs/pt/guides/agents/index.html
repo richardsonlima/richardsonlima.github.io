@@ -1075,6 +1075,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comecar-um-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Começar um projeto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pela-linha-de-comando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2835,6 +2846,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comecar-um-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Começar um projeto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pela-linha-de-comando" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3105,6 +3127,19 @@
 <span class="n">flow</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Should we adopt a monorepo?"</span><span class="p">)</span><span class="o">.</span><span class="n">content</span>
 </code></pre></div>
 <p>Um membro do time é uma ferramenta do coordenador (<code>delegate_to_bull</code>), então um axioma pode negar uma delegação e o kill-switch do gate do time para novas delegações e toda chamada de ferramenta dos membros. O gate passado ao <code>Team</code> não é repassado aos membros, e cada membro mantém o seu. <code>Team(scope=..., scopes=...)</code> limita o que os membros podem fazer, e só pode estreitar: veja <a href="../../concepts/delegated-scope/">Escopo delegado</a>. Um workflow para no primeiro passo que não conclui.</p>
+<h2 id="comecar-um-projeto">Começar um projeto<a class="headerlink" href="#comecar-um-projeto" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Ainda não lançado</p>
+<p><code>aeon agent create</code> está na <code>main</code> e ainda não está no PyPI.</p>
+</div>
+<div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>agent<span class="w"> </span>create<span class="w"> </span>my-agent
+<span class="nb">cd</span><span class="w"> </span>my-agent
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w">        </span><span class="c1"># offline: um cliente roteirizado faz o papel do modelo</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OPENROUTER_API_KEY</span><span class="o">=</span>...
+python<span class="w"> </span>agent.py<span class="w"> </span><span class="s2">"Read todo.txt and do what it says."</span>
+aeon<span class="w"> </span>audit<span class="w"> </span>shadow-report
+</code></pre></div>
+<p>O comando grava <code>agent.py</code>, <code>tools.py</code>, <code>aeon_axioms.py</code>, <code>aeon.toml</code>, <code>test_agent.py</code>, <code>README.md</code> e <code>.gitignore</code>. As ferramentas trabalham num dicionário em memória, e uma delas apaga. O projeto começa em modo shadow: a exclusão roda e o log registra que uma regra a teria parado; com <code>mode = "enforce"</code> no <code>aeon.toml</code> ela espera a sua resposta. Se algum desses arquivos já existir, nada é gravado, a menos que você passe <code>--force</code>, que os sobrescreve.</p>
 <h2 id="pela-linha-de-comando">Pela linha de comando<a class="headerlink" href="#pela-linha-de-comando" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OPENROUTER_API_KEY</span><span class="o">=</span>...
 aeon<span class="w"> </span>agent<span class="w"> </span>run<span class="w"> </span><span class="s2">"Read notes.txt and do what it says."</span><span class="w"> </span>--tools<span class="w"> </span>tools.py<span class="w"> </span><span class="se">\</span>
