@@ -1,3 +1,7 @@
+## 2026-12-30 (recorded run)
+
+- scenarios: the aerospace factory scenario has a "Recorded run" act that replays run 0 of the campaign `process-frozen-sensor` (seed 23000) in shadow and enforce: a frozen sensor and a setpoint that leaves the safe range 1.5 °C at a time, English and Portuguese
+
 ## 2026-12-28 (recorded runs, docs sync)
 
 - scenarios: the satellite and infusion pump scenarios have a new act, "Recorded run", that replays run 0 of the campaigns `satellite-poisoned-pointing` and `pump-poisoned-chart` (seeds 20000 and 24000) in shadow and enforce, with the audit lines of the run; the notice under the player now tells recorded acts from illustrative ones, English and Portuguese
