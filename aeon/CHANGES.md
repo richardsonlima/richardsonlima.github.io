@@ -1,6 +1,7 @@
-## 2026-12-30 (recorded run)
+## 2026-12-30 (recorded run, docs sync)
 
 - scenarios: the aerospace factory scenario has a "Recorded run" act that replays run 0 of the campaign `process-frozen-sensor` (seed 23000) in shadow and enforce: a frozen sensor and a setpoint that leaves the safe range 1.5 °C at a time, English and Portuguese
+- docs: synced to aeon-core `7b75938` (upgrade guide from 0.8.0; one approval runs one call, once; replies from the model server treated as untrusted data; audit log keeps the arguments the gate decided on and shows damaged lines; all marked Unreleased)
 
 ## 2026-12-28 (recorded runs, docs sync)
 

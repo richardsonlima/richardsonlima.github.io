@@ -484,6 +484,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade from 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2978,6 +3006,17 @@
     <span class="n">run</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">continue_run</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="n">approve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># or approve={"delete_file": False}</span>
 </code></pre></div>
 <p><code>approval="deny"</code> refuses without pausing; <code>approval=lambda call: ...</code> decides inline. The yes applies to that one call only.</p>
+<p>When a run pauses on more than one call, answer each one by its id, after looking at its arguments:</p>
+<div class="highlight"><pre><span></span><code><span class="n">answers</span> <span class="o">=</span> <span class="p">{</span><span class="n">call</span><span class="o">.</span><span class="n">call_id</span><span class="p">:</span> <span class="n">ask</span><span class="p">(</span><span class="n">call</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">call</span><span class="o">.</span><span class="n">args</span><span class="p">)</span> <span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">pending</span><span class="p">}</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">continue_run</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="n">approve</span><span class="o">=</span><span class="n">answers</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>A tool name works as a key too, but a yes that names more than one pending call raises <code>ValueError</code> and nothing runs. <code>approve=True</code> says yes to all of them. A call the mapping does not name is refused.</li>
+<li>A pause is resumed once. A second <code>continue_run</code>, at the same time or after a resumed stream was dropped, raises <code>ValueError</code>: the approved tool may have run already.</li>
+<li><code>continue_run</code> answers the calls that are pending when you call it. If the run went on and paused again, <code>True</code> or a tool name says yes to the new call, so a server that can receive the same answer twice should answer by <code>call_id</code>: an old id refuses the new call.</li>
+<li>The pause is for the call the model made. If a tool takes a gated action inside and that action is held, the tool has already started, so the run does not pause: the model gets an error. Put <code>require_approval</code> on the outer tool.</li>
+</ul>
+<p>(In <code>main</code>, not on PyPI yet. In 0.8.0 one yes can cover two calls to the same tool, and a run can be resumed twice.)</p>
 <h2 id="guardrails-and-hooks">Guardrails and hooks<a class="headerlink" href="#guardrails-and-hooks" title="Permanent link">&para;</a></h2>
 <p>A guardrail is a function <code>(text) -&gt; reason | None</code> that checks the text going in or coming out. <code>None</code> lets it through; a reason stops the run.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aeon.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">deny_pattern</span><span class="p">,</span> <span class="n">max_length</span>
@@ -2997,7 +3036,7 @@
 </code></pre></div>
 <ul>
 <li><strong>Input guardrails</strong> check every user message of the turn (string content and text blocks) before the first model call. A rejection stops the run with <code>stop_reason="input_rejected"</code>, and no model is called. The rejected messages are removed from <code>run.messages</code>, and the rest of the conversation is kept, so a rejected message is not replayed as history, and <code>run.input</code> and the session keep a placeholder in its place.</li>
-<li><strong>Output guardrails</strong> check the final answer before it is parsed or accepted. A rejection stops the run with <code>stop_reason="output_rejected"</code>, with no retry. <code>run.content</code> and <code>run.text</code> are <code>None</code>, the answer is replaced in <code>run.messages</code>, and the session stores no output.</li>
+<li><strong>Output guardrails</strong> check the final answer before it is parsed or accepted. A rejection stops the run with <code>stop_reason="output_rejected"</code>, with no retry. <code>run.content</code> and <code>run.text</code> are <code>None</code>, the answer is replaced in <code>run.messages</code> together with the other fields of that message, such as the reasoning, and the session stores no output. An answer sent as a list of parts is read as the text of its parts, joined. With <code>output_schema</code> the guardrails see the answer as sent and, when it has JSON escapes it does not need, a second time without them, so <code>\u0073k-</code> is seen as <code>sk-</code>. Quotes, backslashes, line breaks and other control characters stay escaped in both.</li>
 <li>A guardrail that raises rejects the text: a check that could not run does not pass. Any return value other than <code>None</code> rejects, including <code>""</code> and <code>False</code>.</li>
 <li>Each rejection emits a <code>GuardrailTripped</code> event and writes a <code>guardrail</code> record to the gate's audit log, with the guardrail's name, the reason, and the length and a SHA-256 prefix of the text. The text itself is not recorded.</li>
 <li>Text the model writes next to a tool call is not checked, and tool results are not either. Guardrails are not a defence against prompt injection: a tool result can still steer the model, and what keeps it from acting on that is the gate, which checks every tool call.</li>
@@ -3109,7 +3148,7 @@
 <li>Hooks and the <code>approval</code> function may be <code>async def</code>; sync ones run in a worker thread. Guardrails are sync.</li>
 <li>An async client needs <code>arun</code>: <code>run</code> raises <code>RuntimeError</code> for one.</li>
 <li>If you stop reading <code>arun(stream=True)</code> early, close it with <code>contextlib.aclosing</code> so the run ends at once.</li>
-<li>Concurrent runs on one agent, or on one gate, keep apart: a human's approval applies to that one call only, and <code>update_user_memory</code> saves under the user of its own run.</li>
+<li>Concurrent runs on one agent, or on one gate, keep apart: a human's approval applies to that one call only, and <code>update_user_memory</code> saves under the user of its own run, in the <code>db</code> of the agent that runs it, also when agents share a <code>ToolBox</code>.</li>
 <li>A cancelled run is not stored, and its post-run hooks are not called.</li>
 <li><code>Team.arun</code> and <code>Workflow.arun</code> work the same way. A workflow awaits async function steps. A team keeps one <code>member_runs</code> list, so run a given team object one run at a time.</li>
 </ul>

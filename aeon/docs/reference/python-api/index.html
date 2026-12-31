@@ -484,6 +484,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade from 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -10542,7 +10570,8 @@ action with its origin).</p>
 
         <p>Write a record of <code>kind</code> to the audit log, in the same hash chain.</p>
 <p>For events around the gate's own decisions, such as an agent's model fallback.
-A failing sink is counted in <code>gate_errors</code>, never raised.</p>
+A failing sink is counted in <code>gate_errors</code>, never raised. The log reads <code>data</code>
+later, on its own thread: do not change the values in it after the call.</p>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
@@ -12437,7 +12466,10 @@ zero-argument callable returning seconds (monotonic by default), for tests.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Object when a string argument matches <code>pattern</code> (a Python regex).</p>
+        <p>Object when a string in the arguments matches <code>pattern</code> (a Python regex).</p>
+<p>Strings, paths and bytes are searched at any depth of lists and mappings, keys
+included. <code>args</code> limits the search to those arguments, with all they hold. Each
+string is searched on its own: <code>rm -rf</code> does not match <code>["rm", "-rf"]</code>.</p>
 
 
     </div>
@@ -12486,7 +12518,7 @@ zero-argument callable returning seconds (monotonic by default), for tests.</p>
 
         <p>Object to any action whose arguments name one of <code>paths</code>.</p>
 <p>Arguments are scanned as text: strings, paths and bytes, also inside lists and
-mappings (keys included) down to four levels. One matches when it contains the
+mappings (keys included) at any depth. One matches when it contains the
 file's name in any letter case (names of at least 6 characters, so
 <code>cat .aeon/audit.key</code> in a shell command matches), or when it is a path with a
 separator that resolves to the same file, through links and in any case. An action
@@ -13169,6 +13201,8 @@ above slack, summed over steps"). Envelope fields left as <code>None</code> are 
     <div class="doc doc-contents ">
 
         <p>Account tokens or cost not tied to one tool call (for example an LLM call).</p>
+<p>A negative number or NaN is ignored, with a warning: usage only adds up. Use
+:meth:<code>reset_accumulated</code> to start the totals again.</p>
 
 
     </div>
@@ -14509,6 +14543,7 @@ negative <code>anchor_every</code>.</p>
     <div class="doc doc-contents ">
 
         <p>Queue an event. Never blocks; a full queue drops the event and counts it.</p>
+<p>The writer thread reads <code>data</code> later: do not change the values in it after the call.</p>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
@@ -21831,7 +21866,33 @@ blocked. Async tools are awaited. Every tool call goes through the gate as in
     <div class="doc doc-contents ">
 
         <p>Resume a paused run with the human's answer for each pending tool call.</p>
-<p><code>approve</code> is one answer for all pending calls, or <code>{tool_name: bool}</code>.</p>
+<p><code>approve</code> is one answer for all pending calls, or a mapping from the <code>call_id</code>
+or the name of a tool to an answer. A call the mapping does not name is refused.
+A run is resumed once: if the resumed run is interrupted, it cannot be tried again.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The run is not paused, or a key says yes to more than one pending
+call. Nothing runs then, and the run stays paused.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>

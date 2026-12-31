@@ -484,6 +484,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade from 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2518,6 +2546,7 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Docs: new <a href="https://www.richardsonlima.com.br/aeon/docs/get-started/upgrade/">Upgrade from 0.8.0</a> page with the changes in behaviour to check before moving to the next release, and how to find the rules they affect.</li>
 <li>Docs: new <a href="https://www.richardsonlima.com.br/aeon/docs/threat-model/">Threat model</a> page with the scope of the gate, how to deploy it so that the agent has no way around it, and nine threats with what exists, what is planned and what stays open. The security page no longer says that nothing has been released: releases carry an SBOM and a build provenance attestation.</li>
 <li>Axioms: a gate with no audit log no longer builds the audit record it would throw away, and the origin of a root action is reused. The delegation fields added in 0.8.0 had made each decision about 30% slower than in 0.7.2. In side-by-side runs on one machine a decision with no audit log now takes about 40% less time than in 0.8.0; with an audit log attached it is still about 25% slower than in 0.7.2, because the record holds more. An argument whose text form raises no longer keeps subscribers from hearing the decision when there is no audit log. New <code>benchmarks/bench_versions.py</code> and claim <code>gate-cost-by-version</code>.</li>
 </ul>
@@ -2527,12 +2556,29 @@
 <li>Audit: with <code>Gate(include_args=True)</code>, a dictionary with integer keys in the arguments made <code>aeon audit verify</code> report a change that never happened. The hash now covers the record exactly as it is stored. A log that already has such a record still fails.</li>
 <li>Audit: <code>aeon audit verify</code>, <code>tail</code>, <code>chain</code> and <code>shadow-report</code> stopped with an unexpected error on a damaged line with a very long number or very deep nesting. They now treat it as a damaged line, and <code>verify</code> reports where the chain breaks.</li>
 <li>Audit: <code>aeon audit verify</code> accepted a line with a repeated key or with an extra top-level field, with or without the audit key. The hash covers the last value of a repeated key, so an added <code>"tool":"ls"</code> before the real one was not noticed, although a person or another reader could see it. Both now break the chain at that record, and so do a malformed <code>kid</code> or <code>mac</code>, and in SQLite a <code>seq</code> or <code>hash</code> column that does not match its record.</li>
+<li>Audit: with <code>Gate(include_args=True)</code>, the arguments were read when the record was written, after the tool may have run. A tool that changes a list or a dictionary it was given changed what the log said was decided, and <code>aeon audit verify</code> still passed; only <code>args_sha256</code> kept the original. The arguments are now copied when the decision is made. This has a cost on the decision path, in proportion to their size, only with <code>include_args=True</code>. An audit sink of your own now gets them as the log stores them (a tuple as a list, other objects as their text), so redact by argument name, not by type. The runtime's <code>/v1/decisions</code> and its stream had the same problem.</li>
+<li>Audit: <code>aeon audit verify</code> accepted a decimal number rewritten with other digits that a reader rounds to the same value, such as <code>15000000000000000.9</code> for <code>1.5e+16</code>. Such a record now breaks the chain.</li>
+<li>Audit: a damaged line was left out of <code>aeon audit tail</code>, <code>chain</code> and <code>export</code>, and of the runtime's <code>/v1/audit</code> and its export, with no notice. When it was the last line, the exported file verified. The commands now print a warning, <code>tail</code> and both exports have an <code>audit.damaged</code> entry in its place (an export with one does not verify), and <code>/v1/audit</code> returns the number of such lines in <code>damaged</code>, which the control plane shows.</li>
 <li>CLI: <code>aeon audit tail</code>, <code>chain</code> and <code>shadow-report</code> printed names and reasons from the log as they were. A tool name with a line break could show a line that is not in the log, and one with terminal control codes could clear or rewrite the screen. Control, format and text-direction characters are now shown as <code>&lt;U+XXXX&gt;</code>. The same holds for tool calls, results and approval prompts in <code>aeon agent run</code>, <code>Agent.print_response</code> and <code>Agent.cli_app</code>, and for tool names in <code>aeon mcp</code>. In a model's answer only control codes are shown that way. <code>--json</code> output does not change.</li>
 <li>Agents: tool arguments nested past the interpreter's recursion limit ended the run with a <code>RecursionError</code>. The call was never run; the model now receives an error it can correct, as for any invalid JSON. The adapters, structured output, provider replies and the MCP lock file treat such JSON as invalid, too.</li>
 <li>Axioms: a rule given a single name as a string applied to its letters instead. <code>deny_tools("delete_file")</code> let <code>delete_file</code> run; the same happened with <code>require_approval</code>, <code>rate_limit(tools=)</code>, <code>deny_arg_pattern(args=, tools=)</code> and <code>axiom(tools=)</code>, while <code>allow_tools("read")</code> refused every tool with a longer name, and <code>protect_paths("/etc/app/audit.key")</code> left that file unprotected. A single string is now one name. Rules written with a list, tuple or set are not affected. This has been so since 0.5.0 (0.8.0 for <code>protect_paths</code>): search your axiom files for these calls with a bare string. After the upgrade such a rule starts to apply.</li>
 <li>Adapters: a tool guarded with <code>guard_tools</code> could still run without the gate through <code>run</code>, <code>arun</code>, <code>func</code>, <code>coroutine</code> or a direct call (and through <code>batch</code> and <code>stream</code> on a tool that is not a pydantic model, or through a runnable derived from one). Only <code>invoke</code> and <code>ainvoke</code> were checked, which is what <code>ToolNode</code> uses, so a graph built on <code>ToolNode</code> was not affected. Now <code>run</code>, <code>arun</code> and direct calls are decided by the gate, and so are the function and the coroutine of a LangChain tool. Any other tool object, a pydantic model included, now comes back as a proxy instead of a copy; what the proxy cannot gate (<code>batch</code>, <code>stream</code>, <code>func</code>) and what builds another runnable around the original (<code>bind</code>, <code>with_retry</code>, <code>pipe</code> and similar) raises <code>AttributeError</code>. Every release that has <code>guard_tools</code> is affected, up to 0.8.0: if you call guarded tools yourself, use <code>invoke</code> or <code>ainvoke</code> until you upgrade.</li>
 <li>Adapters: the rules could see arguments other than the ones a guarded tool ran with. A bare value (<code>tool.invoke("/etc/shadow")</code>) was shown only as <code>input</code>; it now also appears under the tool's first declared parameter, the one that receives it. <code>run</code> with a dict shaped like a tool call was shown as its inner <code>args</code>, which <code>run</code> does not unwrap. Extra keyword arguments of <code>invoke</code> and <code>run</code> were not shown. A plain function in <code>guard_tools</code> whose first two parameters are named like <code>(name, input)</code> was read as a generic executor, so its first argument replaced the tool name and a <code>deny_tools</code> rule on the function did not apply; it is now always decided under its own name.</li>
 <li>Axioms: <code>enforce</code> hid a real argument named <code>self</code> or <code>cls</code> of a plain function from the rules; it now hides only the receiver of an unbound method. An object with an async <code>__call__</code> is awaited inside the decision, so its errors and its nested actions are recorded. <code>enforce</code> itself still reads a function whose first two parameters are named like <code>(tool, args)</code> as a generic executor: pass <code>tool="..."</code> when the function is the tool (known limit 57).</li>
+<li>Agents: approving a tool call could run more than was approved. All of this is so since approvals exist (0.5.1).</li>
+<li>Answers were matched by tool name. With two pending calls to the same tool, <code>Agent.cli_app</code> kept only the last answer: a no for <code>/prod/database</code> and then a yes for <code>/tmp/scratch</code> deleted both. <code>continue_run(run, {"delete_file": True})</code> said yes to every pending call of that tool. The terminal now asks and answers per call, a mapping also takes the <code>call_id</code> of a call as a key, and a yes that names more than one pending call raises <code>ValueError</code> before anything runs. <code>approve=True</code> still says yes to all of them.</li>
+<li>A paused run could be resumed twice, by two requests at once or by a retry after a resumed stream was dropped, and each time the approved tool ran. The second resume of a pause now raises <code>ValueError</code>. <code>approve=True</code> and a tool name still answer whatever is pending when <code>continue_run</code> is called; answer by <code>call_id</code> when the same request can arrive twice.</li>
+<li>When a tool took a gated action inside that needed approval, the run paused as if the tool had not started, and a yes ran the whole tool again. The model now receives an error, and the run does not pause.</li>
+<li>Axioms: <code>deny_arg_pattern</code> only looked at arguments that were strings themselves, so a model could pass <code>["rm -rf /"]</code> where a string was expected. It now searches strings, paths and bytes at any depth, keys included. <code>protect_paths</code> stopped after four levels of nesting and now does not. With <code>enforce</code> on a function that takes <code>**kwargs</code>, rules did not see those arguments under their names; they are now there too, next to the mapping. After the upgrade such a rule can stop calls that it let through.</li>
+<li>Agents: <code>Agent(model, toolbox, gate=g)</code> ignored <code>gate</code> and decided with the gate of the <code>ToolBox</code>, or with the default one, in shadow mode. It now raises <code>ValueError</code>; pass the gate to the <code>ToolBox</code>.</li>
+<li>Runtime: <code>PUT /v1/policies/{name}</code> answered with the new level, but a rule that picks its level per call (<code>provenance_guard</code>, <code>schema_check</code>, the rules of <code>GatedMcp</code>) kept its own. The level set now applies to all it reports, also when it is lower. Setting the level the rule was declared with gives it its own levels back.</li>
+<li>Agents: a reply from the model server could switch off a check. The first five are in 0.8.0 too, and matter most with a server you do not run.</li>
+<li>A negative token count lowered the total that <code>Budget(max_tokens=)</code> is compared with, so one reply could turn the budget off for the rest of the process. A negative cost or NaN did the same to <code>max_cost</code>, and a total sent as <code>12.0</code> was not counted. Only finite counts that are not negative are added now, and <code>Monitor</code> ignores a negative or NaN <code>tokens</code> or <code>cost</code> with a warning.</li>
+<li>An answer sent as a list of parts reached the output guardrails as a list: <code>max_length</code> counted parts, a check like <code>"sk-" in text</code> never matched, and <code>deny_pattern</code> rejected everything. The answer is now the text of the parts, for the guardrails, <code>run.content</code> and storage. A rejected answer also no longer stays in the reasoning or refusal field of <code>run.messages</code>.</li>
+<li>With <code>output_schema</code>, an answer could hide text from the output guardrails with JSON escapes: <code>\u0073k-</code> was checked as written and parsed to <code>sk-</code>. The guardrails now also see it without the escapes.</li>
+<li>Agents with <code>enable_agentic_memory</code> that share a <code>ToolBox</code> saved every memory in the <code>db</code> of the agent created last. Each now uses its own, and an agent without the option saves nothing. Memories already saved in the wrong database stay there: check them if you share a <code>ToolBox</code>.</li>
+<li>With Chat Completions, a tool name sent as a list or an object ended the run with a <code>TypeError</code>, after earlier calls of the same reply had run and before the run was stored. The model now receives an error for that call.</li>
+<li>The range keywords of <code>schema_check</code> (<code>minimum</code>, <code>maximum</code> and the exclusive ones) let <code>NaN</code> through, and <code>minimum</code> let <code>Infinity</code> through. A number that is not finite now fails them. <code>schema_check</code> is not in 0.8.0.</li>
 </ul>
 <h2 id="080-2026-12-20"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-20<a class="headerlink" href="#080-2026-12-20" title="Permanent link">&para;</a></h2>
 <p>Highlights:</p>

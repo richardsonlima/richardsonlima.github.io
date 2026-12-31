@@ -484,6 +484,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade from 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2784,7 +2812,7 @@
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"v"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"kid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f9c0a7d1e2b4c58"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mac"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;hmac-sha256&gt;"</span><span class="p">}</span>
 </code></pre></div>
 <p><code>mac</code> is an HMAC-SHA256, under the audit key, of a fixed label, <code>kid</code> and <code>hash</code>. Because <code>hash</code> covers <code>prev</code>, the MAC of one record also covers every record before it. A log without a key or an anchor writes the same records as before, with no <code>v</code>. A log that already has version 2 records stays version 2 when it is reopened without its key.</p>
-<p>By default only a digest of the arguments (<code>args_sha256</code>) and the argument names are recorded. Set <code>include_args = true</code> to record raw arguments, and think about what that puts on disk.</p>
+<p>By default only a digest of the arguments (<code>args_sha256</code>) and the argument names are recorded. Set <code>include_args = true</code> to record raw arguments, and think about what that puts on disk. They are copied when the decision is made, so a tool that changes its arguments does not change the record. (In <code>main</code>; in 0.8.0 the log can show the changed values, and only <code>args_sha256</code> tells.)</p>
 <p>A field that JSON cannot hold (a value with no text form, a very long integer) or that nests deeper than 200 levels is stored as <code>{"unserialisable": true, "repr": "..."}</code>, with at most 2000 characters of its text, and the record's <code>data</code> gets <code>"unserialisable": true</code>. The other fields stay as they are, so the tool and the verdict are always there. (Unreleased: in <code>main</code>, not on PyPI yet. In 0.8.0 a decision with such arguments can leave no record.)</p>
 <h2 id="delegation-chain">Delegation chain<a class="headerlink" href="#delegation-chain" title="Permanent link">&para;</a></h2>
 <p>Every <code>decision</code> record also says where the action came from. The fields are written by the gate, not by the agent:</p>
@@ -2882,6 +2910,7 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> </span>--expect-head<span class="w"> </span>&lt;hash&gt;<span class="w">  </span><span class="c1"># also detects removal from the end</span>
 </code></pre></div>
 <p>Keyed logs and anchors add flags; see <a href="#verifying-with-a-key">Verifying with a key</a>.</p>
+<p><code>aeon audit tail</code>, <code>chain</code> and <code>export</code> do not verify the chain. When a line of the log cannot be read, they print a warning, and <code>tail</code> and <code>export</code> have an entry of type <code>audit.damaged</code> with the line number and the error in its place, so an export of a damaged log does not verify either. The runtime does the same in its export and counts such lines in the <code>damaged</code> field of <code>/v1/audit</code>. (In <code>main</code>; 0.8.0 leaves the line out without notice.)</p>
 <p>Verification recomputes every hash and checks <code>seq</code> and <code>prev</code>. It stops at the first broken link and reports the line and the sequence number. On the committed run it verified about 159,000 records per second (47,921 records) (one machine, see <a href="../../evidence/benchmarks/">Benchmarks</a>).</p>
 <h2 id="sealing-records-with-a-key">Sealing records with a key<a class="headerlink" href="#sealing-records-with-a-key" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -2934,6 +2963,10 @@ aeon<span class="w"> </span>audit<span class="w"> </span>verify<span class="w"> 
 </tr>
 <tr>
 <td>a repeated key or an unknown field added to a record</td>
+<td>yes in <code>main</code>; not in 0.8.0</td>
+</tr>
+<tr>
+<td>a decimal number rewritten with other digits for the same value</td>
 <td>yes in <code>main</code>; not in 0.8.0</td>
 </tr>
 <tr>

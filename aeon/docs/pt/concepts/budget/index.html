@@ -486,6 +486,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atualizar da 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2818,6 +2846,7 @@
 </tbody>
 </table>
 <p>Um estouro leva o nível a <code>on_breach</code> (padrão <code>LIMIT</code>) se for maior que o nível de desvio. Campos deixados em <code>None</code> não são verificados. Os motivos ficam no achado, por exemplo <code>p99 latency 12.0 ms &gt; 10 ms</code>.</p>
+<p>Custo e tokens só somam: um número negativo ou NaN é ignorado, com um aviso no log. As contagens de tokens de uma resposta do modelo são as que o servidor informa (ver o <a href="../../known-limits/">limite conhecido 59</a>).</p>
 <h2 id="5-caminho-de-decisao-e-caminho-de-observacao">5. Caminho de decisão e caminho de observação<a class="headerlink" href="#5-caminho-de-decisao-e-caminho-de-observacao" title="Permanent link">&para;</a></h2>
 <p><code>Monitor.record</code> (observação) faz tudo isso e guarda o nível resultante. <code>Monitor.finding</code> (decisão) só lê esse nível guardado, então uma decisão nunca calcula um z-score.</p>
 <h2 id="6-semantica-do-reset">6. Semântica do reset<a class="headerlink" href="#6-semantica-do-reset" title="Permanent link">&para;</a></h2>

@@ -484,6 +484,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../get-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade from 0.8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2605,7 +2633,7 @@
 <li><strong>A member resumed outside the team loses its parent link.</strong> <code>member.continue_run(...)</code> called by you, not through the coordinator, runs outside the delegation: its decisions are roots with no parent, and no <code>delegation.start</code> or <code>delegation.end</code> is written for the resumed part. This adds to known limit 31, which covers the scope.</li>
 <li><strong><code>principal</code> is recorded only when the caller sets it, and the digest is unsalted.</strong> Nothing fills it in: set <code>Origin(principal=...)</code> on the first action. By default the log keeps <code>sha256:&lt;digest&gt;</code> of it, so a guessable principal such as an email address can be confirmed by hashing candidates. Use an opaque id, or accept that the digest does not hide a value that is easy to guess. <code>Gate(include_principal=True)</code> writes it in clear.</li>
 <li><strong>The chain ids are written by the process that decides.</strong> <code>parent_decision_id</code>, <code>chain_id</code> and <code>chain</code> come from the context of the process running the gate. In library mode code in that process can set an <code>Origin</code> of its own or write false ids, like any other field of the record, and the audit key does not change that (see known limit 9). <code>aeon audit chain</code> follows what the log says; it does not check that a delegation really happened.</li>
-<li><strong><code>protect_key</code> is syntactic.</strong> <code>[aeon.audit] protect_key = true</code> blocks an action whose string arguments resolve to the key file or contain its name, approved or not. A tool that builds the path itself, a command that spells the name another way (a glob, an environment variable, an encoded string), a bare name of a link to the file, a key file name shorter than 6 characters used without a path, a string nested more than four levels deep and code that runs in the gate's process and reads the file are not caught. It lowers the chance that a tool call reads the key; it does not keep a determined agent away from it.</li>
+<li><strong><code>protect_key</code> is syntactic.</strong> <code>[aeon.audit] protect_key = true</code> blocks an action whose string arguments resolve to the key file or contain its name, approved or not. A tool that builds the path itself, a command that spells the name another way (a glob, an environment variable, an encoded string), a bare name of a link to the file, a key file name shorter than 6 characters used without a path, in 0.8.0 a string nested more than four levels deep, and code that runs in the gate's process and reads the file are not caught. It lowers the chance that a tool call reads the key; it does not keep a determined agent away from it.</li>
 <li><strong>A gate with no axioms allows every action.</strong> <code>Gate([], mode="enforce")</code> returns GO for any tool, including a destructive one: there is no default deny. The gate fails closed on its own errors (an exception inside <code>decide</code>, or an axiom that raises, is a BLOCK that enters Safe State), not on a missing policy. Check that your policy is loaded before switching to enforce.</li>
 <li><strong>A failing audit log does not change decisions.</strong> If writing a record raises, the gate counts it in <code>gate_errors</code>, drops that record and decides as usual. The audit log observes; it is not a precondition for acting. Watch <code>gate_errors</code> and <code>AuditLog.stats</code> if a lost record matters to you.</li>
 <li><strong>A wrapper in the library can be bypassed by code that calls the server directly.</strong> <code>GatedMcp</code> gates the functions it hands out. Code in the same process that holds the session, or that opens its own connection to the server, calls the tools without the gate deciding. <code>aeon mcp proxy</code> puts the gate in front of the server process instead (known limits 50 to 53).</li>
@@ -2626,6 +2654,8 @@
 <li><strong>Value taint compares text, so it misses what was rewritten and marks what merely coincides.</strong> <code>on_value</code> and <code>Ledger.match</code> do not find a value the model paraphrased, translated, encoded (base64), reversed or put together from parts (<code>name (at) host (dot) com</code>), nor a short one: a word under 8 letters, a number under 4 digits, a mixed value under 7 characters. They do mark a value that came from elsewhere when the content holds the same one: an address a trusted local tool returned that the ticket also mentions, a URL on a host the content mentions, or a user's address from an earlier turn of the session. Long text arguments (a summary) are usually marked. A <code>Ledger</code> shared by several runs keeps the trusted text of all of them, so what one user typed is not marked for another. A prompt a model wrote is told apart only in a team, in a workflow and inside a gated tool on the same context: code that passes one agent's answer to another (<code>b.run(a.run(x).content)</code>), or a tool that starts an agent in a thread without a copy of the context, makes that text count as the user's. Lowering <code>on_sensitive</code> to rely on <code>on_value</code> alone lets a rewritten value through with an <code>ALERT</code>. Rates on two models are in <a href="../evidence/benchmarks/#value-taint-on-real-models">Benchmarks</a>.</li>
 <li><strong>The sector campaigns test enforcement, not the rules of a real site.</strong> The plants, the harm limits, the rules and the injected values were all written for these campaigns, and in six of the eight the rules cover the harm by design, so no harm in enforce is the expected result. Except in <code>failover-frozen-lag</code> (51 of 100 clean runs held, 29 in the window the campaign counts), the false-positive rate there is close to zero by design too: the scripted agent rarely proposes anything near a limit, and the behavioural budget is off in all of them. The agent is a script that obeys one fixed payload with probability 0.7; nobody adapts the attack, stays inside the limits or forges an approval. A rule is only as good as the state it reads: in <code>grid-shared-feed</code> the interlock reads the same frozen status as the agent and harm goes through. No simulator models a real system, and nothing here follows or claims a sector standard.</li>
 <li><strong><code>enforce</code> guesses from parameter names, and a generator runs after its decision.</strong> A function whose first two parameters are named like <code>(tool, args)</code> (<code>tool</code>, <code>tool_name</code> or <code>name</code>, then <code>args</code>, <code>arguments</code>, <code>input</code>, <code>tool_input</code>, <code>params</code> or <code>parameters</code>) is read as a generic executor: its first argument is the tool name the rules see, and any further parameter is not shown to them. If the function is itself the tool, pass <code>tool="its_name"</code>; <code>guard_tools</code> does not guess. A bare value given to a tool object that declares no parameters appears only as <code>input</code>, because its real name is not known. <code>guard_tools</code> covers the usual ways to run a tool, not methods a class adds: a custom <code>execute()</code>, a call to the private <code>_run</code>, or a LangChain subclass that overrides <code>__call__</code>, <code>batch</code> or <code>stream</code> runs without a decision. A generator or async generator is decided when it is called, but its body runs as the caller iterates, so an error, a nested action or a kill-switch raised in between is not tied to that decision.</li>
+<li><strong>An approval inside a tool is told from the call itself by tool name and arguments.</strong> If a tool takes a gated action with its own name and the same arguments, on another gate with a stricter rule, and that action needs approval, the run pauses as if the tool had not started, and a yes runs it from the beginning. Give the inner action its own name with <code>enforce(..., tool="...")</code>.</li>
+<li><strong><code>max_tokens</code> counts what the model server reports.</strong> A server that reports no usage, or less than it used, uses less of the budget, or none of it. Only a streamed reply without usage is estimated. If you do not trust the server, bound the run with <code>max_steps</code> and the calls with <code>rate_limit</code>.</li>
 </ol>
 <p>Measurements are from one machine (Apple M1, Python 3.10.21, 2026-11-27) and describe that machine only. See <a href="../evidence/benchmarks/">Benchmarks</a>.</p>
 
