@@ -564,6 +564,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#two-rules-with-one-name-both-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two rules with one name both apply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#approvals-and-gates-in-the-agent-sdk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -634,6 +645,17 @@
     <span class="md-ellipsis">
       
         Budgets and campaigns are checked before they run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aeontoml-refuses-more-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon.toml refuses more mistakes
       
     </span>
   </a>
@@ -2660,6 +2682,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#two-rules-with-one-name-both-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two rules with one name both apply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#approvals-and-gates-in-the-agent-sdk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2737,6 +2770,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aeontoml-refuses-more-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aeon.toml refuses more mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#after-the-upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2778,6 +2822,10 @@
 <div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s2">"(deny_tools|allow_tools|require_approval|protect_paths)\( *['\"]|tools=['\"]|args=['\"]"</span><span class="w"> </span>--include<span class="o">=</span><span class="s1">'*.py'</span><span class="w"> </span>.
 </code></pre></div>
 <p>Each match is a rule that did not do what it says (<code>allow_tools</code> refused more than it should; the others let actions through) and that applies after the upgrade. Rules written with a list, a tuple or a set do not change.</p>
+<h2 id="two-rules-with-one-name-both-apply">Two rules with one name both apply<a class="headerlink" href="#two-rules-with-one-name-both-apply" title="Permanent link">&para;</a></h2>
+<p>With 0.8.0 the later of two rules with the same name replaced the earlier one, and built-in rules are named after their kind: of two <code>deny_tools(...)</code>, or two <code>deny_arg_pattern(...)</code>, only the last one worked. Both now apply, so calls that the first one should have stopped are stopped. <code>aeon axioms list</code> shows the rules of a project; a name that ends in <code>_2</code> is one of these. Give each rule a <code>name=</code> to keep the names in your log stable. In a log or a noise file from before the upgrade, <code>deny_tools</code> meant the last of the two; now it is the first.</p>
+<p>If your code calls <code>gate.axioms.add(...)</code> to change a built-in rule that has no <code>name=</code>, use <code>gate.axioms.replace(...)</code>: with <code>add</code> the old one now stays. With a name you chose, <code>add</code> still replaces the rule, and now logs a warning.</p>
+<p>After <code>importlib.reload</code> of a module whose <code>@axiom</code> function you edited, the old rule can stay next to the new one. Restart the process to drop it. Axiom files listed in <code>aeon.toml</code> are not affected.</p>
 <h2 id="approvals-and-gates-in-the-agent-sdk">Approvals and gates in the agent SDK<a class="headerlink" href="#approvals-and-gates-in-the-agent-sdk" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>continue_run(run, {"tool": True})</code> raises <code>ValueError</code> when more than one pending call uses that tool. Answer each one by its <code>call_id</code>, or all with <code>approve=True</code>.</li>
@@ -2813,6 +2861,13 @@
 <li>A campaign or a fault with a value of the wrong type raises <code>ValueError</code>. <code>safe_state = "no"</code> used to count as true: write <code>false</code>.</li>
 <li>Over HTTP and in <code>aeon_run_campaign</code>, a campaign whose injected delays could add up to more than 600 seconds is refused. <code>aeon chaos run</code> has no such limit.</li>
 <li><code>POST /v1/actions/result</code> refuses an infinite latency or cost, and more than 10^12 tokens.</li>
+</ul>
+<h2 id="aeontoml-refuses-more-mistakes"><code>aeon.toml</code> refuses more mistakes<a class="headerlink" href="#aeontoml-refuses-more-mistakes" title="Permanent link">&para;</a></h2>
+<p>These had no effect, or the wrong one, with no notice. They are now a <code>ConfigError</code> that names the file, so run <code>aeon doctor</code> once before you restart a service:</p>
+<ul>
+<li>An unknown key in <code>[aeon.audit]</code> or <code>[aeon.chaos]</code>, such as <code>protectkey = true</code>.</li>
+<li>A setting of <code>[aeon]</code> next to that table instead of inside it: <code>mode = "enforce"</code> above <code>[aeon]</code> left the gate in shadow mode.</li>
+<li>Text where <code>true</code> or <code>false</code> is expected. <code>include_args = "false"</code> used to count as true.</li>
 </ul>
 <h2 id="after-the-upgrade">After the upgrade<a class="headerlink" href="#after-the-upgrade" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>version

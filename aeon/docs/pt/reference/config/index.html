@@ -2682,7 +2682,7 @@
 
 
 <h1 id="configuracao">Configuração<a class="headerlink" href="#configuracao" title="Permanent link">&para;</a></h1>
-<p>O Æon lê <code>aeon.toml</code> (ou <code>.aeon.toml</code>), ou uma tabela <code>[tool.aeon]</code> no <code>pyproject.toml</code>, e depois aplica as variáveis de ambiente <code>AEON_*</code>, que prevalecem. Chaves desconhecidas são rejeitadas com o nome do arquivo, então um erro de digitação falha alto.</p>
+<p>O Æon lê <code>aeon.toml</code> (ou <code>.aeon.toml</code>), ou uma tabela <code>[tool.aeon]</code> no <code>pyproject.toml</code>, e depois aplica as variáveis de ambiente <code>AEON_*</code>, que prevalecem. Chaves desconhecidas são rejeitadas com o nome do arquivo, então um erro de digitação falha alto. Também são rejeitados um ajuste de <code>[aeon]</code> escrito fora dela e um valor verdadeiro/falso dado como texto (<code>"false"</code>).</p>
 <h2 id="onde-o-arquivo-e-encontrado">Onde o arquivo é encontrado<a class="headerlink" href="#onde-o-arquivo-e-encontrado" title="Permanent link">&para;</a></h2>
 <ol>
 <li><code>AEON_CONFIG</code>, se definida (um caminho).</li>

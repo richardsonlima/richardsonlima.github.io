@@ -1462,6 +1462,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="AxiomRegistry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.AxiomRegistry.add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.AxiomRegistry.replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1475,6 +1503,17 @@
   
     <nav class="md-nav" aria-label="AxiomSpec">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.AxiomSpec.origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        origin
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#aeon.axioms.AxiomSpec.check" class="md-nav__link">
@@ -6440,6 +6479,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="AxiomRegistry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.AxiomRegistry.add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.AxiomRegistry.replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -6453,6 +6520,17 @@
   
     <nav class="md-nav" aria-label="AxiomSpec">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aeon.axioms.AxiomSpec.origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        origin
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#aeon.axioms.AxiomSpec.check" class="md-nav__link">
@@ -10349,7 +10427,7 @@
 
 
 
-        <p>An ordered, thread-safe collection of axioms.</p>
+        <p>An ordered, thread-safe collection of axioms, each with its own name.</p>
 
 
 
@@ -10371,6 +10449,48 @@
 
 
 
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.axioms.AxiomRegistry.add" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add</span>
+
+
+<a href="#aeon.axioms.AxiomRegistry.add" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">add</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">AxiomSpec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Add a rule. One with a name you chose takes the place of the rule with that name.</p>
+<p>A built-in rule made without <code>name=</code> is called after its kind, so two of them are
+two rules: both apply, and the later one gets a number (<code>deny_tools_2</code>).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="aeon.axioms.AxiomRegistry.replace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">replace</span>
+
+
+<a href="#aeon.axioms.AxiomRegistry.replace" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">replace</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">AxiomSpec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Put <code>spec</code> in the place of the rule with its name, or add it when there is none.</p>
+
+
+    </div>
+
+</div>
 
 
 
@@ -10418,6 +10538,33 @@
 
 
 
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="aeon.axioms.AxiomSpec.origin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">origin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#aeon.axioms.AxiomSpec.origin" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">origin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span>
+    <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Where the rule was loaded from. Loading it again from there replaces it.</p>
+
+    </div>
+
+</div>
 
 
 

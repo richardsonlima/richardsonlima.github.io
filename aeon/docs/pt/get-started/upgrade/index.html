@@ -566,6 +566,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#duas-regras-com-o-mesmo-nome-valem-as-duas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duas regras com o mesmo nome valem as duas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aprovacoes-e-gates-no-sdk-de-agentes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -636,6 +647,17 @@
     <span class="md-ellipsis">
       
         Orçamentos e campanhas são conferidos antes de rodar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-aeontoml-recusa-mais-erros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O aeon.toml recusa mais erros
       
     </span>
   </a>
@@ -2662,6 +2684,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#duas-regras-com-o-mesmo-nome-valem-as-duas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duas regras com o mesmo nome valem as duas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aprovacoes-e-gates-no-sdk-de-agentes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2739,6 +2772,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#o-aeontoml-recusa-mais-erros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O aeon.toml recusa mais erros
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depois-de-atualizar" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2780,6 +2824,10 @@
 <div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s2">"(deny_tools|allow_tools|require_approval|protect_paths)\( *['\"]|tools=['\"]|args=['\"]"</span><span class="w"> </span>--include<span class="o">=</span><span class="s1">'*.py'</span><span class="w"> </span>.
 </code></pre></div>
 <p>Cada resultado é uma regra que não fazia o que diz (<code>allow_tools</code> recusava mais do que devia; as outras deixavam ações passar) e que passa a valer depois da atualização. Regras escritas com lista, tupla ou conjunto não mudam.</p>
+<h2 id="duas-regras-com-o-mesmo-nome-valem-as-duas">Duas regras com o mesmo nome valem as duas<a class="headerlink" href="#duas-regras-com-o-mesmo-nome-valem-as-duas" title="Permanent link">&para;</a></h2>
+<p>Na 0.8.0, a última de duas regras com o mesmo nome substituía a anterior, e as regras embutidas têm o nome do tipo: de duas <code>deny_tools(...)</code>, ou duas <code>deny_arg_pattern(...)</code>, só a última funcionava. Agora as duas valem, então chamadas que a primeira deveria ter parado são paradas. <code>aeon axioms list</code> mostra as regras de um projeto; um nome que termina em <code>_2</code> é uma delas. Dê um <code>name=</code> a cada regra para manter estáveis os nomes no seu log. Num log ou arquivo de ruído de antes da atualização, <code>deny_tools</code> era a última das duas; agora é a primeira.</p>
+<p>Se o seu código chama <code>gate.axioms.add(...)</code> para trocar uma regra embutida sem <code>name=</code>, use <code>gate.axioms.replace(...)</code>: com <code>add</code>, a antiga agora continua lá. Com um nome escolhido por você, <code>add</code> continua trocando a regra, e agora registra um aviso.</p>
+<p>Depois de um <code>importlib.reload</code> de um módulo cuja função com <code>@axiom</code> você editou, a regra antiga pode continuar ao lado da nova. Reinicie o processo para tirá-la. Os arquivos de axiomas listados no <code>aeon.toml</code> não são afetados.</p>
 <h2 id="aprovacoes-e-gates-no-sdk-de-agentes">Aprovações e gates no SDK de agentes<a class="headerlink" href="#aprovacoes-e-gates-no-sdk-de-agentes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>continue_run(run, {"tool": True})</code> gera <code>ValueError</code> quando mais de uma chamada pendente usa essa ferramenta. Responda cada uma pelo <code>call_id</code>, ou todas com <code>approve=True</code>.</li>
@@ -2815,6 +2863,13 @@
 <li>Uma campanha ou falha com um valor do tipo errado levanta <code>ValueError</code>. <code>safe_state = "no"</code> contava como verdadeiro: escreva <code>false</code>.</li>
 <li>Por HTTP e em <code>aeon_run_campaign</code>, uma campanha cujos atrasos injetados possam somar mais de 600 segundos é recusada. <code>aeon chaos run</code> não tem esse limite.</li>
 <li><code>POST /v1/actions/result</code> recusa latência ou custo infinitos e mais de 10^12 tokens.</li>
+</ul>
+<h2 id="o-aeontoml-recusa-mais-erros">O <code>aeon.toml</code> recusa mais erros<a class="headerlink" href="#o-aeontoml-recusa-mais-erros" title="Permanent link">&para;</a></h2>
+<p>Estes não tinham efeito, ou tinham o efeito errado, sem aviso. Agora são um <code>ConfigError</code> que diz o nome do arquivo, então rode <code>aeon doctor</code> uma vez antes de reiniciar um serviço:</p>
+<ul>
+<li>Uma chave desconhecida em <code>[aeon.audit]</code> ou <code>[aeon.chaos]</code>, como <code>protectkey = true</code>.</li>
+<li>Um ajuste de <code>[aeon]</code> ao lado dessa tabela, e não dentro dela: <code>mode = "enforce"</code> acima de <code>[aeon]</code> deixava o gate em modo shadow.</li>
+<li>Texto onde se espera <code>true</code> ou <code>false</code>. <code>include_args = "false"</code> contava como verdadeiro.</li>
 </ul>
 <h2 id="depois-de-atualizar">Depois de atualizar<a class="headerlink" href="#depois-de-atualizar" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>version

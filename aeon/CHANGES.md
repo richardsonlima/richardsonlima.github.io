@@ -1,5 +1,6 @@
 ## 2027-01-01 (docs sync)
 
+- docs: synced to aeon-core `1aaa6a0` (two rules with the same name both apply; mistakes in `aeon.toml` and in axiom files are reported; a warning for two tools with the same name; history and memory are found by id alone; all marked Unreleased)
 - docs: synced to aeon-core `a4e028e` (the LangGraph adapter shows rules a value sent under a schema alias; the runtime refuses malformed campaigns, results and budgets; known limit 60 on defaults and rewritten values; all marked Unreleased)
 
 ## 2026-12-30 (recorded run, docs sync)

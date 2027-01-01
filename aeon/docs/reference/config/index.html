@@ -2680,7 +2680,7 @@
 
 
 <h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
-<p>Æon reads <code>aeon.toml</code> (or <code>.aeon.toml</code>), or a <code>[tool.aeon]</code> table in <code>pyproject.toml</code>, then applies <code>AEON_*</code> environment variables, which win. Unknown keys are rejected with the file name, so a typo fails loudly.</p>
+<p>Æon reads <code>aeon.toml</code> (or <code>.aeon.toml</code>), or a <code>[tool.aeon]</code> table in <code>pyproject.toml</code>, then applies <code>AEON_*</code> environment variables, which win. Unknown keys are rejected with the file name, so a typo fails loudly. So are a setting of <code>[aeon]</code> written outside it, and a true/false setting given as text (<code>"false"</code>).</p>
 <h2 id="where-the-file-is-found">Where the file is found<a class="headerlink" href="#where-the-file-is-found" title="Permanent link">&para;</a></h2>
 <ol>
 <li><code>AEON_CONFIG</code>, if set (a path).</li>
