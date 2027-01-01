@@ -630,6 +630,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#budgets-and-campaigns-are-checked-before-they-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Budgets and campaigns are checked before they run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#after-the-upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2715,6 +2726,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#budgets-and-campaigns-are-checked-before-they-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Budgets and campaigns are checked before they run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#after-the-upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2767,6 +2789,7 @@
 </ul>
 <h2 id="rules-on-arguments-see-more">Rules on arguments see more<a class="headerlink" href="#rules-on-arguments-see-more" title="Permanent link">&para;</a></h2>
 <p><code>deny_arg_pattern</code> and <code>protect_paths</code> search strings at any depth of lists and mappings, and rules see the <code>**kwargs</code> of a function wrapped with <code>enforce</code> by name. Calls that such a rule should have stopped are now stopped. Run it in shadow first and read <code>aeon audit shadow-report</code>.</p>
+<p>With <code>guard_tools</code>, a value sent under an alias of the tool's schema is also shown under the parameter's own name, so a rule on that name now applies to it.</p>
 <h2 id="tools-from-guard_tools-go-through-the-gate-on-every-path">Tools from <code>guard_tools</code> go through the gate on every path<a class="headerlink" href="#tools-from-guard_tools-go-through-the-gate-on-every-path" title="Permanent link">&para;</a></h2>
 <p>With 0.8.0 only <code>invoke</code> and <code>ainvoke</code> were checked. <code>run</code>, <code>arun</code> and direct calls are now decided by the gate, too. A tool object that is not a LangChain tool comes back as a proxy, and what the proxy cannot gate (<code>batch</code>, <code>stream</code>, <code>func</code>, <code>bind</code>, <code>with_retry</code>, <code>pipe</code>) raises <code>AttributeError</code>. Use <code>invoke</code> or <code>ainvoke</code>, or build the graph on <code>ToolNode</code>, which already worked. See <a href="../../guides/langgraph/">Wrap a LangGraph agent</a>.</p>
 <h2 id="aeon-audit-verify-refuses-more-edits"><code>aeon audit verify</code> refuses more edits<a class="headerlink" href="#aeon-audit-verify-refuses-more-edits" title="Permanent link">&para;</a></h2>
@@ -2783,6 +2806,13 @@
 <ul>
 <li>A plain function with a parameter named <code>self</code> or <code>cls</code> now shows it to the rules. Only the receiver of a method is hidden.</li>
 <li>An object with an async <code>__call__</code> is awaited inside the decision, so its errors and its nested actions are recorded.</li>
+</ul>
+<h2 id="budgets-and-campaigns-are-checked-before-they-run">Budgets and campaigns are checked before they run<a class="headerlink" href="#budgets-and-campaigns-are-checked-before-they-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>Budget</code> raises <code>ValueError</code> for NaN, for a value that is not a number, and for a <code>window</code> or <code>repeat_lookback</code> that is not an integer. Infinity still turns a threshold off.</li>
+<li>A campaign or a fault with a value of the wrong type raises <code>ValueError</code>. <code>safe_state = "no"</code> used to count as true: write <code>false</code>.</li>
+<li>Over HTTP and in <code>aeon_run_campaign</code>, a campaign whose injected delays could add up to more than 600 seconds is refused. <code>aeon chaos run</code> has no such limit.</li>
+<li><code>POST /v1/actions/result</code> refuses an infinite latency or cost, and more than 10^12 tokens.</li>
 </ul>
 <h2 id="after-the-upgrade">After the upgrade<a class="headerlink" href="#after-the-upgrade" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>version

@@ -2777,7 +2777,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <p>O contêiner roda como usuário sem privilégios, escuta em <code>0.0.0.0</code> por dentro (por isso a imagem define <code>AEON_RUNTIME_ALLOW_REMOTE=1</code>), e o <code>compose.yaml</code> publica a porta só em <code>127.0.0.1</code>, com sistema de arquivos raiz somente leitura, todas as capabilities removidas e <code>no-new-privileges</code>. Os dados ficam no volume <code>/data</code>. Não faça commit do <code>aeon.env</code>.</p>
 <p>Não executei o build do contêiner no ambiente em que escrevi esta página (sem Docker lá), então trate o compose como revisado, não exercitado.</p>
 <h2 id="limites">Limites<a class="headerlink" href="#limites" title="Permanent link">&para;</a></h2>
-<p>A página de decisões, o stream e os contadores só enxergam decisões feitas por este processo do runtime; decisões feitas em outro lugar aparecem só no log de auditoria. Um gate por processo, um escritor de auditoria por arquivo de log ou tabela Postgres. Uma campanha iniciada por HTTP roda em uma thread de trabalho, uma por vez. Veja <a href="../../known-limits/">Limites conhecidos</a>.</p>
+<p>A página de decisões, o stream e os contadores só enxergam decisões feitas por este processo do runtime; decisões feitas em outro lugar aparecem só no log de auditoria. Um gate por processo, um escritor de auditoria por arquivo de log ou tabela Postgres. Uma campanha iniciada por HTTP roda em uma thread de trabalho, uma por vez, e não pode ser interrompida depois de começar: uma cujos atrasos injetados possam somar mais de 600 segundos é recusada com 422. Veja <a href="../../known-limits/">Limites conhecidos</a>.</p>
 
 
 

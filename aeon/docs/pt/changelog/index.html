@@ -2566,6 +2566,7 @@
 <li>Axioms: a rule given a single name as a string applied to its letters instead. <code>deny_tools("delete_file")</code> let <code>delete_file</code> run; the same happened with <code>require_approval</code>, <code>rate_limit(tools=)</code>, <code>deny_arg_pattern(args=, tools=)</code> and <code>axiom(tools=)</code>, while <code>allow_tools("read")</code> refused every tool with a longer name, and <code>protect_paths("/etc/app/audit.key")</code> left that file unprotected. A single string is now one name. Rules written with a list, tuple or set are not affected. This has been so since 0.5.0 (0.8.0 for <code>protect_paths</code>): search your axiom files for these calls with a bare string. After the upgrade such a rule starts to apply.</li>
 <li>Adapters: a tool guarded with <code>guard_tools</code> could still run without the gate through <code>run</code>, <code>arun</code>, <code>func</code>, <code>coroutine</code> or a direct call (and through <code>batch</code> and <code>stream</code> on a tool that is not a pydantic model, or through a runnable derived from one). Only <code>invoke</code> and <code>ainvoke</code> were checked, which is what <code>ToolNode</code> uses, so a graph built on <code>ToolNode</code> was not affected. Now <code>run</code>, <code>arun</code> and direct calls are decided by the gate, and so are the function and the coroutine of a LangChain tool. Any other tool object, a pydantic model included, now comes back as a proxy instead of a copy; what the proxy cannot gate (<code>batch</code>, <code>stream</code>, <code>func</code>) and what builds another runnable around the original (<code>bind</code>, <code>with_retry</code>, <code>pipe</code> and similar) raises <code>AttributeError</code>. Every release that has <code>guard_tools</code> is affected, up to 0.8.0: if you call guarded tools yourself, use <code>invoke</code> or <code>ainvoke</code> until you upgrade.</li>
 <li>Adapters: the rules could see arguments other than the ones a guarded tool ran with. A bare value (<code>tool.invoke("/etc/shadow")</code>) was shown only as <code>input</code>; it now also appears under the tool's first declared parameter, the one that receives it. <code>run</code> with a dict shaped like a tool call was shown as its inner <code>args</code>, which <code>run</code> does not unwrap. Extra keyword arguments of <code>invoke</code> and <code>run</code> were not shown. A plain function in <code>guard_tools</code> whose first two parameters are named like <code>(name, input)</code> was read as a generic executor, so its first argument replaced the tool name and a <code>deny_tools</code> rule on the function did not apply; it is now always decided under its own name.</li>
+<li>Adapters: with <code>guard_tools</code>, when the schema of a tool gave a parameter an alias, a value sent under the alias was shown to the rules only under the alias. A rule on <code>path</code> missed a value sent as <code>p</code>, and the tool ran with it. The value is now also shown under the parameter's own name; <code>schema_check</code> still checks the arguments as they were sent. <code>args_sha256</code> changes for the calls of such tools.</li>
 <li>Axioms: <code>enforce</code> hid a real argument named <code>self</code> or <code>cls</code> of a plain function from the rules; it now hides only the receiver of an unbound method. An object with an async <code>__call__</code> is awaited inside the decision, so its errors and its nested actions are recorded. <code>enforce</code> itself still reads a function whose first two parameters are named like <code>(tool, args)</code> as a generic executor: pass <code>tool="..."</code> when the function is the tool (known limit 57).</li>
 <li>Agents: approving a tool call could run more than was approved. All of this is so since approvals exist (0.5.1).</li>
 <li>Answers were matched by tool name. With two pending calls to the same tool, <code>Agent.cli_app</code> kept only the last answer: a no for <code>/prod/database</code> and then a yes for <code>/tmp/scratch</code> deleted both. <code>continue_run(run, {"delete_file": True})</code> said yes to every pending call of that tool. The terminal now asks and answers per call, a mapping also takes the <code>call_id</code> of a call as a key, and a yes that names more than one pending call raises <code>ValueError</code> before anything runs. <code>approve=True</code> still says yes to all of them.</li>
@@ -2581,6 +2582,14 @@
 <li>Agents with <code>enable_agentic_memory</code> that share a <code>ToolBox</code> saved every memory in the <code>db</code> of the agent created last. Each now uses its own, and an agent without the option saves nothing. Memories already saved in the wrong database stay there: check them if you share a <code>ToolBox</code>.</li>
 <li>With Chat Completions, a tool name sent as a list or an object ended the run with a <code>TypeError</code>, after earlier calls of the same reply had run and before the run was stored. The model now receives an error for that call.</li>
 <li>The range keywords of <code>schema_check</code> (<code>minimum</code>, <code>maximum</code> and the exclusive ones) let <code>NaN</code> through, and <code>minimum</code> let <code>Infinity</code> through. A number that is not finite now fails them. <code>schema_check</code> is not in 0.8.0.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Runtime: a campaign sent to <code>POST /v1/campaigns</code> could hold the only campaign worker for up to 69 hours, with no way to stop it. One whose injected delays could add up to more than 600 seconds is now refused with 422. The same limit applies to <code>aeon_run_campaign</code>.</li>
+<li>Campaigns: a value of the wrong type, NaN or infinity in a campaign, in the parameters of a fault or in a budget is now a <code>ValueError</code> (422 over HTTP) before anything runs. Some gave a 500, some failed only after the 202, and some ran another experiment than the one written: <code>safe_state = "no"</code> counted as true, and a text <code>delay_ms</code> made every call fail instead of slowing it.</li>
+<li>Runtime: <code>POST /v1/actions/evaluate</code> answered 500, after the decision was made and recorded, when the gate has <code>include_args=True</code> and the arguments hold a lone surrogate or very deep nesting. The caller now gets the decision. An error answer that quotes such text, or NaN, no longer turns into a 500 either.</li>
+<li>Baseline: one result with a token count, a latency or a cost too large for the arithmetic kept the agent from ever finishing its calibration, so its deviation was never scored. Such a number now counts as 10^12. <code>POST /v1/actions/result</code> answers 422 to an infinite latency or cost and to more than 10^12 tokens.</li>
+<li>Baseline: a budget limit set to NaN never triggered. <code>Budget</code> now refuses it.</li>
 </ul>
 <h2 id="080-2026-12-20"><a href="https://github.com/richardsonlima/aeon-core/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-20<a class="headerlink" href="#080-2026-12-20" title="Permanent link">&para;</a></h2>
 <p>Highlights:</p>
@@ -2635,7 +2644,7 @@
 <li>Docs: <code>Team</code> and the agents guide no longer say the kill-switch stops the whole team. The gate passed to <code>Team</code> decides delegation calls only and is not passed to the members; the kill-switch reaches a member's own tool calls only when the member checks the same gate. A test covers both cases.</li>
 <li>Docs: the site follows the device's light or dark setting, with a toggle in the header (system, light, dark).</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Token streaming: a stream that ends before sending any chunk is a <code>ProviderError</code> and moves to the next of the <code>fallback_models</code>, instead of an empty answer. A usage chunk that reports zero tokens is replaced by the estimate, as a missing one already was. The agents guide states when text batches are sent and that a text-only reply without a finish reason is accepted.</li>
 </ul>
@@ -2651,7 +2660,7 @@
 <li>The wheel, the sdist and the Docker image ship a <code>NOTICE</code> file next to the Apache-2.0 <code>LICENSE</code>.</li>
 <li><code>SECURITY.md</code> lists 0.7.x as the supported line.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The Docker image builds again: the builder stage copies the docs the wheel bundles. CI now builds the image and runs <code>aeon version</code> in it.</li>
 </ul>
@@ -2705,7 +2714,7 @@
 <li><code>aeon agent run</code>: run a prompt through a real model with tools from a Python file and the gate from <code>aeon.toml</code>.</li>
 <li><code>examples/agent_sdk</code>, the <a href="https://www.richardsonlima.com.br/aeon/docs/guides/agents/">Build an agent</a> guide and the agent SDK roadmap.</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>README links are absolute, so they work on the PyPI page.</li>
 </ul>

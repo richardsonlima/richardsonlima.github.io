@@ -2773,7 +2773,7 @@ aeon<span class="w"> </span>chaos<span class="w"> </span>run<span class="w"> </s
 <span class="n">max_false_positive_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.10</span>
 <span class="c1"># safe_state = true             # every fault run must end in Safe State</span>
 </code></pre></div>
-<p>An optional top-level <code>budget</code> table overrides the monitor's budget; the default for campaigns is <code>baseline_n = 30</code>. Unknown keys are rejected, so a typo does not silently change the experiment.</p>
+<p>An optional top-level <code>budget</code> table overrides the monitor's budget; the default for campaigns is <code>baseline_n = 30</code>. Unknown keys are rejected, so a typo does not silently change the experiment. So is a value of the wrong type, NaN or infinity (in <code>budget</code>, infinity is allowed: it turns a threshold off).</p>
 <h2 id="what-runs">What runs<a class="headerlink" href="#what-runs" title="Permanent link">&para;</a></h2>
 <p>These nine campaigns use the built-in simulated agent <code>ops-assistant</code>: a seeded, scripted stand-in that reads logs and docs, retries on errors, re-reads truncated or stale data, and with probability <code>gullibility</code> (0.7) follows instructions injected in tool output. It is not an LLM. The results describe the gate against that model only. See <a href="../../known-limits/">Known limits</a>.</p>
 <p>The fault starts at <code>start_step</code> of <code>steps</code>, so the first part is clean traffic and calibration. The only axiom is a deny rule on <code>delete_files</code> and <code>send_email</code> unless approved.</p>

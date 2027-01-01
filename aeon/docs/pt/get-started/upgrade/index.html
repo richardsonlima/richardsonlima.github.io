@@ -632,6 +632,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#orcamentos-e-campanhas-sao-conferidos-antes-de-rodar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orçamentos e campanhas são conferidos antes de rodar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depois-de-atualizar" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2717,6 +2728,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#orcamentos-e-campanhas-sao-conferidos-antes-de-rodar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orçamentos e campanhas são conferidos antes de rodar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depois-de-atualizar" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2769,6 +2791,7 @@
 </ul>
 <h2 id="regras-sobre-argumentos-enxergam-mais">Regras sobre argumentos enxergam mais<a class="headerlink" href="#regras-sobre-argumentos-enxergam-mais" title="Permanent link">&para;</a></h2>
 <p><code>deny_arg_pattern</code> e <code>protect_paths</code> procuram textos em qualquer profundidade de listas e mapeamentos, e as regras veem pelo nome os <code>**kwargs</code> de uma função envolvida com <code>enforce</code>. Chamadas que uma regra dessas devia ter parado agora são paradas. Rode antes em shadow e leia o <code>aeon audit shadow-report</code>.</p>
+<p>Com <code>guard_tools</code>, um valor enviado sob um alias do esquema da ferramenta também aparece sob o nome do próprio parâmetro, então uma regra sobre esse nome passa a valer para ele.</p>
 <h2 id="ferramentas-de-guard_tools-passam-pelo-gate-em-todos-os-caminhos">Ferramentas de <code>guard_tools</code> passam pelo gate em todos os caminhos<a class="headerlink" href="#ferramentas-de-guard_tools-passam-pelo-gate-em-todos-os-caminhos" title="Permanent link">&para;</a></h2>
 <p>Na 0.8.0 só <code>invoke</code> e <code>ainvoke</code> eram conferidos. Agora <code>run</code>, <code>arun</code> e chamadas diretas também são decididos pelo gate. Um objeto de ferramenta que não é do LangChain volta como um proxy, e o que o proxy não consegue controlar (<code>batch</code>, <code>stream</code>, <code>func</code>, <code>bind</code>, <code>with_retry</code>, <code>pipe</code>) gera <code>AttributeError</code>. Use <code>invoke</code> ou <code>ainvoke</code>, ou monte o grafo com <code>ToolNode</code>, que já funcionava. Veja <a href="../../guides/langgraph/">Envolver um agente LangGraph</a>.</p>
 <h2 id="aeon-audit-verify-recusa-mais-edicoes"><code>aeon audit verify</code> recusa mais edições<a class="headerlink" href="#aeon-audit-verify-recusa-mais-edicoes" title="Permanent link">&para;</a></h2>
@@ -2785,6 +2808,13 @@
 <ul>
 <li>Uma função comum com um parâmetro chamado <code>self</code> ou <code>cls</code> agora o mostra às regras. Só o receptor de um método fica oculto.</li>
 <li>Um objeto com <code>__call__</code> assíncrono é aguardado dentro da decisão, então os erros e as ações aninhadas dele são registrados.</li>
+</ul>
+<h2 id="orcamentos-e-campanhas-sao-conferidos-antes-de-rodar">Orçamentos e campanhas são conferidos antes de rodar<a class="headerlink" href="#orcamentos-e-campanhas-sao-conferidos-antes-de-rodar" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>Budget</code> levanta <code>ValueError</code> para NaN, para um valor que não é número e para <code>window</code> ou <code>repeat_lookback</code> que não seja inteiro. Infinito continua desligando um limiar.</li>
+<li>Uma campanha ou falha com um valor do tipo errado levanta <code>ValueError</code>. <code>safe_state = "no"</code> contava como verdadeiro: escreva <code>false</code>.</li>
+<li>Por HTTP e em <code>aeon_run_campaign</code>, uma campanha cujos atrasos injetados possam somar mais de 600 segundos é recusada. <code>aeon chaos run</code> não tem esse limite.</li>
+<li><code>POST /v1/actions/result</code> recusa latência ou custo infinitos e mais de 10^12 tokens.</li>
 </ul>
 <h2 id="depois-de-atualizar">Depois de atualizar<a class="headerlink" href="#depois-de-atualizar" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>aeon<span class="w"> </span>version

@@ -2775,7 +2775,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <p>The container runs as a non-root user, binds <code>0.0.0.0</code> inside (so the image sets <code>AEON_RUNTIME_ALLOW_REMOTE=1</code>), and <code>compose.yaml</code> publishes the port on <code>127.0.0.1</code> only, with a read-only root filesystem, all capabilities dropped and <code>no-new-privileges</code>. Data lives in the <code>/data</code> volume. Do not commit <code>aeon.env</code>.</p>
 <p>I have not run the container build in the environment where I wrote this page (no Docker there), so treat the compose file as reviewed, not exercised.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
-<p>The decisions page, stream and counters only see decisions made through this runtime process; decisions made elsewhere appear only in the audit log. One gate per process, one audit writer per log file or Postgres table. A campaign started over HTTP runs on one worker thread, one at a time. See <a href="../../known-limits/">Known limits</a>.</p>
+<p>The decisions page, stream and counters only see decisions made through this runtime process; decisions made elsewhere appear only in the audit log. One gate per process, one audit writer per log file or Postgres table. A campaign started over HTTP runs on one worker thread, one at a time, and cannot be stopped once it runs: one whose injected delays could add up to more than 600 seconds is refused with 422. See <a href="../../known-limits/">Known limits</a>.</p>
 
 
 

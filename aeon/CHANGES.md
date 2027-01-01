@@ -1,3 +1,7 @@
+## 2027-01-01 (docs sync)
+
+- docs: synced to aeon-core `a4e028e` (the LangGraph adapter shows rules a value sent under a schema alias; the runtime refuses malformed campaigns, results and budgets; known limit 60 on defaults and rewritten values; all marked Unreleased)
+
 ## 2026-12-30 (recorded run, docs sync)
 
 - scenarios: the aerospace factory scenario has a "Recorded run" act that replays run 0 of the campaign `process-frozen-sensor` (seed 23000) in shadow and enforce: a frozen sensor and a setpoint that leaves the safe range 1.5 °C at a time, English and Portuguese

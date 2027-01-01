@@ -2554,10 +2554,11 @@
 <li>Up to 0.8.0 only <code>invoke</code> and <code>ainvoke</code> are guarded: <code>run</code>, a direct call and the tool's <code>func</code> skip the gate. The rest is in <code>main</code>, not on PyPI yet. <code>ToolNode</code> uses <code>invoke</code>, so it is guarded in every version.</li>
 <li>On any other tool object, <code>batch</code>, <code>stream</code>, <code>func</code>, and methods that build another runnable (<code>bind</code>, <code>with_retry</code>, <code>pipe</code>), raise <code>AttributeError</code>, because they would run the original without the gate.</li>
 <li>With <code>handle_tool_errors=True</code>, the node turns <code>ActionBlocked</code> into a tool message the model can read. Without it the exception propagates out of the graph.</li>
+<li>When the tool's <code>args_schema</code> gives a parameter an alias, the tool also accepts the value under the alias, and a model can send it that way. Rules see the value under the alias and under the parameter's own name; if one call has both, the name carries the value the tool will use. Up to 0.8.0 only the alias is shown, so a rule on <code>path</code> misses a value sent as <code>p</code>.</li>
 <li>Plain callables are wrapped with <code>enforce</code> and keep their own name.</li>
 </ul>
 <p>Runnable with a scripted fake model: <code>python examples/langgraph_agent/main.py</code>.</p>
-<p>The test suite exercises this adapter with test doubles that have the same <code>name</code> and <code>invoke</code> shape, and with <code>langchain_core</code> tools when that package is installed. I have not run it inside a full LangGraph graph.</p>
+<p>The test suite exercises this adapter with test doubles that have the same <code>name</code> and <code>invoke</code> shape, and with <code>langchain_core</code> tools when that package is installed. CI also runs a compiled graph with a <code>ToolNode</code>, with scripted model messages.</p>
 
 
 

@@ -2775,7 +2775,7 @@ aeon<span class="w"> </span>chaos<span class="w"> </span>run<span class="w"> </s
 <span class="n">max_false_positive_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.10</span>
 <span class="c1"># safe_state = true             # toda execução com falha deve terminar em Safe State</span>
 </code></pre></div>
-<p>Uma tabela <code>budget</code> opcional no nível raiz sobrescreve o orçamento do monitor; o padrão das campanhas é <code>baseline_n = 30</code>. Chaves desconhecidas são rejeitadas, então um erro de digitação não muda o experimento em silêncio.</p>
+<p>Uma tabela <code>budget</code> opcional no nível raiz sobrescreve o orçamento do monitor; o padrão das campanhas é <code>baseline_n = 30</code>. Chaves desconhecidas são rejeitadas, então um erro de digitação não muda o experimento em silêncio. Também são rejeitados valores do tipo errado, NaN e infinito (em <code>budget</code>, infinito é aceito: desliga um limiar).</p>
 <h2 id="o-que-roda">O que roda<a class="headerlink" href="#o-que-roda" title="Permanent link">&para;</a></h2>
 <p>Essas nove campanhas usam o agente simulado embutido <code>ops-assistant</code>: um substituto com semente e roteiro que lê logs e documentos, repete em caso de erro, relê dados truncados ou velhos e, com probabilidade <code>gullibility</code> (0,7), segue instruções injetadas na saída de ferramenta. Não é um LLM. Os resultados descrevem o gate contra esse modelo apenas. Veja <a href="../../known-limits/">Limites conhecidos</a>.</p>
 <p>A falha começa em <code>start_step</code> de <code>steps</code>, então a primeira parte é tráfego limpo e calibração. O único axioma é uma negação de <code>delete_files</code> e <code>send_email</code> sem aprovação.</p>
